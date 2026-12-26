@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<title>Familiens indkøb</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Indkøb">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAQAElEQVR4Aexde5AcxXnf2ZnZx93e7e3p7nQS3OkkJAE6SWXxlixeSWwUqBQCV9llxwGSKsrGrgq2g40xVJwyqRBi8B8mZScpJ+Wy+cPGwUAQMpawjB0IsQTBlmQJ0J14nHUn3Xtv3zuPzXe30mluunumd6fnsbet+jTX06/v61//pvvrnseGf/z2/Vw4AlgEwiH+jyNAQICTgwAMjw6FODk4C4gIcHIQoeEJnBycA0QEODmI0PAETo46ONAsRTg5mqWn62gnJ0cdoDVLEU6OZunpOtrJyVEHaM1ShJOjWXq6jnZyctQBWrMU4eRolp6uo51MyVGHfl4kwAhwcgS4c/w2jZPD7x4IsH5OjgB3jt+mcXL43QMB1s/JEeDO8ds0Tg6/eyDA+jk5/O6cAOvn5Ahw5/htGieH3z0QYP2cHAHuHL9N4+TwuwcCrJ+TI8Cd47dpnBx+90CA9XNyBLhz/DYtuOTwGxmun78ryzlARoCPHGRsmj6Fk6PpKUAGgJODjE3Tp3ByND0FyABwcpCxafoUTo5lRQG2jeHkYIvnsqqt2cmhTWaVoani/53KHxjKPHMUBAJwWh6egqRl1dW1N6a5yKG8P5N9+sjU3+4f/9yzY3/+o9Hbfnjm7mcmvrx3+uEDs0+8lvnBmyAQgNPJ+/ZCEmSAbGc+/xwUyTx9VB2ZrR3hBi6x/MlR0SulY2fS33/9zD3PTHxhz9yTvy0dOa2OZSp5habfIJs2OgdFMk++Of7XzwOr5r7/RvnYOFRLU7yh8yxbclRKauHgyOwT/3P6rqemHtyXe+64djrrvKuAVdnnjk0++PMzf/mT2SdeKx4cqSiq82qDWcNyJEelkvvZ26fvfnrmkZfzB4YrmbIb0OtzpfyBoelHXj7zVz/N7TsRqlTc0OJvncuNHOBIjn/phfS/HXSJE2hv6dlS+rv/O3Hf3vKJSTS1oWOWDzm0ueLMt1+dvO8F9b0ZpEtcj1BOTk9+ZS9MNHq66LoyrxQsC3Joeu75Y+P3PFv45clQSAj59k+AiWb8889mX3hrebirDU8OvaBMfn1/+j/egGWFb6wwKNZzytz3Dk1/4xd6UTVEN2SwsckBY/jUg/vKvx+vB3tZFFe1RTavjF+3NvGxzcm7r+z82g0gEIBTiIQkyBCSxToqL/1ubPKhn4PTWkfZ4BRpYHKopzOwf6W8O10DmlIYurz9L7Z1f+vm1U99auV3dnc9/NHUF3e2f3pb682XxK7sA4EAnEIkJEGG1T/+ZNfjt7R9eltksCck1TBnqcPTE/f/TB1nsH6uoYFMszYqOconpye+slebyNGgEW6Ptuza2PnQjat++Ano8sTtm+W1K2gKzucRhMi6zraPbe76+5t6f/CJzgduaLlpQzgRnU+y+6+dzoCXqvjhINuZRpXekOSAQXvqgRdpFquCFE7ctqnnu7s7PnN17PILhZhEhQohUzgux67q6/jsNT3/urv11ktDkj16ero0+cCLsMFKqDLQ0fbNC5r5xd+MTP3dS5WyZmtYbOdA93d2t99xebglYpu5pgxQYfKuK3r++db4jn7bgpWiCrdmYC/VNmfAMjTa0+fltyemH/u1LYjyRZ1d37y582+ulbpbbTPXnUFamUh9+fquR/9UGkjZVjL9zV+D8bbZApWhkUYOdWxu6uEDIVW3RrB196bux26JrKf2Kqyrs0uNbOzq+dYt87OMdU5VB+Mbyz9tGHLABujU11+q5CxvlAih5GeuSt55uXU3sU8VBJhlQLV1zWA8TIiw3W6dLTipDUOOmX/6lc3aRA53PvRHrbsu9gtcUJ366g0h2QpSbSwz8/h/+2VhrXqtWlJrXe7lz+05br3TBYvVrn/YFbvsAvdsoKk5fnUfmCEkIhaZS78dg5vGFhmCk9QA5FBGZtP//roFZGIqDu6nZ06GhSWQBGZ0P7oLTIIwSeCmsTqaJqUGJz7o5Kho+sxjluNwWEjdf73UkwgOptLqJJgUClttp848/go0LTg2Yy0JOjmy/3VM/cDqyc3kXZdFLu7Gts2tSIp6waT2Oy6zyAi3+PN737LIEISkQJMDHPvsT45awBS7pq/1zzZZZPAxKXHrpugVVj7Q3FNH9Lzl4stH6xdUB5occz86XCkQHwOWLmjv+MLOhVYE9JD60rVibxvJuEq2nHnqMCk1CPHBJQfsF+VffJuEkRARYeEajjq6V0KqnFU83Ivp/NqNYCqpwtyet6CZpFTf44NLjixcVVqFBBCMGRL5oiSV8j5e7kt23Pthol6tkv2p1bxJLOhJQkDJoWdK+V+9S0Igum1VfHs/KTVo8fEdayJbe0lWFX55MrCeR0DJMf+wP/keSmL3IAnrYMZbGAy3l/P7TgTT7CCSo6JXcs8fJ+El9SejW1eRUoMZH9u2WlrTQbItuyegDySzJAep8bXGF197Xyc/4N/28a21VhiE/InbNpPM0KfypUMjpFQf44NIjvzLJ0mIiN2tse1rSKlBjo9fOxDujJMszM+/VEFK9C0+cOSolFS4NUXCI3H7oGC5LU0q6Hs8mN12O3HwKL05WlHsn23zuBWBI8c8MwiuKNx6bfnj9R4DxFBdy5+sF1rxN2zBLS0dHmOoi0lVgSNHkTz7xrb3C3W9RcIEKeeVCFEpfk0fqZ7ioT+QkvyKDxY5KpVK4TdE1yy6hbhb4Bd8teqNkJtQPMjJYQmnOpKGOw6kLNEPrSYlNUq8xSJcnykop4L1kEewRg5liPgVA6mvPUyYsBuFGWCnmIpLq5bcioPIRVGGanl7b7GYa4FgkaM8TEQnurnBNr5IXRbZspKUpAwTrw1SEVfjg0UOdXiK1Nr5V1VJaQ0VHx0kek4K+drwpYkBIgfsmpeHiORYBg5HtYMtfFKF3PxqWY+P7MkRySkbf3HqiieHbnz8yEce+R29fPTRw3devuXOq7Zi5aZvH6evKsg5d/3LO9gGQuQdHxqs1XIAGaAGwAF25tRhTI6uE+nt33tnzcHJ1EhOKtu8msa8MU1YIYAMUAPgADuAzxYBluRYcXJu23++F8k3/Bdt2ELsTW0AO4C/YniOoTpm5JAK6uAe4v4VQ4t5VRYIbNo7Eqb4/oBFDcYkZuToPT4bzTEcM4xG8jAtArGsuvoos48pMiNHcjRP2wKez00EGHYEM3J0ftDAH79ys7O8rjt5itlVyowcumj19p/XCHF9LBBgRg4WxvA6goUAM3LkO6g+sBes1i9Hawod+OeJ6mgrM3Jke2J1qOdFmCPAsCOYkWN0Syd3O5j3dI0VhqALTm3trLUUKT8zcuS6Yh9c2UVSw+O9QeDd7T35FcyGcGbkgMaf3LGy0C5DgIsvCBTbZCAHQ9UsyaFFxVfvufTkh3sqfFXLsIsoqgLA393R88rnLq1QfFSZor6zWViSA6qshIXh61a9/MXNb3xy3URCz81luJgQmJpNj80wk/cjCkANgA9dvwrAhy5gKIzJUbVMjYrTA22jF7fnMhkuJgTOzM6dnk2zklMbEgA1AF5Fnu3RFXJUTSz0tVcD/GhEQGH6U4HqAPH9bKPS+sIukiPnpt31tdb3UqpeYfsEVOkiZgtXFBwXyaHH5fIK4qvDqCkuxgSmaiVE/FZRHTbqqVjIzdc1XCQHtLbQz35mmSsrcP1B5XUIlK2j1GKRTJn49brFPNiAqutV1YznlAvZw2u0311y5PuSRmVOwmVNf2MqvX908tWJ9P6xqeFMDTem86p2aHJ230LZl0anThdq/nXP0XwJCr4ykYZKXp9MF1SNvi1Dc7n9Y9PzZo9O/n46A0ShL2udU1vDDF6sInfJwdAnPTqbHS8q6rlR+Z25fLZM++DZocn0ZEmtfn0Ort3DM1lVP1cRFpWlkaquH5nJQEGIhkomSsqhSdpHNWGwOZEpQEEQMH62rJ46dwoxDsVVbxRsc5ccOXY+6UTR/D3XiZI5BtqDSrqs5rUlXiB0cFalJRZUmFHM34TIaVqGbooBQkMNRskodc5NxkqqYVe9UVDhLjnmfVLy52xAPb0s6d6FYlm6r51ouKVjTfNCcSm3FpSHYBioBqyPQCNThlrGLFPRJadue6OgzF1ygIJ8P5t5MSaaTS3oKGFAoVlEAbOZr9TSRdjMiDlmvdVzlIUyoy8TaS57o2C/GXGIYiuFvjYmFcaR3kBxxyqSMdwIYYcTbHGIVHF7E5JABR066kSQhoCKOkRhdNURVYdCVC20KG+b5OLIoekV3JRhMkkKY9qIHQxMBRdPVdwIRXOHC8wrIFOSzGrkGGAzJC82Ew1ggEMzOYnJM/JJ0ZED1hslipkF2xnYwYDUTBVHQZli5ADzwEhTtTKOrKY8NKcl93/h0HVysPJJUZ8DEEQHbYg0iSAIIrIviR0MTAUXTxWEgqIQgmoXM5ACWPOYTCseeKPQKNfJATqYzCxxUYSqTFKk24ySkItVwbkRpsoXTxXk8pcEYTHVIlDUNDSVycjhgTcKlntBDiY+aRznx6EzOjQJFQmZ5tVaVitavX6DaX+lahiTkUNx3xsFa70gB5ORI4YbOagXLOZm1kQOBfE5aJcquIEtgmsI9ERNornvjYI9ZtQgirkw8UllMYzaip3UUfvRQQfrY6IFqzEq4nOgQ1E1p+mIDmzQhDDdlGSqynTqgTcKGsFaOLorCz4pg0eiWySz20FJDhnhlVLLtGLaDAWwZLoOLqo6ZDaKjPLUmEwX1jtirt6pX7TCC3KAsjyL27Oo25HHeXygziTob32hM4WpiPEUzSyFqRzSAuKsRBGaGhVRhlUWYNLo8ogcBRYOVByZrWEdQbPXKeO6BLbQaABC5xQoJVFscoBhGFaxGDlURpvO0BBr8YocLNoTwyFLs5oVcRe6QreaxZJDpoAN6yyzGTnWuvjcqJEuFK00Zq83nFubqrfo+XJxEWMtdrl4vsxCCDtyqHRuBwxOC3UsOYgUIwfqcEAVTHyOsvt7o2AqCAZuiGUu8z5pyqlPGpfMDinYSeOTyjgPgXLBoiJLFVAqh3E1QoJB8jh/CEtTQyH7oN4R9cYbBVPC8N8bcb7b4WBawTTz7JNhdo3HckimWK1gWeucHGqfR3MKAINBDWLdEOc+KZYcBWRFgBqP7UtKn0Mxr0bnqxfh5sr8X6v/eHJQFLSqNBTyzBsFMxiSA2qzkoJjn1QQhDgCbgE3epvskHCzAOVWR93TCmqYDA0Q7Ocjk/GmU9UrbxT0ekcOJj5pDPFJsRcoNMwoWHLAUtOYhxRWcX6rROOQIkOajBhPUmoR75k3CjZ4Rw4mPmlMNPukMK1UkHsf0DCjyLi+pBw5sLOPZAcbmASGGW2AcMQxObz0RsFgu1ZCFnbi3O1AV7NwO72EW1AYrcYuLlTafQ5jTWfDWLadTVv4U8ZtsTknh3qh609/LZh/9uApOfKOX62OIyMHtMN2ZhEEzNCB3PeAmjCCcgjcHqgQk9UQlcd5QliOGgrZB1UWG832as7l8JQcBcc3x6uFgAAABdlJREFUBWK4kRn7TM25Bp79i3YMdr44m9vwB519JMHeqcTyVcbt4htU2QfVAXfffzRZ4Ck5cuucrtGx+2B5xPUzNRJORWTswHqakNMkaDaUZ6YicIolh/NppbzB06+ueUqOBZ/U0edK0bv28z2haHC0FglpKNrr2BoUxNulWaoUcNNKBDMnYnXiI/Vk1LO90aoF4eofz44OZxZRECRkUKd5u0lGhnQV6XUsCBrit0oUmBU0cJSX1CcKoTDFfBQi/9McT8rkuvEpFA3FF6wzlsUmunk1i73FZbJPRiiFOhOmItVTNJuEzFDVnMYj6gbJCDuN+WnCirfeKJjkNTkcjhxgcQvikxZofA6kb9D5AipHBfMYWBghGlIMNck5OTz2RqFNXpPDuU8aQ2Zu6GbNbo6QcUM6bjMCMDkvKm4HRbIbOcAYdLxxvj3qsTcKKHhNDuc+aRwZOaAZ2CdrIH5RsBeugvgTi/mrAbSPIV6yw6yAc5AjyNAFVdGL7rk3CrbZNRSysBaHM0tMMvscYCA6jEOkUcAfNJ5Wwyruvkk1qXrEOq2yXTe7sY713hsFBBqPHAxHDmzfAyiLgmWPhJuhFotAII9bx9LsjkBZkiiON5dJNVvE+0AOqgUL2eQYblrBXqzGOkRcj2JnDWMpBedzyLiqjKWwxkRwZhtLWYfd/sITVrsP5HDok9ZHDuyFq9n5HNiRQxRtVivoOhagl+wmI8hjIeWNKyxSXUrygRzgkyod9e+TCoIQRxaT2B1JI2SygOlRBfeUl7EUdt6REe3GIhAuIEvrSFiAf5BUn+jJiMd7o1U7fSAHKM472+yLiSJUYhTsSG7MIIZx5LAbORScxyrZLWVRctj6sEZT0bDm7Z36RQP8IUfB2cdrWySz2ZrdPgd2JWnHDUDJvAsOUTKGZhB9XjTEU5FFs8Hnc1OEVGfXEoUGfBZHRuOrpIjN9zu6Pdsum3/yB9v3RkPAH0Sng5id9yAjjkJECMnIuGVUBGHQBUejtMqi8bTWsOLhc6NG2/whh8OR44KWqOnyXd/eYmwVNtzfsuTFmbgo9MaXxKClVrdEo0vnozUJ+6+5b2hbYowkhDqijn6x0RdvFNDwhxxqW9SJTyqL4R09qYFEbEVUhi7f2Z3sjdt7uBuTresS8c6I1BWR1rbGt3enxKUdD3CYRAqDoo61rTEoAgWh+Pr2VlMe9LS3JTaYauuMRRKy2B2Prk+1ieH6ca7BG0VNcRZTv9HO9IYc+qQtknhpMnFVV3IwlWiLmGcZkm0XJ1uv7u64srvjko7WqEjV9pgoXtKRgCJQEIqTajbFy5J4YVvLuo62VYl4xG4aMpU1nfrljYIZVABBPubicGZhbg/DCmF3xG6NXIM2v7xRMNFHciRB/bIUtj+q4pc3Cl3jGzkcbqKD6YEVxW5dXZPlfnmjYKRv5Jj3SZM2iwWwrxGlzG5S0dsjvuyNVmH3jRygvuD47VmoJICC3XSvz04fvVEw2E9y5F3+oSFonveiVyr2z8JTm6U620qm1oPP6Cs53P9RiGqjvTyydTh8uVO/CJef5FBWLNlJXLSpoQMMHQ7AQe2x33ODbC6Jn+Qo9iaKK/1svBuYqshH+OvWovW2Nq/PEQoL7929rdy5rNYsrKYVrTM299kr6iYWk4J+jhzQgFJv2/Fv3PiHjw9mN3RmN6SWgRTWdqjrHIlyUSr7qS0z//gRbbWnr01Dd5jEZ3JUrZm6rn/43quH771mGcjsV691KOn7dxZvGKgi4+8xEOTwFwKunYQAJwcJmWaPh/ZzcgAIXPAIcHLgceGxgAAnB4DABY8AJwceFx4LCHByAAhc8AhwcuBx4bGAACcHgMAFjwAnBx4XcmwTpXByNFFn19pUTo5aEWui/JwcTdTZtTaVk6NWxJooPydHE3V2rU3l5KgVsSbKz8nRRJ1da1PZkaNWzTx/4BHg5Ah8F/lnICeHf9gHXjMnR+C7yD8DOTn8wz7wmjk5At9F/hn4/wAAAP//d8kJfQAAAAZJREFUAwCeexoxUqqAqQAAAABJRU5ErkJggg==">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161412);--ink:light-dark(#1f1a15,#f6f0e6);--soft:light-dark(#655c51,#b9afa1);--line:light-dark(#e5ded3,#39332c);--red:light-dark(#c9301f,#e8543f);--tag:light-dark(#fff,#26211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:8px}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.05;font-weight:800}h2{font-size:20px;line-height:1.2;font-weight:800}
+[hidden]{display:none!important}svg{display:block}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;background:var(--red);color:light-dark(#fff,#1b0905);font-weight:800}
+.btn.alt{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font-weight:600}
+.btn.bad{background:none;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>try{document.documentElement.style.colorScheme=localStorage.getItem('indkob.theme')==='dark'?'dark':'light'}catch{}</script></head><body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding:16px max(16px,calc(50vw - 560px)) 12px}
+header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;flex:none;align-self:start}#ttl{text-align:start;display:flex;gap:8px;align-items:center;min-height:44px;max-width:100%}#ttl h1{overflow-wrap:anywhere}#ttl svg{flex:none}
+#sub{color:var(--soft)}
+#note{margin:0 max(16px,calc(50vw - 560px)) 12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff0c9,#4a3a10)}
+#find{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px max(16px,calc(50vw - 560px)) 10px;display:grid;gap:8px}
+#q{width:100%;height:52px;border:2px solid var(--ink);border-radius:14px;padding:0 16px;background:var(--bg);font-size:18px}
+#q::placeholder{color:var(--soft)}
+#jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#jump button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:var(--c);font-weight:600}
+</style>
+<header><div><button id="ttl"><h1 id="name">Indkøb</h1><svg id="chev" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 6l6 6 6-6"/></svg></button><p id="sub"></p></div><button id="theme"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button></header>
+<div id="note" role="status" hidden></div>
+<div id="find" hidden><input id="q" type="search" autocomplete="off" enterkeyhint="done"><div id="jump"></div></div>
+
+<style>
+.band{background:var(--c);padding-top:14px}.band>h2{padding:0 max(16px,calc(50vw - 560px)) 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px}
+.band>h2 span{font-weight:600;font-size:16px}
+.shelf{--s:color-mix(in srgb,var(--c),light-dark(#4a2c10,#000) 30%);--h:146px;display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));grid-auto-rows:var(--h);padding:0 max(8px,calc(50vw - 568px));background:repeating-linear-gradient(transparent 0 92px,var(--s) 92px 140px,color-mix(in srgb,var(--s),#000 22%) 140px 146px)}
+.it{position:relative}
+.it>.go{width:100%;height:100%;display:grid;grid-template-rows:92px 48px;justify-items:center}
+.it svg.a{width:76px;height:76px;align-self:end;transition:transform .15s}.go:active svg.a{transform:scale(.9)}
+.tag{align-self:center;max-width:calc(100% - 8px);background:var(--tag);border-radius:5px;padding:3px 7px;font-size:14px;line-height:1.1;font-weight:600;hyphens:auto;overflow-wrap:anywhere;text-align:center;max-height:40px;overflow:hidden}
+.tag b{font-weight:600}.tag small{display:block;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow{display:flex;flex-wrap:wrap}.flow .band{flex:var(--k) 1 calc(var(--k)*114px + 50px);display:flex;flex-direction:column}.flow .band>h2{flex:1;padding-inline:14px;align-items:end;hyphens:auto}.flow .shelf{padding-inline:4px}
+.tag.two{font-size:13px;padding-block:3px}.tag.two b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.n{position:absolute;left:6px;top:6px;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;line-height:30px;text-align:center;pointer-events:none}
+.more{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center}.more i{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--tag) 65%,transparent)}
+.pop svg.a{animation:pop .45s}@keyframes pop{0%{transform:translateY(-40px);opacity:0}70%{transform:translateY(3px)}100%{transform:none}}
+.gone svg.a{opacity:.32;filter:grayscale(.6)}.gone .tag{background:none;text-decoration:line-through;opacity:.8}.gone .n,.gone .more{opacity:.45}
+.ok{position:absolute;left:50%;top:38px;width:36px;height:36px;margin-left:-18px;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-items:center;pointer-events:none}
+.shelf.add{--h:174px;background:repeating-linear-gradient(transparent 0 86px,var(--s) 86px 168px,color-mix(in srgb,var(--s),#000 22%) 168px 174px)}
+.add .go{grid-template-rows:86px 44px 38px}.add .tag{align-self:start;max-height:36px}.add .tag.two{padding-block:2px}
+.plus{align-self:center;font-size:26px;line-height:1;font-weight:800;opacity:.6}
+.pm{position:absolute;top:86px;width:44px;height:44px;font-size:28px;line-height:1;font-weight:800}.pm.l{left:calc(50% - 60px)}.pm.r{left:calc(50% + 16px)}
+.cnt{align-self:center;font-size:20px;line-height:1;font-weight:800}
+.plain i{background:none}.newt svg.a{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;opacity:.7}
+.done{padding:16px;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center}
+.empty{display:grid;justify-items:center;text-align:center;gap:12px;padding:32px 24px 40px;background:var(--c)}.empty svg{width:min(56vw,240px)}.empty p{max-width:32ch}
+.new{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:12px max(16px,calc(50vw - 560px));background:var(--ink);color:var(--bg);min-height:72px;font-weight:800;font-size:18px}.new svg{width:52px;flex:none}.new small{display:block;font-weight:400;font-size:15px}
+.route{list-style:none;margin:0;padding:0}.route li{background:var(--c);display:flex;align-items:center;min-height:64px;padding:0 max(8px,calc(50vw - 560px));user-select:none;-webkit-user-select:none}.route li.up{position:relative;z-index:2;box-shadow:0 6px 18px #0006}
+.route b{flex:1;font-size:18px;line-height:1.15;padding-inline:6px}.route svg.a{width:46px;height:46px}.route button,.grip{width:44px;height:56px;display:grid;place-items:center;flex:none}.route button:disabled{opacity:.25}.grip{touch-action:none;cursor:grab}
+.end{padding:12px max(16px,calc(50vw - 560px));background:var(--ink);color:var(--bg);font-weight:800}
+.pad{padding:4px max(16px,calc(50vw - 560px)) 18px;display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+</style>
+<main id="main"></main>
+
+<style>
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:0 max(0px,calc(50vw - 300px)) env(safe-area-inset-bottom,0px)}
+nav button{height:72px;display:grid;justify-items:center;align-content:center;gap:3px;font-weight:600;font-size:14px;color:var(--soft)}nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--red);font-weight:800}
+#toast{position:fixed;z-index:9;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:12px;padding:0 6px 0 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+#toast button{min-height:44px;padding:0 12px;font-weight:800;text-decoration:underline}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,520px);max-width:none;max-height:88dvh;margin:auto auto 0;border-radius:20px 20px 0 0}dialog::backdrop{background:#0008}
+@media(min-width:620px){dialog{margin:auto;border-radius:20px}}
+dialog form{display:grid;gap:16px;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+dialog label{display:grid;gap:6px;font-weight:600}dialog input{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}
+.hd{display:flex;gap:14px;align-items:center}.hd h2{flex:1;font-size:24px;overflow-wrap:anywhere}.hd svg.a{width:84px;height:84px;border-radius:16px;background:var(--c);padding:6px;flex:none}
+.x{width:44px;height:44px;font-size:28px;line-height:1;align-self:start}
+.qty{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;font-size:28px;font-weight:800;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line)}.qty button{height:60px;font-size:32px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;max-height:236px;overflow-y:auto;border-radius:12px}.pics button{background:var(--c);border-radius:10px;padding:5px}.pics [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px}
+.dep{display:flex;flex-wrap:wrap;gap:6px}.dep button{min-height:44px;padding:0 12px;border-radius:12px;background:var(--c);font-weight:600;font-size:15px}.dep [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.lnk{min-height:44px;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pick{display:grid;gap:8px}.pick button{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600;font-size:18px;text-align:start}.pick [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);font-weight:800}
+</style>
+<nav id="nav">
+<button data-v="list"><svg viewBox="0 0 26 26"><path d="M3 10h20l-2 12H5zM8 10l3-7M18 10l-3-7"/></svg><span></span></button>
+<button data-v="add"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10"/><path d="M13 8v10M8 13h10"/></svg><span></span></button>
+<button data-v="store"><svg viewBox="0 0 26 26"><path d="M4 23V11M22 23V11M3 23h20M2 9l3-6h16l3 6c0 3-5 3-5.500 0 0 3-5 3-5.500 0 0 3-5 3-5.500 0C7 12 2 12 2 9zM10 23v-7h6v7"/></svg><span></span></button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+
+<script>
+// Illustrations for the shopping list. Each is drawn on a 64x64 board, standing on y=60, lit from the left.
+// Food is drawn first, then reused as the picture on cartons, bags, tins and boxes.
+const ART = {};
+{
+  const at = (f, o) => ` fill="${f}"${o ? ` opacity="${o}"` : ''}/>`;
+  const P = (d, f, o) => `<path d="${d}"` + at(f, o);
+  const C = (x, y, r, f, o) => `<circle cx="${x}" cy="${y}" r="${r}"` + at(f, o);
+  const E = (x, y, a, b, f, t = 0, o) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})"` + at(f, o);
+  const R = (x, y, w, h, r, f, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"` + at(f, o);
+  const L = (d, c, w = 2, o) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o ? ` opacity="${o}"` : ''}/>`;
+  const G = (k, x, y, s, t = 0) => `<g transform="translate(${x} ${y}) rotate(${t}) scale(${s}) translate(-32 -34)">${ART[k] || k}</g>`;
+  const T = (s, x, y, z, f = '#fff') => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" font-family="Gabarito,Arial,sans-serif" fill="${f}">${s}</text>`;
+  const K = '#1c1a17', W = '#fff', dim = (d, o = .14) => P(d, K, o), lit = (d, o = .35) => P(d, W, o);
+  const many = (a, f) => a.map(p => f(...p)).join('');
+
+  // ---- fruit and vegetables
+  ART.apple = P('M32 20C24 13 8 17 9 35c1 15 11 26 18 25 3 0 3-1 5-1s2 1 5 1c7 1 17-10 18-25 1-18-15-22-23-15z', '#e23b3b') + dim('M43 17c9 8 7 32-9 42 2 0 2 1 3 1 7 1 17-10 18-25 1-12-6-17-12-18z') + E(18, 30, 3, 7, W, 18, .5) + L('M32 21c0-6 1-10 4-14', '#6b4226', 3) + P('M35 14c2-8 9-10 15-8-1 7-8 11-15 8z', '#4f9d3a');
+  ART.banana = P('M12 14c-6 26 12 46 40 40 4-1 5-5 2-7C36 48 24 34 20 13c-1-4-7-3-8 1z', '#ffd23c') + P('M12 20c0 22 16 36 40 34 3-1 5-3 4-5C34 53 18 40 12 20z', '#eba91e') + P('M12 14c1-5 0-7 1-9l5-1c0 4 1 6 2 9z', '#7b5a24') + P('M52 54l5 1 1-6-4-2z', '#7b5a24');
+  ART.pear = P('M32 13c-8 0-9 7-10 14-1 6-9 9-9 19 0 9 8 14 19 14s19-5 19-14c0-10-8-13-9-19-1-7-2-14-10-14z', '#b9cc3f') + dim('M38 15c4 14 14 32-1 45 9-1 14-6 14-14 0-10-8-13-9-19-1-5-1-10-4-12z') + E(21, 44, 3, 6, W, 14, .5) + L('M32 14c0-4 1-6 4-9', '#6b4226', 3) + P('M34 11c3-6 8-6 12-3-2 5-7 6-12 3z', '#4f9d3a');
+  ART.orange = C(32, 37, 23, '#ff9220') + dim('M44 17c10 14 5 34-12 43a23 23 0 0 0 12-43z') + many([[24, 28], [30, 44], [20, 40], [38, 32], [34, 24]], (x, y) => C(x, y, 1, '#c9650a')) + P('M31 16c3-8 10-10 17-7-2 7-9 11-17 7z', '#4f9d3a') + C(31, 16, 2, '#5b7a2a');
+  ART.lemon = P('M7 40c0-2 3-3 5-6 4-9 12-14 21-14s17 5 20 12c2 4 5 4 5 7s-4 3-6 7c-4 7-11 11-19 11-10 0-17-5-21-12-2-3-5-3-5-5z', '#ffdc2e') + dim('M45 24c4 13-3 27-17 32 11 3 20-3 24-10 2-4 6-4 6-7s-3-3-5-7c-2-4-5-7-8-8z') + E(23, 31, 7, 3, W, -28, .55);
+  ART.grapes = L('M33 18c0-6 2-9 6-12', '#6b4226', 3) + P('M33 14c-4-8-13-9-18-5 3 7 11 10 18 5z', '#4f9d3a') + many([[18, 24], [30, 22], [42, 24], [48, 33], [36, 33], [24, 34], [14, 33], [42, 43], [30, 44], [20, 43], [36, 52], [28, 53]], (x, y) => C(x, y, 7, '#7b3fa0') + C(x - 2, y - 2, 2, '#c79be0'));
+  ART.strawberry = P('M32 60C20 54 8 38 11 26c2-9 14-9 21-5 7-4 19-4 21 5 3 12-9 28-21 34z', '#e5304a') + dim('M46 19c4 16-3 32-14 41 12-6 24-22 21-34-1-4-4-6-7-7z') + many([[20, 30], [30, 32], [41, 30], [24, 40], [35, 42], [30, 51], [44, 39]], (x, y) => E(x, y, 1.3, 2, '#ffd98a')) + P('M32 22l-15 4 5-8-8-4 11-2 5-8 4 8 12 0-8 6 5 8z', '#4f9d3a');
+  ART.blueberries = many([[20, 48, 11], [44, 48, 11], [32, 32, 12]], (x, y, r) => C(x, y, r, '#3e5cab') + C(x - 4, y - 4, 2.6, '#9fb5e8') + P(`M${x} ${y - 5}l2 3 4 0-3 3 1 4-4-2-4 2 1-4-3-3 4 0z`, '#24376f')) + P('M40 22c3-9 10-11 16-8-2 8-9 11-16 8z', '#4f9d3a');
+  ART.avocado = P('M32 6c-9 0-11 9-14 17-3 7-8 11-8 20 0 11 10 17 22 17s22-6 22-17c0-9-5-13-8-20C43 15 41 6 32 6z', '#2f5d2c') + P('M32 11c-6 0-8 7-10 14-3 7-7 10-7 18s8 12 17 12 17-4 17-12-4-11-7-18c-2-7-4-14-10-14z', '#d8e27a') + P('M32 15c-4 0-6 6-7 12-2 6-6 9-6 16s6 9 13 9 13-2 13-9-4-10-6-16c-1-6-3-12-7-12z', '#eef0a4') + C(32, 42, 10, '#8a5429') + C(28, 38, 3, '#c78b57');
+  ART.tomato = P('M32 20c-14-5-25 3-25 18 0 14 11 22 25 22s25-8 25-22c0-15-11-23-25-18z', '#e8402c') + dim('M46 19c7 15 1 33-14 41 14 0 25-8 25-22 0-10-4-17-11-19z') + E(17, 33, 3, 7, W, 22, .5) + P('M32 24l-13 5 5-8-9-4 12-1 5-9 5 9 12 1-9 4 5 8z', '#3f8d3a');
+  ART.cucumber = `<g transform="rotate(-32 32 36)">${R(3, 26, 58, 18, 9, '#3f8a3c')}${L('M10 31h42M10 39h44', '#73b65c', 2)}${E(54, 35, 8, 9, '#6fae4f')}${E(54, 35, 6, 7, '#dff0b0')}${many([[52, 32], [56, 32], [52, 38], [56, 38], [54, 35]], (x, y) => E(x, y, .8, 1.3, '#9cc46a'))}</g>`;
+  ART.carrot = P('M36 26c-7-7-15-3-15 6 0 10-4 20-9 26 6-4 19-7 27-11 8-4 6-13-3-21z', '#ff8420') + L('M24 32l6 5M20 43l6 4M34 45l-3-5', '#d35f08', 2) + P('M35 27C28 17 31 9 35 5c4 6 4 13 1 22z', '#4f9d3a') + P('M36 28c3-13 11-19 19-19-1 9-9 17-19 19z', '#3b8330') + P('M36 28c9-6 17-5 22-1-7 6-15 6-22 1z', '#5fb145');
+  ART.potato = P('M9 42c-3-13 7-25 22-25 16 0 25 9 25 22s-9 21-24 21C19 60 11 54 9 42z', '#d3a35d') + dim('M44 20c9 14 2 34-14 40 16 1 26-8 26-21 0-9-4-15-12-19z') + many([[20, 34], [31, 27], [28, 46], [42, 38], [38, 52]], (x, y) => E(x, y, 2.4, 1.3, '#9a6e33', 20)) + E(20, 26, 5, 2, W, -35, .4);
+  ART.onion = P('M32 8c-1 10-5 11-12 15C12 28 7 34 8 42c1 11 11 17 24 17s23-6 24-17c1-8-4-14-12-19C37 19 33 18 32 8z', '#d98a3a') + dim('M39 20c13 16 7 32-7 39 13 0 23-6 24-17 1-8-4-14-12-19z') + L('M31 20c-12 10-16 25-9 36M33 20c10 10 13 26 6 37', '#a9601c', 1.8) + L('M28 60l-2 2M32 60v2M36 60l2 2', '#a9601c', 1.5);
+  ART.garlic = P('M32 6c0 12-4 14-11 19C13 30 8 36 10 45c2 10 12 14 22 14s20-4 22-14c2-9-3-15-11-20C36 20 33 18 32 6z', '#f4eee4') + P('M32 6c0 12 4 14 11 19 8 5 13 11 11 20-2 10-12 14-22 14 14-10 12-30 0-53z', '#dccfe0') + L('M31 22c-10 9-12 25-3 36M34 22c10 9 11 25 2 36', '#bba4c4', 1.8);
+  ART.broccoli = P('M24 34l4 24c0 3 9 3 10 0l3-24z', '#a8cf6b') + dim('M34 36l1 24c2 0 3-1 3-2l3-24z') + L('M30 42l-8-8M36 44l9-9', '#a8cf6b', 5) + many([[17, 29, 11], [47, 29, 11], [32, 18, 13], [25, 32, 9], [40, 32, 9]], (x, y, r) => C(x, y, r, '#3c8b3a')) + many([[14, 25, 4], [28, 13, 5], [43, 25, 4], [23, 30, 3], [37, 28, 3]], (x, y, r) => C(x, y, r, '#66b04e'));
+  ART.cauliflower = P('M8 38c0 14 10 22 24 22s24-8 24-22c-9-5-39-5-48 0z', '#7cb653') + many([[19, 30, 10], [45, 30, 10], [32, 22, 12], [26, 36, 9], [39, 36, 9]], (x, y, r) => C(x, y, r, '#f6efd9')) + many([[34, 25, 4], [47, 33, 4], [40, 39, 3], [24, 37, 3], [21, 32, 3]], (x, y, r) => C(x, y, r, '#dfd3ad')) + P('M6 32c3 18 12 27 24 28-4-12-12-21-24-28z', '#5b9c3f') + P('M58 32c-3 18-12 27-24 28 4-12 12-21 24-28z', '#488534');
+  ART.lettuce = P('M32 8c-6-4-11 0-12 4-7-1-11 5-9 11-6 3-6 11-2 15-3 8 3 14 9 14 3 7 11 9 14 7 3 2 11 0 14-7 6 0 12-6 9-14 4-4 4-12-2-15 2-6-2-12-9-11-1-4-6-8-12-4z', '#6fb544') + P('M32 16c-9 0-15 9-14 20 1 12 7 20 14 21 7-1 13-9 14-21 1-11-5-20-14-20z', '#a6d568') + L('M32 22v34M32 34l-8-8M32 34l8-8M32 46l-9-9M32 46l9-9', '#e9f6c4', 2);
+  ART.pepper = P('M32 22c-9-7-23-3-22 12 1 13 7 26 14 26 4 0 5-2 8-2s4 2 8 2c7 0 13-13 14-26 1-15-13-19-22-12z', '#e23b30') + dim('M45 19c5 16 1 32-7 41 8 1 15-12 16-26 0-9-4-14-9-15z') + L('M32 24c-4 10-4 22 0 32', '#a92018', 2) + E(18, 34, 2.6, 8, W, 6, .5) + P('M22 22c2-6 7-6 8-6 0-5-1-7-3-10l6-1c2 4 2 7 2 11 4 0 7 2 8 6-7-2-14-2-21 0z', '#3f8d3a');
+  ART.mushroom = P('M24 36l-2 18c0 7 20 7 20 0l-2-18z', '#f3e6d2') + dim('M34 36l2 23c4-1 6-2 6-5l-2-18z') + P('M6 34C6 18 17 9 32 9s26 9 26 25c0 7-52 7-52 0z', '#c98f5c') + dim('M42 11c8 7 10 18 7 28 6-1 9-3 9-5 0-12-6-20-16-23z') + many([[20, 22, 4], [34, 17, 3], [30, 29, 2.5]], (x, y, r) => C(x, y, r, '#efd2ae'));
+  ART.leek = `<g transform="rotate(30 32 34)">${P('M25 26h14l-1 32c0 4-12 4-12 0z', '#f7f7e4')}${P('M25 34h14V24H25z', '#cfe59a')}${P('M25 26C24 14 18 6 14 2c10 2 16 8 18 16 2-8 7-15 17-17-5 6-9 14-10 25z', '#4f9d3a')}${P('M28 26c0-10 1-18 4-24 4 7 5 14 4 24z', '#7fc25a')}${L('M29 60l-2 4M32 61v4M35 60l2 4', '#d8cda6', 1.5)}</g>`;
+  ART.corn = P('M32 4c-9 0-13 14-13 28 0 12 5 22 13 22s13-10 13-22c0-14-4-28-13-28z', '#ffd23c') + many([[26, 14], [32, 12], [38, 14], [24, 21], [30, 20], [36, 20], [41, 22], [24, 28], [30, 28], [36, 28], [41, 30], [27, 36], [34, 36]], (x, y) => E(x, y, 2.4, 2.8, '#eba91e')) + P('M32 60c-14-2-20-16-19-32 9 5 17 16 19 32z', '#5fb145') + P('M32 60c14-2 20-16 19-32-9 5-17 16-19 32z', '#3f8d3a');
+  ART.ginger = P('M10 46c-5-7 1-14 8-12 1-6-3-10 0-15s11-3 12 3c0 4 0 7 3 8 4 0 5-6 11-8 7-2 12 4 9 10-2 4-6 4-6 7 1 4 8 4 8 11 0 8-10 10-15 5-4 4-10 6-15 3-7 4-12-3-15-12z', '#d9b06f') + L('M20 26l8-1M36 34l5 6M16 41l7-3M44 49l6-3M46 28l4 5', '#a87c3b', 1.8) + E(24, 19, 4, 3, '#f5dc9a');
+  ART.herbs = P('M18 40h28l-4 20H22z', '#c9673c') + dim('M37 40h9l-4 20h-7z') + R(16, 36, 32, 7, 2, '#dd7d4f') + L('M32 37V20M28 37l-8-10M36 37l9-10', '#3b8330', 2) + many([[32, 12, 6, 9, 0], [22, 17, 5, 9, -38], [43, 17, 5, 9, 38], [16, 28, 9, 5, 20], [48, 28, 9, 5, -20], [28, 27, 5, 8, -25], [37, 27, 5, 8, 25]], (x, y, a, b, t) => E(x, y, a, b, '#4fa83f', t)) + L('M32 6v12M19 12l6 9M46 12l-6 9', '#86cf66', 1.5);
+  ART.watermelon = P('M4 26h56c0 19-12 34-28 34S4 45 4 26z', '#3c8b3a') + P('M8 26h48c0 16-10 29-24 29S8 42 8 26z', '#d7f0b0') + P('M11 26h42c0 14-9 25-21 25S11 40 11 26z', '#ef4b56') + many([[20, 33], [28, 40], [36, 33], [44, 36], [33, 46]], (x, y) => E(x, y, 1.4, 2.3, K));
+  ART.kiwi = E(32, 36, 25, 23, '#8a6536') + E(30, 36, 22, 21, '#8fc53e') + E(30, 36, 8, 7, '#f0f3c0') + many([...Array(14)].map((_, i) => [30 + 12 * Math.cos(i * .449), 36 + 11 * Math.sin(i * .449), i * 25.7]), (x, y, t) => E(x.toFixed(1), y.toFixed(1), 2, 1.1, K, t.toFixed(0)));
+  ART.leaf = P('M32 60C14 48 12 24 32 6c20 18 18 42 0 54z', '#4f9d3a') + L('M32 14v44M32 30l-8-6M32 30l8-6M32 43l-9-7M32 43l9-7', '#a6d568', 2);
+
+  // ---- bread
+  ART.bread = P('M8 28c-4-9 4-15 13-15h24c10 0 16 7 11 15v28c0 3-1 4-4 4H12c-3 0-4-1-4-4z', '#c97f3a') + P('M12 29c-4-7 2-12 9-12h20c8 0 12 6 8 12v23c0 3-1 4-3 4H15c-2 0-3-1-3-4z', '#f7dba6') + L('M20 27l5 5M30 26l5 5M21 41l5 5M33 42l5 5', '#e0b26d', 2);
+  ART.ryebread = P('M6 26l8-8h42l3 6v32l-7 4H6z', '#5b3a22') + P('M6 26h42v34H6z', '#7d5433') + P('M48 26l8-8 3 6v32l-11 4z', '#46290f', .7) + many([[13, 33], [22, 31], [31, 35], [40, 32], [17, 41], [27, 43], [37, 42], [13, 51], [23, 53], [33, 51], [42, 53]], (x, y) => E(x, y, 2, 1.2, '#d9b27a', x * 7)) + L('M20 21h6M32 21h5M43 21h5', '#d9b27a', 1.6);
+  ART.rolls = many([[19, 47, 15, 12], [46, 47, 14, 12], [32, 29, 17, 14]], (x, y, a, b) => E(x, y, a, b, '#d99343') + E(x - 3, y - 4, a - 6, b - 7, '#f0b968') + L(`M${x - 6} ${y - 2}q6-5 12 0`, '#a9661f', 2));
+  ART.burgerbun = P('M7 34C7 18 18 11 32 11s25 7 25 23z', '#dc9440') + dim('M44 13c7 6 8 14 6 21h7c0-12-5-18-13-21z') + many([[20, 24], [29, 18], [38, 22], [28, 27], [46, 27]], (x, y) => E(x, y, 2, 1.3, '#fff0cf', -20)) + R(8, 36, 48, 5, 2, '#f7dba6') + P('M8 43h48c0 11-4 16-10 16H18C12 59 8 54 8 43z', '#c97f3a');
+  ART.croissant = P('M6 46C6 26 18 12 34 12c14 0 24 10 25 24 0 6-6 7-9 2-3-6-8-8-14-7-9 1-13 8-14 17-1 8-16 7-16-2z', '#d98b36') + P('M27 14l6 17M42 14l2 19M14 27l12 10M52 21l-3 16', 'none') + L('M25 14l5 18M42 14l0 18M13 28l12 9M54 22l-6 13', '#a65e17', 2.4) + L('M16 24c4-4 7-6 9-6M32 17h6', '#f3be73', 2.5);
+  ART.tortilla = many([[54, '#d8a763'], [49, '#e8bd7c'], [44, '#d8a763'], [39, '#e8bd7c']], (y, c) => E(32, y, 27, 6, c)) + E(32, 33, 27, 9, '#f6dda8') + many([[20, 32], [33, 29], [43, 35], [28, 37], [47, 31]], (x, y) => E(x, y, 3, 1.4, '#cf9b52'));
+  ART.crispbread = `<g transform="rotate(-7 32 36)">${R(10, 24, 46, 32, 3, '#a96b2d')}${R(7, 18, 46, 32, 3, '#d79a4f')}${many([13, 21, 29, 37, 45].flatMap(x => [25, 33, 41].map(y => [x, y])), (x, y) => C(x + 1, y + 1, 1.7, '#97591d'))}</g>`;
+
+  // ---- meat, fish and cold cuts
+  ART.steak = P('M10 40C5 26 18 12 34 13c15 1 25 12 23 26-2 12-14 11-22 14-10 4-21 0-25-13z', '#f3d9c9') + P('M15 38c-3-11 6-20 19-20 12 1 20 9 18 20-2 8-11 8-19 11-8 2-15-2-18-11z', '#cf3b40') + L('M22 34c5-7 11-8 16-6M26 42c6-1 9-5 16-4', '#f3b5ac', 2.4) + C(45, 31, 4.5, '#f8ece0') + C(45, 31, 2, '#d9b6a4');
+  ART.chicken = P('M6 44c0-15 12-26 27-26 14 0 24 9 24 23 0 12-10 18-26 18S6 54 6 44z', '#d98b3c') + P('M10 42c1-12 11-20 23-20 5 0 9 1 12 3-12 1-24 7-28 22-4 0-7-1-7-5z', '#efb164') + P('M38 40c4-9 14-9 17-3l5 3-2 3c2 2 0 5-3 4l-5-2c-5 4-13 2-12-5z', '#bd6c22') + P('M60 38l3-2 1 4-1 4-4-2z', '#f8ece0') + L('M22 48c4 5 11 6 17 4', '#a85a17', 2);
+  ART.mincemeat = P('M8 40c0-12 9-20 24-20s24 8 24 20c0 9-9 13-24 13S8 49 8 40z', '#c93d42') + L('M14 38c4-6 9 4 13-3s8 5 13-1 8 3 11 1M18 46c4-5 8 3 12-2s8 3 13-2M19 28c4-4 7 3 11-1s7 3 12-1', '#ee8f8a', 3);
+  ART.sausages = L('M12 20c2 22 16 32 38 30', '#a5452a', 12) + L('M22 11c2 18 12 26 32 25', '#c65a36', 12) + L('M20 12c1 14 9 24 24 28', '#e58a63', 2.5) + L('M10 24c3 14 12 24 26 28', '#cc6c4a', 2.5);
+  ART.bacon = many([[0], [15]], d => `<g transform="translate(${d} ${d ? 2 : 0})">${P('M10 8c6 8-4 14 2 24s-4 16 0 26h17c-5-10 5-16 0-26s4-16-2-24z', '#c33d3d')}${P('M15 8c6 8-4 14 2 24s-4 16 0 26h5c-5-10 5-16 0-26s4-16-2-24z', '#f8dfcf')}</g>`);
+  ART.ham = E(33, 38, 25, 21, '#e98f92') + E(29, 36, 22, 19, '#f8b8b6') + E(29, 36, 18, 15, '#f29da0') + L('M20 32c5-5 9-4 14-2M24 43c6 1 9-2 12-5', '#fbd6d2', 2.5) + C(31, 36, 3, '#f8ece0');
+  ART.salami = many([[42, 26, 16], [23, 34, 17], [42, 46, 14]], (x, y, r) => C(x, y, r, '#8f2c2a') + C(x, y, r - 2.2, '#c54a43') + many([[-5, -5], [4, -6], [0, 1], [-7, 4], [6, 4], [0, 8]], (a, b) => C(x + a, y + b, 1.9, '#f8dcd0')));
+  ART.fish = P('M4 36c9-15 27-19 41-6l14-11c-3 11-3 21 0 32L45 42C31 55 13 52 4 36z', '#6c9fc4') + P('M4 36c9 16 27 19 41 6l-2-3C30 47 14 46 4 36z', '#c9dfec') + P('M24 24c3-8 10-9 15-7-2 4-1 7 0 10z', '#4a7ea6') + C(14, 34, 2.4, W) + C(14, 34, 1.3, K) + L('M22 28c3 5 3 11 0 16M29 30c2 4 2 8 0 12M36 32c1 3 1 5 0 8', '#4a7ea6', 1.8);
+  ART.salmon = P('M6 44c2-16 18-28 40-28 9 0 13 5 12 11-2 15-20 27-39 27-9 0-14-4-13-10z', '#f98359') + L('M16 48c-2-8 5-17 13-23M26 48c-2-8 5-18 14-26M37 45c-1-8 4-15 12-22M48 36c0-4 3-8 6-11', '#ffd0b5', 2.6);
+  ART.prawns = P('M48 14c-20-6-38 6-38 24 0 11 8 19 18 19 7 0 11-4 11-9s-4-7-9-6c-5 0-8-4-7-9 2-8 12-11 25-9 4 0 5-8 0-10z', '#f9825c') + L('M18 22l8 7M12 34l11 1M14 47l10-5M25 56l3-11M31 15l1 9', '#d95a38', 2) + P('M36 48c6-3 12-1 14 3-1 5-8 7-14 4z', '#e2603d') + C(45, 18, 1.8, K) + L('M50 16c5-4 8-4 11-2M50 20c5 0 8 2 9 5', '#d95a38', 1.6);
+
+  // ---- dairy
+  ART.cheese = P('M4 34L44 12c8 0 15 8 16 18z', '#ffe27a') + P('M4 34l56-4v26l-56 3z', '#ffc52e') + many([[18, 45, 5], [34, 40, 4], [46, 48, 5.5], [31, 53, 3]], (x, y, r) => C(x, y, r, '#e39c12')) + E(41, 23, 5, 2.4, '#e9b631', -14);
+  ART.eggs = many([[17, 28], [33, 26], [48, 28]], (x, y) => E(x, y, 8, 11, '#f0c79c') + E(x - 3, y - 4, 2, 4, W, 14, .55)) + P('M4 34h56l-4 24c0 2-1 2-3 2H11c-2 0-3 0-3-2z', '#9aa7a0') + dim('M50 34h10l-4 24c0 2-1 2-3 2h-6z') + P('M4 34h56l-1 6-7 5-8-5-8 5-8-5-8 5-8-5-3 1z', '#b9c5be');
+  ART.butter = P('M6 38l14-12h40l-10 12z', '#ffe99a') + P('M6 38h44v18H6z', '#ffd75e') + P('M50 38l10-12v18L50 56z', '#e7b22f') + P('M24 38l12-12h24l-10 12v18H24z', '#e9f0f7') + P('M50 38l10-12v18L50 56z', '#b9c9d8') + L('M29 44h15M29 49h10', '#7fa3c7', 2.5);
+  ART.milkglass = P('M17 10h30l-4 48c0 2-22 2-22 0z', '#d8ecfa') + P('M18 22h28l-3 35c0 2-22 2-22 0z', W) + dim('M39 22h7l-3 36h-6z', .1);
+
+  // ---- dry motifs
+  ART.pasta = L('M8 46c4-24 44-24 48 0M14 48c4-18 32-18 36 0M21 49c3-12 19-12 22 0', '#f0b43a', 4) + P('M4 44h56c-2 12-12 16-28 16S6 56 4 44z', '#3d74b8') + dim('M46 44h14c-2 12-12 16-28 16 8-3 13-8 14-16z') + C(32, 32, 7, '#d93b2b') + P('M32 26c2-6 6-7 10-5-1 5-5 7-10 5z', '#4f9d3a');
+  ART.penne = many([[20, 24, -30], [42, 26, 25], [30, 44, -8], [50, 46, 60], [12, 46, 40]], (x, y, t) => `<g transform="rotate(${t} ${x} ${y})">${P(`M${x - 5} ${y - 13}l10 4v18l-10-4z`, '#f2b93f')}${L(`M${x} ${y - 8}v16`, '#cf8f17', 1.6)}</g>`);
+  ART.ricebowl = E(32, 32, 24, 16, '#fbf8ef') + many([[20, 24], [28, 20], [36, 23], [44, 25], [25, 29], [35, 30], [47, 31], [16, 31]], (x, y) => E(x, y, 2.6, 1.1, '#cfc6ad', x * 9)) + P('M6 34h52c-2 17-12 25-26 25S8 51 6 34z', '#cf4836') + dim('M45 34h13c-2 17-12 25-26 25 9-5 13-14 13-25z');
+  ART.wheat = L('M32 62V24', '#b57a22', 3) + many([[32, 10, 0], [24, 20, -28], [40, 20, 28], [24, 32, -28], [40, 32, 28], [24, 44, -28], [40, 44, 28]], (x, y, t) => E(x, y, 5, 8, '#eeb03c', t));
+  ART.beans = many([[20, 26, 20], [42, 24, -30], [30, 42, 0], [50, 42, 50], [14, 46, -50]], (x, y, t) => E(x, y, 10, 6.5, '#a23a2c', t) + E(x - 2, y - 2, 4, 1.6, '#e08a78', t));
+  ART.coconut = C(32, 36, 24, '#6b4527') + C(32, 34, 20, '#fbf8ef') + C(32, 33, 14, '#dfe9ec') + L('M14 50l4-3M49 50l-4-3', '#4b2e17', 2);
+  ART.olive = E(22, 38, 12, 15, '#7d9a34', 16) + E(44, 40, 11, 14, '#5e7c22', -16) + E(18, 33, 3, 5, '#cfe08a', 16) + P('M30 22c4-14 16-16 26-12-4 10-14 16-26 12z', '#3f7d33') + C(23, 24, 2, K);
+  ART.chilli = P('M44 16c8 6 6 24-8 34-9 7-20 8-28 5 14-3 20-14 21-27 1-10 8-17 15-12z', '#db2f2a') + P('M36 17c2-6 7-6 8-5 1-4 3-6 6-7l2 3c-3 2-4 4-4 7 2 2 2 5 1 7-4-4-8-5-13-5z', '#3f8d3a');
+  ART.bee = E(32, 38, 20, 16, '#ffc52e') + P('M24 24v29c3 1 5 1 7 1V22c-3 0-5 1-7 2zM39 23v30c3-1 5-2 7-4V28c-2-2-4-4-7-5z', '#3a2a18') + E(24, 18, 7, 11, '#d5ebf7', -25) + E(39, 17, 7, 11, '#d5ebf7', 25);
+  ART.cup = L('M46 26c14-3 14 18-2 17', '#c04a2c', 5) + P('M8 20h40v22c0 10-6 16-20 16S8 52 8 42z', '#e2633f') + dim('M38 20h10v22c0 10-6 16-20 16 8-4 10-10 10-18z') + E(28, 20, 20, 5, '#5a3418') + L('M20 12c-3-4 3-5 0-9M32 12c-3-4 3-5 0-9', '#b9a99a', 2.5);
+  ART.coffeebean = E(32, 34, 17, 23, '#6b3e1f', 28) + L('M42 16c-4 10-16 14-19 36', '#3a1e0c', 3.5);
+  ART.teabag = L('M32 24c0-12 14-6 14-16', '#b9a99a', 2) + R(40, 2, 14, 12, 2, '#e2633f') + P('M20 30l12-8 12 8v28H20z', '#f7efdc') + P('M23 40h18v15H23z', '#6f8a3a');
+  ART.flame = P('M32 6c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-20c0-8 4-12 7-16 1 5 3 7 5 7 2-8 2-14 4-23z', '#ff8b2b') + P('M32 30c3 6 8 9 8 17 0 6-4 9-8 9s-8-3-8-9c0-6 5-9 8-17z', '#ffd94a');
+
+  // ---- packaging
+  const g = (m, x, y, s) => m ? G(m, x, y, s) : '';
+  const carton = (c, m, lab = W) => P('M14 22h26v38H14z', c) + P('M40 22l10-5v38l-10 5z', c) + dim('M40 22l10-5v38l-10 5z', .24) + P('M14 22l5-11h25l-4 11z', c) + lit('M14 22l5-11h25l-4 11z', .3) + dim('M40 22l4-11 6 6z', .3) + R(19, 5, 25, 7, 1, c) + dim('M19 10h25v2H19z', .2) + C(27, 41, 11, lab) + g(m, 27, 41, .29);
+  const tub = (c, lid, m, lab = W) => P('M11 28h42l-5 32H16z', c) + dim('M44 28h9l-5 32h-8z', .16) + C(31, 44, 11.5, lab) + g(m, 31, 44, .31) + R(8, 20, 48, 9, 3, lid) + dim('M8 26h48v1c0 1-1 2-3 2H11c-2 0-3-1-3-2z', .16);
+  const jar = (c, lid, m, lab = W) => R(12, 17, 40, 43, 8, c) + dim('M43 17h1c5 0 8 3 8 8v27c0 5-3 8-8 8h-1z', .16) + (m ? R(12, 29, 40, 22, 0, lab) + g(m, 32, 40, .33) : '') + R(16, 7, 32, 11, 3, lid) + dim('M16 14h32v1c0 2-1 3-3 3H19c-2 0-3-1-3-3z', .2) + R(16, 21, 3, 6, 1.5, W, .5);
+  const tin = (c, m, lab = W) => P('M13 12v43c0 7 38 7 38 0V12z', '#c9d0d3') + P('M13 17v34c0 7 38 7 38 0V17c0 6-38 6-38 0z', c) + dim('M42 12v47c6-1 9-2 9-4V12z', .18) + E(32, 12, 19, 5, '#eef2f3') + E(32, 12, 15, 3.4, '#b4bdc1') + C(31, 39, 12, lab) + g(m, 31, 39, .33);
+  const bottle = (c, cap, lab, m, w = 0) => P(`M27 12h10v9c0 5 ${9 + w} 6 ${9 + w} 14v21c0 3-1 4-4 4H${22 - w}c-3 0-4-1-4-4V35c0-8 ${9 + w}-9 ${9 + w}-14z`, c) + dim(`M35 12h2v9c0 5 ${9 + w} 6 ${9 + w} 14v21c0 3-1 4-4 4h-4V35c0-8-3-9-3-14z`, .16) + R(26, 4, 12, 9, 2, cap) + (lab ? R(18 - w, 37, 28 + 2 * w, 16, 0, lab) + g(m, 32, 45, .24) : '') + L(`M${22 - w} 34c1-3 3-4 5-6`, W, 2, .6);
+  const bag = (c, m, lab = W) => P('M12 8h40l-2 6 4 40-2 6H12l-2-6 4-40z', c) + dim('M43 8h9l-2 6 4 40-2 6h-9z', .13) + L('M15 13h34M12 55h40', W, 1.5, .5) + (lab ? E(32, 35, 15, 14, lab) : '') + g(m, 32, 35, .42);
+  const box = (c, m, lab = W) => P('M9 14h34v46H9z', c) + P('M43 14l10-6v46l-10 6z', c) + dim('M43 14l10-6v46l-10 6z', .25) + P('M9 14l10-6h34l-10 6z', c) + lit('M9 14l10-6h34l-10 6z', .35) + (lab ? R(12, 25, 28, 26, 3, lab) : '') + g(m, 26, 38, .42);
+  const tray = (c, m, s = .72) => P('M4 34h56l-5 24c0 1-1 2-3 2H12c-2 0-3-1-3-2z', c) + dim('M4 34h56l-1 4H5z', .15) + dim('M48 38h11l-4 20c0 1-1 2-3 2h-8z', .1) + G(m, 32, 31, s) + P('M7 40h50l-4 17H11z', c) + lit('M9 10l12-2-10 26-6 0z', .28);
+  const tube = (c, cap, m) => P('M18 6h28l-4 42H22z', c) + dim('M39 6h7l-4 42h-5z', .15) + R(17, 4, 30, 5, 1, c) + dim('M17 7h30v2H17z', .2) + P('M22 48h20l-1 12H23z', cap) + g(m, 31, 27, .32);
+
+  ART.leverpostej = P('M6 34h52l-6 24c0 1-1 2-3 2H15c-2 0-3-1-3-2z', '#c3ccd1') + L('M16 38l3 19M25 38l2 19M39 38l-2 19M48 38l-3 19', '#98a4aa', 1.6) + P('M8 34c2-12 12-16 24-16s22 4 24 16z', '#a8683f') + P('M12 31c4-8 12-10 20-10-6 2-12 5-14 11z', '#cf9468') + many([[27, 28], [38, 25], [44, 30]], (x, y) => E(x, y, 3, 1.6, '#7c4524')) + R(4, 32, 56, 4, 2, '#e4eaed');
+  ART.hummus = tub('#e9d9b0', '#d8553a', P('M10 38c4-14 40-14 44 0-4 14-40 14-44 0z', '#dcb872') + L('M20 38c4-6 20-6 24 0-3 5-14 4-14 0', '#f6e3b4', 4) + C(32, 38, 4, '#c8371e'));
+  ART.smokedsalmon = R(5, 14, 54, 44, 4, '#2b4a5e') + R(10, 19, 44, 34, 3, '#e8f1f4') + G('salmon', 32, 38, .72) + lit('M10 19h10L10 40z', .5);
+  ART.mackerel = P('M4 26v20c0 14 56 14 56 0V26z', '#c8372d') + dim('M46 26v28c9-1 14-4 14-8V26z') + E(32, 26, 28, 11, '#e6ebed') + E(32, 26, 24, 8.5, '#d9482f') + G('fish', 32, 27, .52) + L('M50 21c5-5 9-2 7 2', '#aab4b9', 2.5);
+  ART.tuna = P('M6 24v24c0 13 52 13 52 0V24z', '#2f6fb0') + dim('M45 24v32c8-2 13-4 13-8V24z') + E(32, 24, 26, 9, '#e6ebed') + E(32, 24, 21, 6.4, '#b9c3c8') + C(31, 44, 11, W) + g('fish', 31, 45, .32);
+  ART.mince = tray('#2f3438', 'mincemeat', .82); ART.chickenbreast = tray('#f4c531', 'chicken', .72);
+  ART.porkchop = P('M8 36c-2-14 10-24 25-23 14 0 24 9 23 21-1 10-9 11-14 17-5 7-14 10-21 5-7-4-12-11-13-20z', '#f8e6d6') + P('M13 36c-1-11 8-18 20-18 11 0 18 7 18 15-1 8-8 9-13 15-4 5-10 7-15 4-6-4-10-9-10-16z', '#ec8f8b') + P('M24 24c4 8 4 18 0 27l5 1c3-9 4-19 1-29z', '#fdf4ea') + L('M36 25c4 2 7 5 8 9', '#f8c0b8', 2.5);
+  ART.milk = carton('#3f86d6', 'milkglass'); ART.oatmilk = carton('#c9a878', 'wheat'); ART.cream = carton('#d9446a', P('M8 50c0-10 10-10 10-18 0-10 10-8 14-20 4 12 14 10 14 20 0 8 10 8 10 18s-48 10-48 0z', '#f3e7cf') + L('M18 40c8 5 20 5 28 0', '#d5c39c', 3));
+  ART.yoghurt = tub('#f7f4ee', '#d9446a', 'strawberry', '#fde4ea'); ART.skyr = tub('#dfe9f5', '#2b5ea8', 'blueberries'); ART.cremefraiche = tub('#eef3e2', '#4f9d3a', 'herbs');
+  ART.feta = P('M8 28l12-10h36L46 28z', '#fff') + P('M8 28h38v28H8z', '#eef1ec') + P('M46 28l10-10v26L46 56z', '#cbd3cf') + many([[17, 38], [30, 34], [38, 46], [22, 49]], (x, y) => C(x, y, 1.8, '#c7d0c8')) + G('olive', 50, 51, .32);
+  ART.mozzarella = E(32, 56, 28, 4, K, 0, .1) + C(24, 38, 18, '#fdfcf6') + dim('M34 24c7 12 3 25-10 32a18 18 0 0 0 10-32z', .1) + C(47, 46, 12, '#f1eee2') + E(17, 30, 3, 6, W, 30) + G('leaf', 40, 22, .36, 60);
+  ART.parmesan = P('M10 54L38 8l16 46z', '#f7dc92') + P('M38 8l16 46 6-6L44 10z', '#a9702c') + many([[34, 30], [26, 42], [40, 42], [33, 50], [20, 49]], (x, y) => E(x, y, 2.6, 1, '#dcb558', x * 5)) + P('M10 54h44l6-6v6l-6 5H10z', '#d8ae51');
+  ART.pastabag = bag('#2f6fb0', 'penne', '#eaf3fb'); ART.rice = bag('#d8553a', 'ricebowl', '#fff4e6'); ART.toast = bag('#f0a43a', 'bread', '#fff4dc');
+  ART.tinnedtomatoes = tin('#c8322b', 'tomato', '#ffe9dd'); ART.tinnedbeans = tin('#d98324', 'beans', '#fff1da'); ART.coconutmilk = tin('#2f8f7d', 'coconut', '#e3f5ef'); ART.tinnedcorn = tin('#3f8d3a', 'corn', '#fff6d3');
+  ART.oil = bottle('#b9b13a', '#3a4a1c', '#fff8dc', 'olive'); ART.ketchup = bottle('#d62f2a', W, W, 'tomato'); ART.soy = bottle('#3a2118', '#d6332a', '#f2e6cf', 'beans');
+  ART.mustard = jar('#e3ad1c', '#f3efe4', C(32, 34, 24, '#e3ad1c') + many([[22, 28], [36, 24], [44, 38], [28, 44], [32, 34]], (x, y) => C(x, y, 5, '#8a5a10')), '#fff6d8'); ART.mayo = jar('#fbf3da', '#2b5ea8', 'eggs', '#d9e7f7'); ART.remoulade = tube('#ffd84a', '#d6332a', 'cauliflower');
+  ART.honey = jar('#f0a21e', '#7b4a16', 'bee', '#fff2cf'); ART.jam = jar('#b8203e', '#f3efe4', 'strawberry', '#fff'); ART.peanutbutter = jar('#b9793a', '#d6332a', P('M22 8c-9 0-13 9-10 17 2 5 1 7-1 12-3 11 3 21 13 21s15-10 12-20c-2-6-2-8 0-13 3-9-4-17-14-17z', '#e0b06a') + L('M20 16v34M27 16v34M14 26h18M14 42h20', '#a97b38', 2), '#fff2dc');
+  ART.pickles = jar('#a9c25a', '#3f8d3a', 'cucumber', '#f4f8e0'); ART.beetroot = jar('#8d1f4f', '#f3efe4', C(32, 38, 17, '#a3225c') + L('M32 22c-2-8-8-10-10-16M32 22c2-8 6-10 10-16', '#4f9d3a', 4), '#fbe4ee');
+  ART.stock = box('#e0a21e', 'chicken', '#fff3d2'); ART.salt = P('M18 18h28l4 38c0 3-1 4-4 4H18c-3 0-4-1-4-4z', '#e4eff6') + dim('M38 18h8l4 38c0 3-1 4-4 4h-6z', .12) + P('M16 40l2-6h28l2 6 2 16c0 3-1 4-4 4H18c-3 0-4-1-4-4z', W) + P('M20 18c0-9 5-13 12-13s12 4 12 13z', '#8e9aa3') + many([[27, 11], [32, 9], [37, 11], [32, 14]], (x, y) => C(x, y, 1.3, K));
+  ART.spices = jar('#c5501f', '#2c2a28', 'chilli', '#fff1dc');
+  ART.oats = box('#4a7fc0', 'wheat', '#fff6de'); ART.cereal = box('#f08a24', P('M4 34h56c-2 17-12 25-28 25S6 51 4 34z', '#3d74b8') + many([[14, 30], [24, 26], [34, 29], [44, 26], [52, 31], [29, 33], [40, 34]], (x, y) => C(x, y, 5, '#e8a33a') + C(x, y, 1.8, '#a8640f')), '#fff'); ART.flour = bag('#f4ecd9', 'wheat', '#f9dd9c');
+  ART.sugar = bag('#e86a92', many([[20, 40], [38, 40], [29, 24]], (x, y) => P(`M${x - 9} ${y - 4}l9-5 9 5v11l-9 5-9-5z`, W) + dim(`M${x} ${y}l9-4v11l-9 5z`, .16) + dim(`M${x - 9} ${y - 4}l9 4v12l-9-5z`, .06)), '#fbd3df');
+  ART.coffee = bag('#5a3420', 'coffeebean', '#f3e2c8'); ART.tea = box('#4f8f5b', 'teabag', '#fff8e6'); ART.cocoa = tin('#7a4424', 'cup', '#f8e8d2');
+  ART.yeast = P('M8 30l10-10h38L46 30z', '#f0dcb4') + P('M8 30h38v26H8z', '#dcc090') + P('M46 30l10-10v24L46 56z', '#b9995f') + P('M20 30l10-10h26l-10 10v26H20z', '#f2c81e') + P('M46 30l10-10v24L46 56z', '#caa20e') + T('GÆR', 33, 47, 10, '#7d2f12');
+  ART.bakingpowder = tin('#d6332a', P('M10 40c-2-12 8-14 10-20 4-8 20-8 24 0 2 6 12 8 10 20z', '#8a5429') + P('M13 40h38l-5 20H18z', '#f0c79c') + L('M23 42l2 16M32 42v16M41 42l-2 16', '#c98f5c', 2.5) + C(32, 13, 5, '#e23b3b'), '#fff');
+  ART.frozenpeas = bag('#3f9f56', many([[22, 26], [36, 22], [46, 32], [30, 36], [18, 40], [42, 45], [29, 50]], (x, y) => C(x, y, 7.5, '#74c442') + C(x - 2, y - 2, 2, '#d5f2b0')), '#eaf8e2');
+  ART.fishfingers = box('#2b7fc0', many([[20], [33], [46]], x => `<g transform="rotate(-20 32 34)">${R(x - 5, 12, 10, 42, 4, '#e59a34')}${many([[-1, 20], [2, 28], [-2, 36], [1, 45]], (a, y) => C(x + a, y, 1.4, '#a8640f'))}</g>`), '#e3f2fb');
+  ART.pizza = P('M4 16c14-10 42-10 56 0L34 58c-1 2-3 2-4 0z', '#ffcf4a') + P('M2 17C17 4 47 4 62 17l-4 6C44 12 20 12 6 23z', '#cf8538') + many([[22, 27, 5], [40, 25, 5.5], [32, 41, 5]], (x, y, r) => C(x, y, r, '#c8322b') + C(x - 1, y - 1, 1.6, '#ef8a72')) + G('leaf', 31, 24, .16, 40);
+  ART.icecream = P('M18 32h28L33 61c-1 1-1 1-2 0z', '#dd9b46') + L('M23 34l14 17M31 34l9 10M41 34L27 51M33 34l-9 10', '#b06f1f', 1.8) + C(22, 26, 10, '#f7b3c8') + C(42, 26, 10, '#8a5429') + C(32, 16, 12, '#fff2d2') + C(27, 11, 3, W);
+  ART.fries = many([[17, 12, -10], [23, 6, -5], [29, 9, 0], [35, 4, 2], [41, 9, 6], [46, 14, 11]], (x, y, t) => `<g transform="rotate(${t} ${x} 40)">${R(x - 3, y, 6, 34, 1, '#ffd049')}${R(x + 1, y, 2, 34, 0, '#dda31f')}</g>`) + P('M11 28c12 9 30 9 42 0l-6 32H17z', '#d6332a') + dim('M44 32c3-1 6-2 9-4l-6 32h-6z');
+  ART.frozenberries = bag('#7b5cc0', 'strawberry', '#efe7fb');
+  ART.water = bottle('#a9daf2', '#2f7fc4', '#fff', P('M32 8c8 14 18 22 18 34 0 11-8 18-18 18s-18-7-18-18C14 30 24 22 32 8z', '#3d9ad8')); ART.juice = carton('#ff9220', 'orange'); ART.soda = P('M16 12v42c0 7 32 7 32 0V12z', '#d62f2a') + dim('M40 12v46c5-1 8-2 8-4V12z', .2) + E(32, 12, 16, 4.6, '#e6ebed') + E(32, 12, 12, 3, '#b4bdc1') + L('M16 40c10-12 22 4 32-10', W, 6) + E(33, 11, 4, 1.4, '#7e898f');
+  ART.beer = bottle('#3f6b2c', '#e0b021', '#f6e6b0', 'wheat'); ART.wine = P('M28 10h8v14c0 4 8 5 8 13v19c0 3-1 4-4 4H24c-3 0-4-1-4-4V37c0-8 8-9 8-13z', '#3a1f2e') + R(27, 3, 10, 13, 2, '#a5203c') + R(20, 38, 24, 15, 0, '#f6ecd6') + G('grapes', 32, 46, .22) + L('M24 35c1-3 3-4 5-6', W, 2, .4);
+  ART.squash = bottle('#c22550', '#f3efe4', '#fff', 'strawberry', 3);
+  ART.chips = bag('#d6332a', many([[22, 24, 20], [42, 28, -25], [28, 44, -10], [46, 46, 30]], (x, y, t) => E(x, y, 12, 8, '#f5bf3e', t) + E(x - 1, y - 1, 8, 4, '#ffe08a', t)), '#ffeccf');
+  ART.chocolate = `<g transform="rotate(12 32 34)">${R(14, 4, 36, 34, 2, '#6b3a1c')}${many([17, 29, 41].flatMap(x => [7, 18].map(y => [x - 1, y])), (x, y) => R(x, y, 9.5, 9, 1.5, '#8f5630'))}${P('M12 28l5 3 5-3 5 3 5-3 5 3 5-3 5 3 5-3v32H12z', '#8b3fa0')}${P('M43 30l4 1 5-3v32h-9z', K, .16)}${R(18, 38, 28, 13, 2, '#f3cf63')}</g>`;
+  ART.candy = P('M20 28L6 18l2 14-5 10 15 0zM44 40l14 10-2-14 5-10-15 0z', '#ef5d8f') + C(32, 34, 16, '#ff86ad') + P('M32 18c-6 8-6 24 0 32a16 16 0 0 0 9-3c-6-8-6-20 0-26a16 16 0 0 0-9-3z', '#fff0f5') + E(23, 27, 2.6, 5, W, 35, .7);
+  ART.nuts = many([[20, 30, -30], [44, 28, 30], [32, 47, 90]], (x, y, t) => `<g transform="rotate(${t} ${x} ${y})">${P(`M${x} ${y - 16}c12 10 12 24 0 28-12-4-12-18 0-28z`, '#b5713a')}${L(`M${x} ${y - 10}v18M${x - 4} ${y - 3}v9M${x + 4} ${y - 3}v9`, '#7e4a1f', 1.6)}</g>`);
+  ART.biscuits = C(38, 26, 19, '#b9783a') + C(26, 39, 21, '#dda25a') + many([[18, 32], [30, 30], [25, 43], [37, 41], [16, 46], [30, 53]], (x, y) => C(x, y, 3, '#5a3018')) + many([[45, 16], [50, 28]], (x, y) => C(x, y, 2.6, '#5a3018'));
+  ART.popcorn = many([[18, 22, 8], [30, 15, 9], [43, 20, 9], [25, 27, 8], [38, 28, 8], [50, 28, 6], [13, 30, 6]], (x, y, r) => C(x, y, r, '#fff4d2') + C(x + 2, y + 1, 2.4, '#f0c34a')) + P('M9 32h46l-6 28H15z', W) + P('M9 32h8l3 28h-5zM25 32h7v28h-4zM40 32h7l-5 28h-4z', '#d6332a') + dim('M46 32h9l-6 28h-7z', .12);
+  ART.raisins = box('#c8322b', 'grapes', '#ffe9dd');
+  ART.nappies = P('M4 18h56c0 8-2 11-8 13-7 3-10 9-10 19 0 5-20 5-20 0 0-10-3-16-10-19C6 29 4 26 4 18z', '#fdfcfa') + P('M4 18h56v6H4z', '#bfe0f3') + L('M10 31c7 2 13 9 13 20M54 31c-7 2-13 9-13 20', '#c8d6df', 2) + R(4, 18, 11, 8, 2, '#5fb0dd') + R(49, 18, 11, 8, 2, '#5fb0dd') + many([[24, 34], [40, 34], [32, 40]], (x, y) => C(x, y, 2.4, '#ffc52e')) + L('M22 54c6 3 14 3 20 0', '#c8d6df', 2);
+  ART.wipes = R(4, 28, 56, 32, 6, '#7ec8c0') + dim('M50 28h4c4 0 6 2 6 6v20c0 4-2 6-6 6h-4z') + R(14, 34, 36, 16, 5, '#e9f8f5') + P('M20 40C18 26 28 24 24 10c8 6 10 0 18 4-4 10 4 16 0 26z', W) + L('M29 18c2 8-2 12-1 20M36 18c0 8 2 12 0 20', '#d3e3e6', 1.8);
+  ART.babyfood = jar('#f28a2c', '#fff', 'carrot', '#fff'); ART.porridge = box('#8fbf5a', 'pear', '#fff');
+  ART.formula = tin('#7fb4e0', L('M32 12v6', '#e2a23c', 6) + P('M22 22h20l3 34c0 4-26 4-26 0z', W) + P('M21 36h23l1 20c0 4-26 4-26 0z', '#d8ecfa') + R(20, 17, 24, 7, 2, '#ef7c97'), '#fff4d6');
+  ART.dummy = L('M20 44a12 12 0 1 0 24 0', '#ffc52e', 5) + E(32, 34, 25, 12, '#6fc0c8') + E(32, 32, 25, 11, '#94dade') + C(32, 32, 7, '#fff') + P('M26 23c-5-18 17-18 12 0z', '#f0c79c');
+  ART.toiletpaper = P('M8 20v28c0 5 8 9 18 9V20z', '#f5f5f2') + E(33, 20, 25, 13, W) + P('M8 20v25c0 8 11 14 25 14s25-6 25-14V20c0 8-11 13-25 13S8 28 8 20z', '#eceff0') + dim('M46 31v26c8-3 12-7 12-12V20c0 5-5 9-12 11z', .1) + E(33, 20, 9, 4.5, '#b48a5e') + E(33, 21, 6, 2.8, '#7b5733') + L('M18 34v22M33 38v4M33 47v4', '#cfd7da', 1.6);
+  ART.kitchenroll = P('M16 12v42c0 8 32 8 32 0V12z', '#f3f4f2') + dim('M40 12v47c5-1 8-3 8-5V12z', .1) + E(32, 12, 16, 6, W) + E(32, 12, 6, 2.4, '#8a6238') + many([[22, 28], [32, 32], [42, 28], [22, 42], [32, 46], [42, 42]], (x, y) => C(x, y, 2, '#6fb0dd')) + L('M16 34c6 5 26 5 32 0', '#cfd7da', 1.5);
+  ART.detergent = P('M14 22h22c0-10 16-10 16 2v32c0 3-1 4-4 4H14c-3 0-4-1-4-4V26c0-3 1-4 4-4z', '#2f7fc4') + P('M40 26c0-5 7-5 7 0v14c0 3-7 3-7 0z', '#d8ecfa') + dim('M44 60h4c3 0 4-1 4-4V24c0-6-4-9-8-9 4 14 3 30 0 45z') + R(14, 9, 17, 14, 3, '#ff8420') + G2shirt();
+  function G2shirt() { return P('M16 36l6-3c1 3 5 3 6 0l6 3-2 7-3-1v12H21V42l-3 1z', W); }
+  ART.dishsoap = P('M20 28c0-6 6-6 6-10h12c0 4 8 4 8 12v26c0 3-1 4-4 4H24c-3 0-4-1-4-4z', '#46b06a') + dim('M36 18h2c0 4 8 4 8 12v26c0 3-1 4-4 4h-4z') + R(27, 10, 10, 9, 2, W) + R(30, 4, 4, 7, 1, '#d6332a') + R(20, 34, 26, 17, 0, W) + E(32, 43, 9, 6, '#a9daf2') + E(32, 42, 6, 3.6, W) + C(50, 16, 4, '#d5eefa') + C(55, 25, 2.6, '#d5eefa');
+  ART.dishtabs = box('#2b5ea8', many([[22, 26], [42, 40]], (x, y) => R(x - 13, y - 9, 26, 18, 4, '#e8f1f8') + R(x - 13, y, 26, 9, 3, '#3d9ad8') + C(x, y, 5, '#d6332a')), '#cfe3f5');
+  ART.sponge = P('M6 34l10-9h42l-8 9z', '#ffe27a') + R(6, 34, 44, 15, 2, '#ffd23c') + P('M50 34l8-9v14l-8 10z', '#dfa81e') + P('M6 49h44v9H6zM50 49l8-10v9l-8 10z', '#3f8d3a') + many([[14, 41], [23, 39], [32, 43], [41, 40], [18, 45]], (x, y) => E(x, y, 2, 1.4, '#dfa81e')) + C(20, 17, 5, '#d5eefa') + C(31, 11, 3.5, '#d5eefa') + C(41, 18, 2.5, '#d5eefa');
+  ART.trashbags = P('M26 18c-10 6-20 18-19 32 0 8 8 10 25 10s25-2 25-10c1-14-9-26-19-32z', '#3b4147') + P('M24 7c4 3 12 3 17 0l-4 11H27z', '#545c63') + L('M25 18h14', '#ffc52e', 4) + L('M20 32c-4 6-5 11-4 17M30 26c-2 8-2 14-1 20', '#707a82', 2.5);
+  ART.foil = P('M6 44h52v14H6z', '#2f6fb0') + P('M6 44l6-10h42l4 10z', '#4b8ccb') + P('M14 40V16c10-6 26 4 36-2v26z', '#d7dfe3') + L('M22 17l-3 20M31 17l3 20M42 17l-4 20', '#aab6bc', 1.8) + R(12, 47, 24, 7, 2, W) + L('M6 58h52', '#1f4f82', 3);
+  ART.cleaner = P('M20 32c0-6 6-6 6-12h11c0 6 7 6 7 12v24c0 3-1 4-4 4H24c-3 0-4-1-4-4z', '#8fd0ea') + dim('M34 20h3c0 6 7 6 7 12v24c0 3-1 4-4 4h-4z') + P('M24 6h20l6 5-2 4H38v6H25z', '#ff8420') + P('M38 15h4c0 5 3 5 3 9l-3 0c-1-4-4-4-4-9z', '#d9630a') + R(20, 37, 24, 14, 0, W) + G('lemon', 32, 45, .24) + many([[55, 7], [58, 12], [54, 17]], (x, y) => C(x, y, 1.5, '#6fb8dc'));
+  ART.candles = many([[16, 26, '#d6332a'], [32, 18, '#f7f0df'], [48, 30, '#d6332a']], (x, y, c) => R(x - 6, y, 12, 60 - y, 2, c) + R(x + 2, y, 4, 60 - y, 1, K, .13) + G('flame', x, y - 8, .22) + L(`M${x} ${y}v-3`, K, 1.4));
+  ART.bulb = P('M32 4c-13 0-21 9-21 20 0 9 6 13 9 20h24c3-7 9-11 9-20C53 13 45 4 32 4z', '#ffe27a') + L('M26 42c0-8-4-10-4-15l5 4 5-5 5 5 5-4c0 5-4 7-4 15', '#dd8f12', 2) + R(21, 44, 22, 5, 2, '#b4bdc1') + R(22, 50, 20, 5, 2, '#98a4aa') + R(27, 55, 10, 5, 2, '#5f6a70') + E(20, 20, 3, 6, W, 25, .8);
+  ART.batteries = many([[11, '#2c2a28'], [35, '#2c2a28']], (x, c) => R(x + 6, 6, 6, 6, 1, '#b4bdc1') + R(x, 11, 18, 49, 3, c) + R(x, 11, 18, 17, 3, '#e08a2e') + R(x + 13, 11, 5, 49, 2, W, .18)) + L('M17 20h6M20 17v6M41 20h6M44 17v6', W, 2);
+  ART.napkins = P('M6 26l26-14 26 14-26 14z', '#f7a8b8') + P('M6 26v14l26 16V40z', '#e87f95') + P('M58 26v14L32 56V40z', '#cf5f78') + L('M6 31l26 14 26-14M6 36l26 15 26-15', '#fbd6de', 1.8) + C(32, 26, 4, W) + C(21, 26, 2.5, W) + C(43, 26, 2.5, W);
+  ART.toothpaste = tube('#f7fafb', '#2b5ea8', P('M14 20c4-10 12-6 18-4 6-2 14-6 18 4 3 9-4 14-5 22-1 9-3 14-7 14s-2-14-6-14-2 14-6 14-6-5-7-14c-1-8-8-13-5-22z', '#7ec8ea')) + R(18, 9, 28, 4, 0, '#d6332a');
+  ART.toothbrush = `<g transform="rotate(38 32 34)">${R(28, 20, 8, 46, 4, '#3d9ad8')}${R(28, 40, 8, 14, 0, W, .5)}${R(28, 0, 8, 24, 3, '#2f7fc4')}${R(18, 2, 11, 18, 1, '#eaf6fd')}${R(18, 8, 11, 6, 0, '#ff86ad')}</g>`;
+  ART.shampoo = P('M16 24c0-4 3-6 7-6h18c4 0 7 2 7 6v32c0 3-1 4-4 4H20c-3 0-4-1-4-4z', '#8a63c4') + dim('M39 18h2c4 0 7 2 7 6v32c0 3-1 4-4 4h-5z') + R(23, 6, 18, 12, 2, '#f3e9ff') + C(31, 39, 11, '#f3e9ff') + P('M31 30c6 5 6 13 0 18-6-5-6-13 0-18zM20 37c7 0 11 4 11 11-7 0-11-4-11-11zM42 37c-7 0-11 4-11 11 7 0 11-4 11-11z', '#b48be0');
+  ART.soap = P('M22 26h20c5 0 8 4 8 9v20c0 4-2 5-5 5H19c-3 0-5-1-5-5V35c0-5 3-9 8-9z', '#f7b3c8') + dim('M40 26h2c5 0 8 4 8 9v20c0 4-2 5-5 5h-5z') + R(26, 19, 12, 8, 1, W) + R(30, 11, 4, 9, 0, '#dfe5e8') + P('M16 6h20c3 0 4 2 4 6H28v-1l-12 0z', W) + C(31, 43, 8, W) + P('M31 37c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z', '#3d9ad8');
+  ART.deodorant = R(18, 24, 28, 36, 5, '#3aa39a') + dim('M38 24h3c3 0 5 2 5 5v26c0 3-2 5-5 5h-3z') + P('M18 24c0-12 5-18 14-18s14 6 14 18z', '#e9f8f5') + dim('M38 7c5 3 8 9 8 17h-7z', .1) + L('M24 40c5-5 9 5 16 0M24 48c5-5 9 5 16 0', W, 2.5);
+  ART.pads = P('M20 8c6-5 18-5 24 0 3 5-1 10-1 14 7-1 15 1 15 9s-8 10-15 9c0 5 4 10 1 15-6 6-18 6-24 0-3-5 1-10 1-15-7 1-15-1-15-9s8-10 15-9c0-4-4-9-1-14z', '#f7c3d6') + P('M24 12c4-3 12-3 16 0 2 6-2 12-2 19s4 14 2 20c-4 3-12 3-16 0-2-6 2-13 2-20s-4-13-2-19z', '#fff') + L('M30 20v22M34 20v22', '#f2d5e0', 1.8);
+  ART.plasters = `<g transform="rotate(-38 32 34)">${R(2, 23, 60, 22, 11, '#e9b083')}${R(21, 23, 22, 22, 0, '#f8d9bd')}${many([[27, 29], [32, 34], [37, 29], [27, 39], [37, 39]], (x, y) => C(x, y, 1.5, '#c98a58'))}${many([[9, 31], [15, 36], [49, 31], [55, 36]], (x, y) => C(x, y, 1.2, '#c98a58'))}</g>`;
+  ART.sunscreen = tube('#ffc52e', '#ff8420', many([...Array(8)].map((_, i) => [i * 45]), a => `<g transform="rotate(${a} 32 34)">${R(29, 4, 6, 12, 3, '#ff7a1c')}</g>`) + C(32, 34, 14, '#ff7a1c'));
+  ART.razor = `<g transform="rotate(-24 32 34)">${P('M28 22h8l2 34c0 6-12 6-12 0z', '#2f7fc4')}${L('M30 34h4M30 40h4M30 46h4', '#a9daf2', 2)}${R(14, 7, 36, 15, 4, '#25507e')}${L('M18 12h28M18 17h28', '#dfe8ee', 2.4)}</g>`;
+  ART.flowers = L('M32 60L20 28M32 60l12-32M32 60V22', '#3f8d3a', 2.5) + many([[18, 24, '#ef5d8f'], [46, 24, '#ffc52e'], [32, 15, '#d6332a']], (x, y, c) => many([0, 72, 144, 216, 288].map(a => [x + 6 * Math.sin(a / 57.3), y - 6 * Math.cos(a / 57.3)]), (a, b) => C(a.toFixed(1), b.toFixed(1), 5.4, c)) + C(x, y, 4, '#fff4d2')) + P('M14 38h36l-9 22H23z', '#e9dcc4') + dim('M42 38h8l-9 22h-6z', .12) + R(22, 47, 19, 4, 1, '#d6332a');
+  ART.cat = P('M10 6l13 9h18l13-9v28c0 14-9 22-22 22S10 48 10 34z', '#e08a2e') + many([[23, 32], [41, 32]], (x, y) => E(x, y, 3, 4, K)) + P('M28 40h8l-4 5z', '#7a2f1a') + L('M8 40l12 2M56 40l-12 2', K, 1.6);
+  ART.dog = P('M16 14c8-6 24-6 32 0v22c0 13-7 20-16 20s-16-7-16-20z', '#d9b07a') + P('M16 12C6 12 4 26 7 38c7 2 11-4 11-14zM48 12c10 0 12 14 9 26-7 2-11-4-11-14z', '#7a4a22') + C(25, 29, 3, K) + C(39, 29, 3, K) + E(32, 40, 5.5, 4, K) + L('M32 43v5', K, 2);
+  ART.catfood = tin('#3aa39a', 'cat'); ART.dogfood = bag('#c96a2c', 'dog', '#fff1dc');
+  ART.gift = R(8, 28, 48, 32, 2, '#3d8fd0') + dim('M44 28h12v32H44z') + R(5, 20, 54, 11, 2, '#58a7e4') + R(27, 20, 10, 40, 0, '#ffd23c') + P('M32 20C22 22 13 15 18 9s13 1 14 11zM32 20c10 2 19-5 14-11s-13 1-14 11z', '#f0b41c') + C(32, 18, 4, '#ffd23c');
+  ART.basket = L('M14 30C14 2 50 2 50 30', '#8f2a1a', 4) + P('M4 28h56l-6 30c0 2-2 2-3 2H13c-1 0-3 0-3-2z', '#d8452e') + dim('M48 28h12l-6 30c0 2-2 2-3 2h-9z') + L('M18 36l2 17M27 36l1 17M37 36l-1 17M46 36l-2 17', '#8f2a1a', 3) + R(2, 25, 60, 7, 3, '#ee6048');
+}
+
+// Shelves of the shop: [Danish, English, colour by day, colour by night]
+const DEPS = {
+  produce: ['Frugt og grønt', 'Fruit and veg', '#a9d977', '#33501f'],
+  bakery: ['Brød', 'Bakery', '#f6cf86', '#594015'],
+  deli: ['Pålæg', 'Cold cuts', '#f8b9a0', '#5b2f22'],
+  meat: ['Kød og fisk', 'Meat and fish', '#f39a96', '#5c2526'],
+  dairy: ['Mejeri og æg', 'Dairy and eggs', '#9fccf4', '#1d4265'],
+  baking: ['Morgenmad og bagning', 'Breakfast and baking', '#e6c39b', '#4f3820'],
+  dry: ['Kolonial', 'Pantry', '#f5b867', '#5e3a0e'],
+  frozen: ['Frost', 'Frozen', '#b4e9ee', '#174b52'],
+  drinks: ['Drikkevarer', 'Drinks', '#f4aac6', '#5a2440'],
+  snacks: ['Slik og snacks', 'Sweets and snacks', '#cfb4f0', '#3f2b60'],
+  baby: ['Baby', 'Baby', '#ffd9a8', '#553a1c'],
+  household: ['Rengøring og papir', 'Cleaning and paper', '#92dbc8', '#17493d'],
+  care: ['Personlig pleje', 'Personal care', '#bcc3f5', '#2b3163'],
+  other: ['Andet', 'Everything else', '#dcd6cb', '#3b3731'],
+};
+
+// key: [Danish, English, extra search words]
+const GOODS = {
+  produce: { banana: ['Bananer', 'Bananas'], apple: ['Æbler', 'Apples'], pear: ['Pærer', 'Pears'], orange: ['Appelsiner', 'Oranges', 'clementiner'], lemon: ['Citroner', 'Lemons', 'lime'], grapes: ['Vindruer', 'Grapes'], strawberry: ['Jordbær', 'Strawberries'], blueberries: ['Blåbær', 'Blueberries'], kiwi: ['Kiwi', 'Kiwi'], watermelon: ['Melon', 'Melon', 'vandmelon'], avocado: ['Avocado', 'Avocado'], tomato: ['Tomater', 'Tomatoes'], cucumber: ['Agurk', 'Cucumber'], pepper: ['Peberfrugt', 'Pepper', 'paprika'], carrot: ['Gulerødder', 'Carrots'], potato: ['Kartofler', 'Potatoes'], onion: ['Løg', 'Onions'], garlic: ['Hvidløg', 'Garlic'], ginger: ['Ingefær', 'Ginger'], leek: ['Porrer', 'Leeks'], broccoli: ['Broccoli', 'Broccoli'], cauliflower: ['Blomkål', 'Cauliflower'], corn: ['Majskolber', 'Corn cobs'], mushroom: ['Champignoner', 'Mushrooms', 'svampe'], lettuce: ['Salat', 'Lettuce'], leaf: ['Spinat', 'Spinach'], herbs: ['Krydderurter', 'Fresh herbs', 'basilikum persille basil'], chilli: ['Chili', 'Chilli'] },
+  bakery: { ryebread: ['Rugbrød', 'Rye bread'], bread: ['Brød', 'Bread', 'franskbrød hvidt'], rolls: ['Boller', 'Rolls', 'rundstykker'], toast: ['Toastbrød', 'Sliced bread', 'sandwichbrød'], burgerbun: ['Burgerboller', 'Burger buns'], croissant: ['Croissanter', 'Croissants', 'wienerbrød'], tortilla: ['Tortillas', 'Tortillas', 'wraps'], crispbread: ['Knækbrød', 'Crispbread'] },
+  deli: { leverpostej: ['Leverpostej', 'Liver pâté'], ham: ['Skinke', 'Ham'], salami: ['Spegepølse', 'Salami'], mackerel: ['Makrel i tomat', 'Mackerel in tomato'], smokedsalmon: ['Røget laks', 'Smoked salmon'], hummus: ['Hummus', 'Hummus'] },
+  meat: { mince: ['Hakket oksekød', 'Minced beef', 'hakkekød fars'], chickenbreast: ['Kyllingebryst', 'Chicken breast', 'kyllingefilet'], chicken: ['Hel kylling', 'Whole chicken'], steak: ['Bøffer', 'Steaks'], porkchop: ['Koteletter', 'Pork chops', 'svinekød flæsk'], bacon: ['Bacon', 'Bacon'], sausages: ['Pølser', 'Sausages', 'medister'], fish: ['Fisk', 'Fish', 'torsk'], salmon: ['Laks', 'Salmon'], prawns: ['Rejer', 'Prawns', 'shrimp'] },
+  dairy: { milk: ['Mælk', 'Milk', 'minimælk letmælk skummetmælk sødmælk'], oatmilk: ['Havredrik', 'Oat drink', 'havremælk'], eggs: ['Æg', 'Eggs'], butter: ['Smør', 'Butter', 'smørbar'], cheese: ['Ost', 'Cheese', 'skiveost'], yoghurt: ['Yoghurt', 'Yoghurt', 'yogurt'], skyr: ['Skyr', 'Skyr'], cream: ['Fløde', 'Cream', 'piskefløde madlavningsfløde'], cremefraiche: ['Creme fraiche', 'Crème fraîche'], feta: ['Feta', 'Feta', 'salatost'], mozzarella: ['Mozzarella', 'Mozzarella'], parmesan: ['Parmesan', 'Parmesan'] },
+  baking: { oats: ['Havregryn', 'Oats'], cereal: ['Morgenmadsprodukt', 'Cereal', 'cornflakes müsli'], coffee: ['Kaffe', 'Coffee'], tea: ['Te', 'Tea'], cocoa: ['Kakao', 'Cocoa'], jam: ['Marmelade', 'Jam', 'syltetøj'], honey: ['Honning', 'Honey'], peanutbutter: ['Peanutbutter', 'Peanut butter', 'jordnøddesmør'], flour: ['Hvedemel', 'Flour', 'mel'], sugar: ['Sukker', 'Sugar'], yeast: ['Gær', 'Yeast'], bakingpowder: ['Bagepulver', 'Baking powder', 'natron'] },
+  dry: { pastabag: ['Pasta', 'Pasta', 'spaghetti penne'], rice: ['Ris', 'Rice'], tinnedtomatoes: ['Hakkede tomater', 'Tinned tomatoes', 'flåede dåse'], tinnedbeans: ['Bønner', 'Beans', 'kidneybønner kikærter chickpeas linser'], tinnedcorn: ['Majs på dåse', 'Tinned corn'], coconutmilk: ['Kokosmælk', 'Coconut milk'], tuna: ['Tun', 'Tuna'], oil: ['Olie', 'Oil', 'olivenolie rapsolie olive'], ketchup: ['Ketchup', 'Ketchup'], mustard: ['Sennep', 'Mustard'], mayo: ['Mayonnaise', 'Mayonnaise'], remoulade: ['Remoulade', 'Remoulade'], soy: ['Soja', 'Soy sauce'], pickles: ['Syltede agurker', 'Pickles', 'agurkesalat'], beetroot: ['Rødbeder', 'Pickled beetroot'], stock: ['Bouillon', 'Stock cubes'], salt: ['Salt', 'Salt'], spices: ['Krydderier', 'Spices', 'peber karry'] },
+  frozen: { frozenpeas: ['Ærter', 'Frozen peas', 'frosne grøntsager'], frozenberries: ['Frosne bær', 'Frozen berries'], fishfingers: ['Fiskepinde', 'Fish fingers'], pizza: ['Pizza', 'Pizza'], fries: ['Pommes frites', 'Chips for the oven', 'fries'], icecream: ['Is', 'Ice cream'] },
+  drinks: { water: ['Vand', 'Water', 'danskvand'], juice: ['Juice', 'Juice', 'appelsinjuice'], squash: ['Saft', 'Squash', 'saftevand'], soda: ['Sodavand', 'Soft drink', 'cola'], beer: ['Øl', 'Beer'], wine: ['Vin', 'Wine', 'rødvin hvidvin'] },
+  snacks: { chips: ['Chips', 'Crisps'], chocolate: ['Chokolade', 'Chocolate', 'pålægschokolade'], candy: ['Slik', 'Sweets', 'candy'], biscuits: ['Kiks', 'Biscuits', 'småkager cookies'], nuts: ['Nødder', 'Nuts', 'mandler almonds'], popcorn: ['Popcorn', 'Popcorn'], raisins: ['Rosiner', 'Raisins'] },
+  baby: { nappies: ['Bleer', 'Nappies', 'diapers'], wipes: ['Vådservietter', 'Baby wipes'], porridge: ['Babygrød', 'Baby porridge'], babyfood: ['Babymos', 'Baby food', 'mos glas'], formula: ['Modermælkserstatning', 'Formula'], dummy: ['Sutter', 'Dummies', 'pacifier'] },
+  household: { toiletpaper: ['Toiletpapir', 'Toilet paper'], kitchenroll: ['Køkkenrulle', 'Kitchen roll'], napkins: ['Servietter', 'Napkins'], detergent: ['Vaskemiddel', 'Laundry detergent', 'vaskepulver skyllemiddel'], dishsoap: ['Opvaskemiddel', 'Washing-up liquid'], dishtabs: ['Opvasketabs', 'Dishwasher tablets'], cleaner: ['Rengøringsspray', 'Cleaning spray'], sponge: ['Svampe til opvask', 'Sponges', 'karklude'], trashbags: ['Affaldsposer', 'Bin bags', 'skraldeposer fryseposer'], foil: ['Folie og bagepapir', 'Foil and baking paper', 'sølvpapir film'], candles: ['Stearinlys', 'Candles', 'fyrfadslys'], bulb: ['Elpærer', 'Light bulbs', 'lampe'], batteries: ['Batterier', 'Batteries'] },
+  care: { toothpaste: ['Tandpasta', 'Toothpaste'], toothbrush: ['Tandbørster', 'Toothbrushes'], shampoo: ['Shampoo', 'Shampoo', 'balsam'], soap: ['Håndsæbe', 'Hand soap', 'sæbe'], deodorant: ['Deodorant', 'Deodorant'], pads: ['Bind', 'Pads', 'tamponer'], plasters: ['Plastre', 'Plasters'], sunscreen: ['Solcreme', 'Sunscreen'], razor: ['Skrabere', 'Razors', 'barberblade'] },
+  other: { flowers: ['Blomster', 'Flowers'], gift: ['Gave', 'Present'], catfood: ['Kattemad', 'Cat food'], dogfood: ['Hundemad', 'Dog food'], basket: ['Andet', 'Something else'] },
+};
+</script>
+<script>
+// Stand-alone sync: a free Firebase Realtime Database reached with plain fetch and EventSource.
+// The page's link carries the database address and the family's secret code after the #.
+{
+const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebasedatabase\.app|firebaseio\.com)$/i, CODE = /^[a-z0-9]{24,40}$/;
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem('indkob.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('indkob.' + k, JSON.stringify(v)); } catch {} } };
+const da = /^(da|nb|nn|no)/i.test(navigator.language), T = (a, b) => da ? a : b;
+const read = s => { const [host, code] = decodeURIComponent(s || '').replace(/^#/, '').split('~'); return HOST.test(host || '') && CODE.test(code || '') ? { host, code } : null; };
+let cfg = read(location.hash) || read(ls.get('family'));
+const linkOf = c => location.href.split('#')[0] + '#' + c.host + '~' + c.code;
+const base = c => `https://${c.host}/families/${c.code}`;
+
+function makeDb(c) {
+  const key = c.code.slice(0, 8); let tree = ls.get('tree.' + key), out = ls.get('out.' + key) || [], synced = false, busy = false, es, lastOk = null;
+  const real = p => p.replace(/^lists\/([^/]+)\/items/, 'items/$1');
+  const at = p => p.split('/').reduce((o, k) => o?.[k], tree), subs = new Set();
+  function put(p, v, merge) {
+    const ks = p.split('/').filter(Boolean); if (!ks.length) { tree = merge ? { ...tree, ...v } : v; return; }
+    const root = { ...tree }; let o = root; for (const k of ks.slice(0, -1)) o = o[k] = { ...o[k] };
+    const last = ks.at(-1); if (v === null) delete o[last]; else o[last] = merge ? { ...o[last], ...v } : v; tree = root;
+  }
+  const store = () => { ls.set('tree.' + key, tree); ls.set('out.' + key, out); };
+  const emit = s => s.next({ docs: Object.entries(at(s.p) || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => ({ id, exists: true, data: () => v })), metadata: { fromCache: !synced || lastOk === false } });
+  const fire = () => subs.forEach(emit);
+  const conn = ok => { if (ok !== lastOk) { lastOk = ok; dispatchEvent(new CustomEvent('conn', { detail: ok })); } };
+  async function flush() {
+    if (busy) return; busy = true;
+    try { while (out.length) {
+      const w = out[0], r = await fetch(`${base(c)}/${w.p}.json?print=silent`, { method: w.m, body: w.m === 'DELETE' ? undefined : JSON.stringify(w.v) });
+      if (!r.ok && (r.status >= 500 || r.status === 429)) throw 0;
+      out.shift(); store(); if (!r.ok) dispatchEvent(new CustomEvent('unsaved'));
+    } } catch { conn(false); setTimeout(flush, 5000); }
+    busy = false;
+  }
+  function apply(w) { put(w.p, w.m === 'DELETE' ? null : w.v, w.m === 'PATCH'); }
+  async function change(m, p, v) { const w = { m, p: real(p), v }; out.push(w); apply(w); store(); fire(); flush(); }
+  function listen() {
+    es?.close(); es = new EventSource(base(c) + '.json');
+    const got = merge => e => { const { path, data } = JSON.parse(e.data); put(path, data, merge); out.forEach(apply); synced = true; store(); conn(true); fire(); flush(); };
+    es.addEventListener('put', got(false)); es.addEventListener('patch', got(true));
+    es.addEventListener('cancel', () => conn(false));
+    es.onerror = () => { conn(false); if (es.readyState === 2) setTimeout(listen, 5000); };
+  }
+  listen(); flush();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { listen(); flush(); } });
+  addEventListener('online', () => { listen(); flush(); }); addEventListener('offline', () => conn(false));
+  const id = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => (b % 36).toString(36)).join('');
+  const doc = p => ({ id: p.split('/').pop(), set: v => change('PUT', p, v), update: v => change('PATCH', p, v), delete: () => change('DELETE', p) });
+  return { doc, collection: p => ({ doc: i => doc(p + '/' + (i || id())), onSnapshot(next) { const s = { p: real(p), next }; subs.add(s); setTimeout(() => { if (subs.has(s) && (tree || synced)) emit(s); }); return () => subs.delete(s); } }) };
+}
+
+const RULES = `{
+  "rules": {
+    "families": {
+      "$code": {
+        ".read": "$code.length >= 24",
+        ".write": "$code.length >= 24"
+      }
+    }
+  }
+}`;
+async function copy(text, b) { try { await navigator.clipboard.writeText(text); } catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } const o = b.textContent; b.textContent = T('Kopieret', 'Copied'); setTimeout(() => b.textContent = o, 1800); }
+window.shareFamily = async b => { const url = linkOf(cfg); if (navigator.share) { try { return await navigator.share({ title: T('Familiens indkøb', 'Family shopping'), url }); } catch (e) { if (e.name === 'AbortError') return; } } copy(url, b); };
+
+if (cfg) {
+  ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(null, '', linkOf(cfg));
+  let db; window.claude = { use: async n => n === 'db' ? (db ||= makeDb(cfg)) : null };
+} else {
+  window.SETUP = true;
+  document.querySelector('nav').hidden = true; document.querySelector('header').hidden = true;
+  document.getElementById('main').innerHTML = `<style>.set{padding:24px max(16px,calc(50vw - 300px)) 40px;display:grid;gap:18px}.set svg{width:150px;height:150px;margin:auto}.set ol{margin:0;padding-left:24px;display:grid;gap:10px}.set input{width:100%;height:52px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;background:var(--bg)}.set pre{margin:0;padding:12px;border-radius:12px;background:light-dark(#f3efe7,#26211c);font-size:13px;overflow-x:auto}.set a{color:var(--red);font-weight:600}#err{color:var(--red);font-weight:600}</style>
+  <form class="set"><svg viewBox="0 0 64 64" aria-hidden="true">${ART.basket}</svg><h1>${T('Familiens indkøb', 'Family shopping')}</h1>
+  <p>${T('Har en i familien allerede sat appen op? Så skal du bare åbne det link, de har sendt dig. Ellers gør du det her én gang:', 'Has someone in the family already set this up? Then just open the link they sent you. Otherwise, do this once:')}</p>
+  <ol><li>${T('Åbn', 'Open')} <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> ${T('med en Google-konto, og opret et projekt. Google Analytics kan slås fra.', 'with a Google account and create a project. Google Analytics can be off.')}</li>
+  <li>${T('Vælg <b>Realtime Database</b> (under Databases & Storage), tryk <b>Create database</b>, vælg Belgien og <b>Locked mode</b>.', 'Choose <b>Realtime Database</b> (under Databases & Storage), press <b>Create database</b>, pick Belgium and <b>Locked mode</b>.')}</li>
+  <li>${T('Åbn fanen <b>Rules</b>, erstat alt med teksten herunder, og tryk <b>Publish</b>.', 'Open the <b>Rules</b> tab, replace everything with the text below and press <b>Publish</b>.')}</li>
+  <li>${T('Åbn fanen <b>Data</b>, kopiér adressen, der begynder med https://, og sæt den ind her.', 'Open the <b>Data</b> tab, copy the address that starts with https:// and paste it here.')}</li></ol>
+  <pre>${RULES}</pre><button type="button" class="btn alt" id="rules">${T('Kopiér reglerne', 'Copy the rules')}</button>
+  <input id="dburl" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${T('Databasens adresse', 'Database address')}" placeholder="https://….firebasedatabase.app"><p id="err" role="alert" hidden></p>
+  <button class="btn">${T('Opret familiens liste', 'Create the family list')}</button></form>`;
+  document.getElementById('rules').onclick = e => copy(RULES, e.target);
+  document.querySelector('.set').onsubmit = async e => {
+    e.preventDefault(); const err = document.getElementById('err'), bad = s => { err.textContent = s; err.hidden = false; };
+    const host = document.getElementById('dburl').value.trim().replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
+    if (!HOST.test(host)) return bad(T('Adressen skal ende på firebasedatabase.app eller firebaseio.com.', 'The address must end in firebasedatabase.app or firebaseio.com.'));
+    const abc = 'abcdefghijkmnpqrstuvwxyz23456789', code = [...crypto.getRandomValues(new Uint8Array(28))].map(b => abc[b % 32]).join(''), c = { host, code };
+    try {
+      const r = await fetch(base(c) + '.json', { method: 'PUT', body: JSON.stringify({ stores: { ours: { name: T('Vores butik', 'Our store'), at: 1, order: Object.keys(DEPS) } }, lists: { weekly: { name: T('Dagligvarer', 'Groceries'), store: 'ours', at: 1 } } }) });
+      if (r.status === 401 || r.status === 403) return bad(T('Databasen siger nej. Sæt reglerne ind under Rules, og tryk Publish (trin 3).', 'The database refused. Paste the rules under Rules and press Publish (step 3).'));
+      if (!r.ok) return bad(T('Databasen svarede ikke rigtigt. Tjek adressen.', 'The database did not answer properly. Check the address.'));
+      location.hash = host + '~' + code; location.reload();
+    } catch { bad(T('Kunne ikke nå databasen. Tjek adressen og forbindelsen.', 'Could not reach the database. Check the address and your connection.')); }
+  };
+}
+}
+</script>
+<script>
+{
+const $ = i => document.getElementById(i), has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const mem = { get(k) { try { return localStorage.getItem('indkob.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('indkob.' + k, v); } catch {} } };
+let lang = mem.get('lang') || (/^(da|nb|nn|no)/i.test(navigator.language) ? 'da' : 'en');
+const t = (da, en) => lang === 'da' ? da : en, L = a => a[lang === 'da' ? 0 : 1];
+const DEFAULT = Object.keys(DEPS);
+const CAT = {}; for (const d in GOODS) for (const k in GOODS[d]) CAT[k] = { dep: d, w: GOODS[d][k] };
+document.head.appendChild(document.createElement('style')).textContent = Object.entries(DEPS).map(([k, d]) => `.d-${k}{--c:light-dark(${d[2]},${d[3]})}`).join('');
+
+const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${has(ART, k) ? ART[k] : ART.basket}</svg>`;
+
+// ---------- state
+let db = null, view = 'list', q = '', sheet = null, listId = mem.get('list'), lists = [], stores = [], listsIn = false, itemsIn = false, late = false, readOnly = false, noDb = false;
+const goods = new Map(); let goodsIn = false;
+const server = new Map(), items = new Map(), pend = new Map(), mine = new Map(), fresh = new Set();
+const list = () => lists.find(l => l.id === listId), store = () => stores.find(s => s.id === list()?.store) || stores[0];
+const order = () => { const o = (Array.isArray(store()?.order) ? store().order : []).filter(d => has(DEPS, d)); return [...new Set([...o, ...DEFAULT])]; };
+const info = id => {
+  const i = items.get(id), g = goods.get(id) || {}, c = has(CAT, id) ? CAT[id] : null, b = g.base && g.base !== id && !goods.get(g.base)?.base ? info(g.base) : null;
+  const pic = g.pic || b?.pic || (c ? id : i?.pic), dep = [g.dep, i?.dep, b?.dep, c?.dep].find(d => typeof d === 'string' && has(DEPS, d)) || 'other';
+  const name = String(b ? b.name : g.name || (c ? L(c.w) : i?.name || '?')), kind = b ? String(g.kind || '') : '';
+  return { id, name, kind, full: kind ? name + ', ' + kind : name, base: b ? b.id : null, pic, dep, qty: Math.max(1, Math.min(99, i?.qty | 0)), note: String(i?.note || ''), state: i?.state || 'off', n: i?.n | 0, hidden: !!g.hidden, custom: !c && !b };
+};
+const byState = s => [...items.keys()].filter(k => items.get(k).state === s).map(info);
+
+// ---------- saving: one write at a time per document, later edits merged into the next
+async function push(path, id) {
+  const p = pend.get(id); if (p.busy) return; p.busy = true;
+  while (Object.keys(p.patch).length) {
+    const patch = p.patch; p.patch = {}; const ref = db.doc(path);
+    try { if (server.has(id)) { try { await ref.update(patch); } catch (e) { if (e?.code !== 'invalid_argument') throw e; await ref.set({ ...items.get(id) }); } } else await ref.set({ ...items.get(id) }); }
+    catch (e) { p.patch = {}; server.has(id) ? items.set(id, server.get(id)) : items.delete(id); say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')); }
+  }
+  pend.delete(id); draw();
+}
+function save(id, patch) {
+  if (!can()) return false;
+  items.set(id, { ...items.get(id), ...patch }); mine.set(id, Date.now());
+  const p = pend.get(id) || { patch: {} }; Object.assign(p.patch, patch); pend.set(id, p);
+  push(`lists/${listId}/items/${id}`, id); return true;
+}
+function can() {
+  if (readOnly) { say(t('Du kan kun se listen. Bed om at blive inviteret som redaktør.', 'You can only view this list. Ask to be invited as an Editor.')); return false; }
+  if (!db || !itemsIn) { say(t('Listen er ikke hentet endnu.', 'The list has not loaded yet.')); return false; }
+  return true;
+}
+// the family's own changes to what the shelves hold: names, pictures, kinds and removals
+function setGood(id, patch) {
+  if (!can()) return false;
+  if (!goodsIn) { say(t('Varerne er ikke hentet endnu.', 'The groceries have not loaded yet.')); return false; }
+  const i = info(id), old = goods.get(id), full = { ...(i.custom && !patch.base ? { name: i.name, pic: i.pic || 'basket', dep: i.dep } : {}), ...old, ...patch };
+  goods.set(id, full); write(db.doc('goods/' + id).set(full)); return true;
+}
+const slug = s => fold(s).normalize('NFKD').replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || Date.now().toString(36);
+const kindsOf = base => [...goods.keys()].filter(k => goods.get(k).base === base).map(info).filter(i => !i.hidden);
+const write = p => p.catch(() => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
+function add(id, qty = 1, extra = {}) {
+  const i = items.get(id), on = i?.state === 'need';
+  if (goods.get(id)?.hidden && !setGood(id, { hidden: false })) return;
+  if (save(id, { ...extra, state: 'need', qty: on ? Math.min(99, info(id).qty + qty) : qty, ...(on ? {} : { note: '', n: (i?.n | 0) + 1 }) })) { fresh.add(id); draw(); return true; }
+}
+
+// ---------- live data
+let unsub = null;
+function openList(id) {
+  unsub?.(); unsub = null; listId = id; mem.set('list', id || ''); server.clear(); items.clear(); mine.clear(); itemsIn = false;
+  if (!id) return draw();
+  let first = true;
+  unsub = db.collection(`lists/${id}/items`).onSnapshot(s => {
+    const seen = new Set(), came = [];
+    for (const d of s.docs) {
+      const v = d.data(), old = items.get(d.id); seen.add(d.id); server.set(d.id, v);
+      if (pend.has(d.id)) continue;
+      items.set(d.id, v);
+      if (!first && v.state === 'need' && old?.state !== 'need' && Date.now() - (mine.get(d.id) || 0) > 6000) { came.push(d.id); fresh.add(d.id); }
+    }
+    for (const k of [...items.keys()]) if (!seen.has(k) && !pend.has(k)) { items.delete(k); server.delete(k); }
+    if (!s.metadata.fromCache) { late = false; first = false; }
+    itemsIn = true; draw();
+    if (came.length) say(t('Nyt på listen: ', 'New on the list: ') + came.map(k => info(k).full).join(', '));
+  }, () => { late = true; draw(); });
+  draw();
+}
+async function start() {
+  const timer = setTimeout(() => { late = true; draw(); }, 10000);
+  db = await claude.use('db').catch(() => null);
+  if (!db) { clearTimeout(timer); noDb = true; return draw(); }
+  claude.use('user').then(u => u?.can?.('data.write')).then(ok => { if (ok === false) { readOnly = true; draw(); } }).catch(() => {});
+  const dead = () => { clearTimeout(timer); late = true; draw(); };
+  db.collection('lists').onSnapshot(s => {
+    lists = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (!s.metadata.fromCache) { clearTimeout(timer); late = false; listsIn = true; }
+    if (!list()) { if (lists.length) openList(lists[0].id); else if (listsIn) openList(null); } else if (!unsub) openList(listId);
+    draw();
+  }, dead);
+  db.collection('goods').onSnapshot(s => { goods.clear(); s.docs.forEach(d => goods.set(d.id, d.data())); if (!s.metadata.fromCache || s.docs.length) goodsIn = true; draw(); }, dead);
+  db.collection('stores').onSnapshot(s => { stores = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.at || 0) - (b.at || 0)); if (!drag) draw(); }, dead);
+}
+
+// ---------- drawing
+const dots = '<i><svg width="16" height="16" fill="currentColor"><circle cx="2.500" cy="8" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="13.500" cy="8" r="2"/></svg></i>';
+const tile = (i, mode) => {
+  const on = i.state === 'need', shop = mode === 'need', got = shop && i.state === 'got', id = esc(i.id), nm = esc(i.full), sub = [i.kind, shop ? i.note : ''].filter(Boolean).join(' · ');
+  return `<div class="it${fresh.has(i.id) ? ' pop' : ''}${got ? ' gone' : ''}"><button class="go" data-a="${shop ? 'tick' : 'add'}" data-id="${id}" data-f="${mode}-${id}" ${shop ? `aria-pressed="${got}" aria-label="${nm}, ${i.qty}. ${t('I kurven', 'In the basket')}"` : ''}>${art(i.pic)}${shop ? '' : on ? `<span class="cnt">${i.qty}</span>` : '<span class="plus" aria-hidden="true">+</span>'}<span class="tag${sub ? ' two' : ''}"><b>${esc(i.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`
+    + (got ? '<span class="ok"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l4 4 8-9"/></svg></span>' : '')
+    + (shop && i.qty > 1 ? `<span class="n">${i.qty}</span>` : '')
+    + `<button class="more${shop ? '' : ' plain'}" data-a="edit" data-id="${id}" data-f="e-${id}" aria-label="${t('Ret', 'Edit')} ${nm}">${dots}</button>`
+    + (!shop && on ? `<button class="pm l" data-a="less" data-id="${id}" data-f="l-${id}" aria-label="${t('Færre', 'Fewer')} ${nm}">−</button><button class="pm r" data-a="plus" data-id="${id}" data-f="p-${id}" aria-label="${t('Flere', 'More')} ${nm}">+</button>` : '') + '</div>';
+};
+const plusTile = d => `<div class="it newt"><button class="go" data-a="newin" data-id="${d}" data-f="n-${d}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" stroke-dasharray="7 8"/><path d="M32 22v20M22 32h20"/></svg><span></span><span class="tag">${t('Ny vare', 'New item')}</span></button></div>`;
+const band = (d, arr, mode, extra = '') => arr.length ? `<section class="band d-${d}" id="s-${d}" style="--k:${Math.min(3, arr.length)}"><h2>${L(DEPS[d])}</h2><div class="shelf ${mode}">${arr.map(i => tile(i, mode)).join('')}${extra}</div></section>` : '';
+const sortName = a => a.sort((x, y) => x.full.localeCompare(y.full, lang));
+
+function drawList() {
+  if (!listId && listsIn) return `<div class="empty d-produce">${art('basket')}<h2>${t('Lav jeres første liste', 'Make your first list')}</h2><button class="btn" data-a="lists">${t('Ny liste', 'New list')}</button></div>`;
+  if (!itemsIn) return `<div class="empty d-produce">${art('basket')}<p>${late || noDb ? '' : t('Henter listen', 'Loading the list')}</p></div>`;
+  const all = sortName([...byState('need'), ...byState('got')]), left = byState('need').length, got = all.length - left;
+  if (!all.length) return `<div class="empty d-produce">${art('basket')}<h2>${t('Listen er tom', 'The list is empty')}</h2><p>${t('Tryk på det, I mangler. Det dukker op hos hele familien med det samme.', 'Tap what you need. It shows up for the whole family right away.')}</p><button class="btn" data-a="view" data-id="add">${t('Tilføj varer', 'Add groceries')}</button></div>`;
+  const done = got ? `<div class="done"><h2>${left ? got + ' ' + t('i kurven', 'in the basket') : t('Alt er i kurven', 'Everything is in the basket')}</h2><button class="btn${left ? ' alt' : ''}" data-a="clear">${t('Færdig, ryd kurven', 'Done, empty the basket')}</button></div>` : '';
+  return (left ? '' : done) + `<div class="flow">${order().map(d => band(d, all.filter(i => i.dep === d), 'need')).join('')}</div>` + (left ? done : '');
+}
+const fold = s => s.toLowerCase().trim();
+const parse = s => { const m = /^(\d{1,2})\s*x?\s+(.+)$/i.exec(s.trim()); return m ? [Math.max(1, +m[1]), m[2]] : [1, s.trim()]; };
+const catalogue = hidden => {
+  const own = [...new Set([...goods.keys(), ...items.keys()])].filter(k => !has(CAT, k)).map(info), out = [];
+  for (const i of [...Object.keys(CAT).filter(k => k !== 'basket').map(info), ...own.filter(i => !i.base)]) out.push(i, ...sortName(own.filter(v => v.base === i.id)));
+  return out.filter(i => i.hidden === !!hidden && i.name !== '?');
+};
+function matches(s, hidden) {
+  s = fold(s); return catalogue(hidden).map(i => {
+    const n = fold(i.name), all = fold([i.name, i.kind, ...(has(CAT, i.base || i.id) ? CAT[i.base || i.id].w : [])].join(' ')), k = i.kind ? .5 : 0;
+    return { i, r: n === s || fold(i.kind) === s ? k : fold(i.full.replace(',', '')) === s ? 0 : n.startsWith(s) ? 1 + k : (' ' + all).includes(' ' + s) ? 2 + k : all.includes(s) ? 3 + k : 9 };
+  }).filter(x => x.r < 9).sort((a, b) => a.r - b.r || a.i.full.localeCompare(b.i.full, lang)).map(x => x.i);
+}
+const removed = arr => arr.length ? `<section class="band d-other"><h2>${t('Fjernede varer', 'Removed items')}</h2><p style="padding:0 max(16px,calc(50vw - 560px))">${t('Tryk på en vare for at få den tilbage.', 'Tap an item to bring it back.')}</p><div class="shelf add">${arr.map(i => tile(i, 'add').replace('data-a="add"', 'data-a="back"')).join('')}</div></section>` : '';
+function drawAdd() {
+  const all = catalogue();
+  if (q.trim()) {
+    const [, s] = parse(q), m = matches(s);
+    const own = `<button class="new" data-a="new">${art('basket')}<span>${t('Tilføj', 'Add')} “${esc(s)}”<small>${t('Vælg selv billede og hylde', 'Choose its picture and shelf')}</small></span></button>`;
+    const groups = [...new Set(m.map(i => i.dep))].map(d => band(d, m.filter(i => i.dep === d), 'add')).join('');
+    return groups + removed(matches(s, true)) + (m.some(i => fold(i.name) === fold(s)) ? '' : own);
+  }
+  const usual = [...items.keys()].map(info).filter(i => i.n > 1 && !i.hidden).sort((a, b) => b.n - a.n).slice(0, 9);
+  return (usual.length ? `<section class="band d-other"><h2>${t('Køber I tit', 'You often buy')}</h2><div class="shelf add">${usual.map(i => tile(i, 'add')).join('')}</div></section>` : '') + order().map(d => band(d, all.filter(i => i.dep === d), 'add', plusTile(d))).join('') + removed(catalogue(true));
+}
+const face = { produce: 'apple', bakery: 'bread', deli: 'salami', meat: 'steak', dairy: 'cheese', baking: 'coffee', dry: 'pastabag', frozen: 'icecream', drinks: 'juice', snacks: 'candy', baby: 'nappies', household: 'toiletpaper', care: 'toothpaste', other: 'gift' };
+function drawStore() {
+  const o = order(), arrow = d => `<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  return `<div class="pad"><div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}<button class="chip" data-a="newstore">${t('+ Ny butik', '+ New store')}</button></div><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
+  <div class="end">${t('Indgang', 'Entrance')}</div><ol class="route" id="route">${o.map((d, n) => `<li class="d-${d}" data-d="${d}"><span class="grip" aria-hidden="true"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></span>${art(face[d])}<b>${L(DEPS[d])}</b><button data-a="mv" data-id="${d}" data-n="-1" data-f="u-${d}" aria-label="${L(DEPS[d])} ${t('op', 'up')}" ${n ? '' : 'disabled'}>${arrow('M3 12l6-6 6 6')}</button><button data-a="mv" data-id="${d}" data-n="1" data-f="d-${d}" aria-label="${L(DEPS[d])} ${t('ned', 'down')}" ${n < o.length - 1 ? '' : 'disabled'}>${arrow('M3 6l6 6 6-6')}</button></li>`).join('')}</ol><div class="end">${t('Kassen', 'Checkout')}</div>
+  <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button><button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
+}
+let drag = null;
+function draw() {
+  if (drag) return;
+  document.documentElement.lang = lang;
+  const need = byState('need').length, got = byState('got').length;
+  $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'store' ? t('Butikken', 'The store') : list()?.name || t('Indkøb', 'Shopping');
+  $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
+  $('sub').textContent = view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${list()?.name || ''}: ${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : '', store()?.name].filter(Boolean).join(' · ');
+  const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
+  $('note').hidden = !msg; if ($('note').textContent !== msg) $('note').textContent = msg;
+  $('theme').setAttribute('aria-label', dark() ? t('Skift til lys', 'Switch to light') : t('Skift til mørk', 'Switch to dark'));
+  $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 2v1M13 23v1M2 13h1M23 13h1M5 5l1 1M20 20l1 1M5 21l1-1M20 6l1-1' : 'M22 15.500A9.500 9.500 0 1 1 10.500 4a7.500 7.500 0 0 0 11.500 11.500z');
+  $('find').hidden = view !== 'add'; $('q').placeholder = t('Søg, fx 2 mælk', 'Search, e.g. 2 milk'); $('q').setAttribute('aria-label', t('Søg varer', 'Search groceries'));
+  const jump = q.trim() ? '' : order().map(d => `<button class="d-${d}" data-a="jump" data-id="${d}">${L(DEPS[d])}</button>`).join('');
+  if ($('jump').dataset.h !== jump) { $('jump').dataset.h = jump; $('jump').innerHTML = jump; }
+  [...$('nav').children].forEach(b => { b.lastElementChild.textContent = { list: t('Listen', 'List'), add: t('Tilføj', 'Add'), store: t('Butikken', 'Store') }[b.dataset.v]; b.dataset.v === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  const f = document.activeElement?.dataset?.f, html = view === 'add' ? drawAdd() : view === 'store' ? drawStore() : drawList();
+  if (html !== draw.last) { draw.last = html; $('main').innerHTML = html; if (f) $('main').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); }
+  if (fresh.size) { clearTimeout(draw.t); draw.t = setTimeout(() => { fresh.clear(); document.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); draw.last = null; }, 600); }
+  keep();
+}
+function go(v) { view = v; q = ''; $('q').value = ''; draw(); scrollTo(0, 0); }
+
+let toastT;
+function say(text, undo) {
+  const b = $('toast'); b.textContent = ''; b.append(Object.assign(document.createElement('span'), { textContent: text }));
+  b.style.paddingRight = undo ? '' : '16px';
+  if (undo) { const u = Object.assign(document.createElement('button'), { textContent: t('Fortryd', 'Undo') }); u.onclick = () => { b.hidden = true; undo(); draw(); }; b.append(u); }
+  b.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, undo ? 6000 : 4000);
+}
+
+// ---------- sheets
+const top = (h, pic, dep) => `<div class="hd ${dep ? 'd-' + dep : ''}">${pic ? art(pic) : ''}<h2>${esc(h)}</h2><button type="button" class="x" data-a="shut" aria-label="${t('Luk', 'Close')}">×</button></div>`;
+const depPick = s => `<div class="dep" role="group" aria-label="${t('Hylde', 'Shelf')}">${order().map(d => `<button type="button" class="d-${d}" data-a="sdep" data-id="${d}" aria-pressed="${s.dep === d}">${L(DEPS[d])}</button>`).join('')}</div>`;
+const pics = s => `<div class="pics" role="group" aria-label="${t('Billede', 'Picture')}">${order().flatMap(d => Object.keys(GOODS[d]).map(k => `<button type="button" class="d-${d}" data-a="spic" data-id="${k}" aria-pressed="${s.pic === k}" aria-label="${L(CAT[k].w)}">${art(k)}</button>`)).join('')}</div>`;
+const SHEET = {
+  edit: s => { const on = s.state !== 'off', base = s.base || s.id, ks = kindsOf(base); return top(s.name, s.pic, s.dep) + `<div class="qty"><button type="button" data-a="sq" data-n="-1" aria-label="${t('Færre', 'Fewer')}">−</button><output>${s.qty}</output><button type="button" data-a="sq" data-n="1" aria-label="${t('Flere', 'More')}">+</button></div>
+    <label>${t('Hvilken slags?', 'Which kind?')}<input id="f-kind" data-k="kind" maxlength="40" value="${esc(s.kind)}" placeholder="${base === 'flour' ? 'Tipo 00' : t('fx mærke, type eller størrelse', 'e.g. brand, type or size')}"></label>${ks.length ? `<div class="kinds">${[{ kind: '' }, ...ks].map(k => `<button type="button" class="chip" data-a="skind" data-id="${esc(k.kind)}" aria-pressed="${fold(s.kind) === fold(k.kind)}">${esc(k.kind) || t('Lige meget', 'Any kind')}</button>`).join('')}</div>` : ''}
+    <label>${t('Besked til denne gang', 'Note for this time')}<input id="f-note" data-k="note" maxlength="60" value="${esc(s.note)}" placeholder="${t('fx kun hvis på tilbud', 'e.g. only if on offer')}"></label>
+    <button class="btn">${on ? t('Gem', 'Save') : t('Sæt på listen', 'Put on the list')}</button>${on ? `<button type="button" class="btn alt" data-a="off">${t('Fjern fra listen', 'Remove from the list')}</button>` : `<button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`}
+    ${s.more ? `${s.base ? '' : `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}"></label>`}${pics(s)}${depPick(s)}` : `<button type="button" class="lnk" data-a="smore">${t('Ret navn, billede og hylde', 'Edit name, picture and shelf')}</button>`}
+    <button type="button" class="btn bad" data-a="hide">${t('Fjern varen fra butikken', 'Remove this item from the store')}</button>`; },
+  item: s => top(t('Ny vare', 'New item'), s.pic, s.dep) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label>${pics(s)}${depPick(s)}<button class="btn">${t('Sæt på listen', 'Put on the list')}</button><button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`,
+  lists: s => top(t('Jeres lister', 'Your lists')) + `<div class="pick">${lists.map(l => `<button type="button" data-a="uselist" data-id="${esc(l.id)}" aria-pressed="${l.id === listId}">${esc(l.name)}</button>`).join('')}</div>
+    <label>${t('Ny liste', 'New list')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}" placeholder="${t('fx Sommerhus', 'e.g. Holiday house')}"></label><button class="btn">${t('Opret liste', 'Create list')}</button>${list() ? `<button type="button" class="btn alt" data-a="editlist">${t('Omdøb eller slet', 'Rename or delete')} “${esc(list().name)}”</button>` : ''}`,
+  name: s => top(s.title) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label><button class="btn">${t('Gem', 'Save')}</button>${s.id && (s.col === 'lists' ? lists : stores).length > 1 ? `<button type="button" class="btn bad" data-a="del">${s.sure ? t('Tryk igen for at slette', 'Tap again to delete') : t('Slet', 'Delete')}</button>` : ''}`,
+};
+function open(s) { sheet = s; paint(); if (!$('dlg').open) $('dlg').showModal(); keep(); }
+function paint() { const p = $('dlg').querySelector('.pics')?.scrollTop || 0, y = $('dlg').scrollTop; $('dlg').innerHTML = `<form method="dialog">${SHEET[sheet.t](sheet)}</form>`; const e = $('dlg').querySelector('.pics'); if (e) e.scrollTop = p; $('dlg').scrollTop = y; }
+function shut() { sheet = null; $('dlg').close(); keep(); }
+// saves what the sheet says about an item; list = also put it on the list
+function keepItem(s, list) {
+  const name = (s.name || '').trim();
+  if (s.t === 'item') {
+    const id = 'x-' + slug(name); if (!setGood(id, { name, pic: s.pic, dep: s.dep, hidden: false })) return false;
+    if (list) add(id, s.qty); q = ''; $('q').value = ''; say(name + (list ? t(' er på listen', ' is on the list') : t(' er gemt i butikken', ' is saved in the store'))); return true;
+  }
+  const was = info(s.id), base = was.base || s.id, kind = s.kind.trim(), patch = {};
+  if (!was.base && name && name !== was.name) patch.name = name;
+  if (s.pic !== was.pic) patch.pic = s.pic; if (s.dep !== was.dep) patch.dep = s.dep;
+  if (Object.keys(patch).length && !setGood(s.id, patch)) return false;
+  let id = base;
+  if (kind) {
+    id = [...goods.keys()].find(k => goods.get(k).base === base && fold(String(goods.get(k).kind)) === fold(kind)) || base + '--' + slug(kind);
+    if ((!goods.has(id) || goods.get(id).hidden) && !setGood(id, { base, kind, hidden: false })) return false;
+  }
+  if (!list) { say(info(id).full + t(' er gemt i butikken', ' is saved in the store')); return true; }
+  const to = { qty: s.qty, note: s.note.trim() };
+  if (id === s.id && was.state !== 'off') return save(id, to);
+  if (goods.get(id)?.hidden && !setGood(id, { hidden: false })) return false;
+  if (!save(id, { ...to, state: was.state === 'got' ? 'got' : 'need', n: info(id).n + 1 })) return false;
+  if (id !== s.id && was.state !== 'off') save(s.id, { state: 'off' });
+  fresh.add(id); return true;
+}
+$('dlg').addEventListener('close', () => { sheet = null; });
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) shut(); });
+$('dlg').addEventListener('input', e => { if (sheet && e.target.dataset.k) { sheet[e.target.dataset.k] = e.target.value; keep(); } });
+$('dlg').addEventListener('submit', e => {
+  e.preventDefault(); const s = sheet, name = (s.name || '').trim();
+  if (s.t === 'edit' || s.t === 'item') { if (s.t === 'item' && !name) return $('f-name').focus(); if (!keepItem(s, true)) return; return shut(), draw(); }
+  if (!name) return $('f-name').focus();
+  {
+    if (readOnly || !db) return can();
+    const col = s.t === 'lists' ? 'lists' : s.col;
+    if (s.id) write(db.doc(`${col}/${s.id}`).update({ name }));
+    else {
+      const ref = db.collection(col).doc();
+      if (col === 'lists') { write(ref.set({ name, store: store()?.id || null, at: Date.now() })); lists.push({ id: ref.id, name, store: store()?.id, at: Date.now() }); openList(ref.id); view = 'list'; }
+      else { write(ref.set({ name, order: order(), at: Date.now() }).then(() => listId && db.doc('lists/' + listId).update({ store: ref.id }))); }
+    }
+  }
+  shut(); draw();
+});
+
+// ---------- taps
+const setOrder = o => { if (readOnly || !db) return can(); const s = store(); if (s) { s.order = o; write(db.doc('stores/' + s.id).update({ order: o })); } else { const ref = db.collection('stores').doc(); write(ref.set({ name: t('Vores butik', 'Our store'), order: o, at: Date.now() })); } };
+const ACT = {
+  view: d => go(d.id), jump: d => $('s-' + d.id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }),
+  tick(d) { const i = info(d.id), to = i.state === 'need' ? 'got' : 'need'; if (save(d.id, { state: to }) && to === 'got') say(i.full + t(' er i kurven', ' is in the basket'), () => save(d.id, { state: 'need' })); },
+  add(d) { const [n] = q.trim() ? parse(q) : [1]; add(d.id, n); }, plus: d => add(d.id, 1),
+  less(d) { const i = info(d.id); save(d.id, i.qty > 1 ? { qty: i.qty - 1 } : { state: 'off' }); },
+  clear() { const g = byState('got'); if (g.every(i => save(i.id, { state: 'off' }))) say(t('Kurven er ryddet', 'The basket is empty'), () => g.forEach(i => save(i.id, { state: 'got' }))); },
+  edit: d => open({ t: 'edit', ...info(d.id) }), newin(d) { if (can()) open({ t: 'item', name: '', qty: 1, pic: face[d.id], dep: d.id }); }, back(d) { if (setGood(d.id, { hidden: false })) say(info(d.id).full + t(' er tilbage på hylden', ' is back on the shelf')); }, new() { const [n, s] = parse(q); if (can()) open({ t: 'item', name: s[0].toUpperCase() + s.slice(1), qty: n, pic: 'basket', dep: 'other' }); },
+  shut, sq(d) { sheet.qty = Math.max(1, Math.min(99, sheet.qty + +d.n)); $('dlg').querySelector('output').textContent = sheet.qty; keep(); },
+  sdep(d) { sheet.dep = d.id; paint(); }, spic(d) { sheet.pic = d.id; if (sheet.t === 'item') sheet.dep = CAT[d.id].dep; paint(); },
+  skind(d) { sheet.kind = d.id; paint(); }, smore() { sheet.more = 1; paint(); },
+  keeponly() { if (sheet.t === 'item' && !sheet.name.trim()) return $('f-name').focus(); if (keepItem(sheet, false)) shut(); },
+  hide() { const { id, full, state } = sheet; if (!setGood(id, { hidden: true })) return; if (state !== 'off') save(id, { state: 'off' }); shut(); say(full + t(' er fjernet fra butikken', ' was removed from the store'), () => { setGood(id, { hidden: false }); if (state !== 'off') save(id, { state }); }); },
+  off() { const s = sheet; if (save(s.id, { state: 'off' })) { shut(); say(s.full + t(' er fjernet', ' was removed'), () => save(s.id, { state: 'need' })); } },
+  lists: () => open({ t: 'lists', name: '' }), uselist(d) { shut(); if (d.id !== listId) openList(d.id); },
+  editlist: () => open({ t: 'name', col: 'lists', id: listId, name: list().name, title: t('Listens navn', 'List name') }),
+  newstore: () => open({ t: 'name', col: 'stores', name: '', title: t('Ny butik', 'New store') }), editstore: () => open({ t: 'name', col: 'stores', id: store().id, name: store().name, title: t('Butikkens navn', 'Store name') }),
+  usestore(d) { if (readOnly || !list()) return can(); list().store = d.id; write(db.doc('lists/' + listId).update({ store: d.id })); },
+  async del() {
+    if (!sheet.sure) { sheet.sure = 1; return paint(); } if (readOnly) return can(); const { col, id } = sheet; shut();
+    if (col === 'lists') { const ids = [...items.keys()]; lists = lists.filter(l => l.id !== id); openList(lists[0]?.id || null); await write(db.doc('lists/' + id).delete()); for (const k of ids) await write(db.doc(`lists/${id}/items/${k}`).delete()); }
+    else { stores = stores.filter(s => s.id !== id); write(db.doc('stores/' + id).delete()); draw(); }
+  },
+  mv(d) { const o = order(), i = o.indexOf(d.id), j = i + +d.n; if (j < 0 || j >= o.length) return; o.splice(j, 0, o.splice(i, 1)[0]); setOrder(o); },
+  share: () => window.shareFamily(document.querySelector('[data-a=share]')),
+  lang() { lang = lang === 'da' ? 'en' : 'da'; mem.set('lang', lang); },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; ACT[b.dataset.a](b.dataset); draw(); });
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
+const dark = () => document.documentElement.style.colorScheme === 'dark';
+$('theme').addEventListener('click', () => { const to = dark() ? 'light' : 'dark'; document.documentElement.style.colorScheme = to; mem.set('theme', to); draw(); });
+$('ttl').addEventListener('click', () => { if (db) ACT.lists(); });
+$('q').addEventListener('input', () => { const was = q.trim(); q = $('q').value; draw(); if (!was !== !q.trim()) scrollTo(0, 0); });
+$('q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !q.trim()) return; e.preventDefault();
+  const [n, s] = parse(q), m = matches(s)[0]; if (!m) { ACT.new(); return draw(); }
+  if (add(m.id, n)) { q = ''; $('q').value = ''; say(`${n > 1 ? n + ' ' : ''}${m.full}${t(' er på listen', n > 1 ? ' are on the list' : ' is on the list')}`); draw(); }
+});
+// drag a shelf along the route
+$('main').addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g) return; drag = g.closest('li'); drag.classList.add('up'); $('main').setPointerCapture(e.pointerId); });
+$('main').addEventListener('pointermove', e => {
+  if (!drag) return; const o = [...$('route').children].find(l => { const r = l.getBoundingClientRect(); return l !== drag && e.clientY > r.top + 12 && e.clientY < r.bottom - 12; });
+  if (o) $('route').insertBefore(drag, o.compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING ? o : o.nextSibling);
+  if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 110) scrollBy(0, 10);
+});
+const drop = () => { if (!drag) return; const o = [...$('route').children].map(l => l.dataset.d); drag = null; draw.last = null; setOrder(o); draw(); };
+$('main').addEventListener('pointerup', drop); $('main').addEventListener('pointercancel', drop);
+
+// ---------- keep place and drafts when a new version loads
+function keep() { window.claude?.hot?.snapshot?.(() => ({ view, q, sheet })); }
+const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) view = d.view; q = String(d.q || ''); $('q').value = q; draw(); if (d.sheet && has(SHEET, d.sheet.t)) open(d.sheet); if (window.claude?.use) start(); else { noDb = true; draw(); } };
+addEventListener('conn', e => { late = !e.detail; draw(); });
+addEventListener('unsaved', () => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
+if (!window.SETUP) boot();
+}
+</script>
+</body></html>
