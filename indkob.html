@@ -74,7 +74,7 @@ header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;
 #cv{width:min(100%,250px);height:250px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cv.cut{cursor:crosshair}#cv.paint{cursor:cell}
 .sl{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-weight:600}.sl input{width:100%;height:44px;accent-color:var(--red);touch-action:pan-y}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.sw button{height:44px;border-radius:10px;border:2px solid var(--line)}.sw [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-2px}
-.bld{padding-top:14px}.bld input[type=text]{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.tx{display:flex;gap:8px}.tx .btn{flex:none}.strip{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.strip button{flex:none;width:72px;height:72px;background:var(--c,light-dark(#ece7de,#302b25));border-radius:12px;padding:6px}.strip svg{width:100%;height:100%}
+.bld{padding-top:14px}.bld input[type=text]{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.tx{display:flex;gap:8px}.tx .btn{flex:none}.tx input{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.strip{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.strip button{flex:none;width:72px;height:72px;background:var(--c,light-dark(#ece7de,#302b25));border-radius:12px;padding:6px}.strip svg{width:100%;height:100%}
 .end{padding:12px max(16px,calc(50vw - 560px));background:var(--ink);color:var(--bg);font-weight:800}
 .pad{padding:4px max(16px,calc(50vw - 560px)) 18px;display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -85,7 +85,7 @@ header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:0 max(0px,calc(50vw - 300px)) env(safe-area-inset-bottom,0px)}
 nav button{height:72px;display:grid;justify-items:center;align-content:center;gap:3px;font-weight:600;font-size:14px;color:var(--soft)}nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current=page]{color:var(--red);font-weight:800}
-#toast{position:fixed;z-index:9;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:12px;padding:0 6px 0 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+#toast{position:fixed;z-index:9;inset:auto;margin:0;border:0;overflow:visible;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:12px;padding:0 6px 0 16px;display:flex;align-items:center;gap:8px;min-height:50px}
 #toast button{min-height:44px;padding:0 12px;font-weight:800;text-decoration:underline}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,520px);max-width:none;max-height:88dvh;margin:auto auto 0;border-radius:20px 20px 0 0}dialog::backdrop{background:#0008}
 @media(min-width:620px){dialog{margin:auto;border-radius:20px}}
@@ -104,7 +104,7 @@ dialog label{display:grid;gap:6px;font-weight:600}dialog input{height:48px;borde
 <button data-v="add"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10"/><path d="M13 8v10M8 13h10"/></svg><span></span></button>
 <button data-v="store"><svg viewBox="0 0 26 26"><path d="M4 23V11M22 23V11M3 23h20M2 9l3-6h16l3 6c0 3-5 3-5.500 0 0 3-5 3-5.500 0 0 3-5 3-5.500 0C7 12 2 12 2 9zM10 23v-7h6v7"/></svg><span></span></button>
 </nav>
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" popover="manual" hidden></div>
 <dialog id="dlg"></dialog>
 
 <script>
@@ -513,7 +513,21 @@ function setGood(id, patch) {
 }
 const slug = s => fold(s).normalize('NFKD').replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || Date.now().toString(36);
 const kindsOf = base => [...goods.keys()].filter(k => goods.get(k).base === base).map(info).filter(i => !i.hidden);
-const write = p => p.catch(() => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
+const why = e => ` (${String(e?.code || e?.message || e || '?').slice(0, 60)})`;
+const write = p => p.catch(e => say(t('Det blev ikke gemt. Genindlæs siden, og prøv igen.', 'That was not saved. Reload the page and try again.') + why(e)));
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// a new store starts with the route on screen and becomes the store for this list
+let shopName = '';
+async function addStore() {
+  const name = shopName.trim(); if (!name) return $('ns').focus(); if (!can()) return;
+  const id = newId('s-'), doc = { name, order: order(), at: Date.now() }, l = list(), was = l?.store || null;
+  stores.push({ id, ...doc }); if (l) l.store = id; shopName = ''; draw.last = null; draw();
+  try {
+    try { await db.doc('stores/' + id).set(doc); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 900)); await db.doc('stores/' + id).set(doc); }
+    say(name + t(' er tilføjet. Ret ruten herunder.', ' is added. Adjust its route below.'));
+    if (l) write(db.doc('lists/' + l.id).update({ store: id }));
+  } catch (e) { stores = stores.filter(s => s.id !== id); if (l && l.store === id) l.store = was; shopName = name; draw.last = null; draw(); say(t('Butikken blev ikke gemt. Genindlæs siden, og prøv igen.', 'The store was not saved. Reload the page and try again.') + why(e)); }
+}
 function add(id, qty = 1, extra = {}) {
   const i = items.get(id), on = i?.state === 'need';
   if (goods.get(id)?.hidden && !setGood(id, { hidden: false })) return;
@@ -639,7 +653,7 @@ function drawStore() {
   const seg = `<div class="pad"><div class="seg">${[['route', t('Rute', 'Route')], ['goods', t('Varer', 'Items')], ['pics', t('Billeder', 'Pictures')]].map(([k, n]) => `<button data-a="sub" data-id="${k}" data-f="sub-${k}" aria-pressed="${sub === k}">${n}</button>`).join('')}</div>`;
   if (sub === 'goods') return seg + drawGoods(arrow);
   if (sub === 'pics') return seg + drawPics();
-  return seg + `<div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}<button class="chip" data-a="newstore">${t('+ Ny butik', '+ New store')}</button></div><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
+  return seg + `<div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}</div><form class="tx" id="nsf"><input id="ns" data-f="ns" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${t('Navn på ny butik', 'Name of new store')}" placeholder="${t('Ny butik, fx Føtex', 'New store, e.g. Føtex')}"><button class="btn" type="submit">${t('Tilføj', 'Add')}</button></form><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
   <div class="end">${t('Indgang', 'Entrance')}</div><ol class="route" id="route">${o.map((d, n) => `<li class="d-${d}" data-d="${d}"><span class="grip" aria-hidden="true"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></span>${art(face[d])}<b>${L(DEPS[d])}</b><button data-a="mv" data-id="${d}" data-n="-1" data-f="u-${d}" aria-label="${L(DEPS[d])} ${t('op', 'up')}" ${n ? '' : 'disabled'}>${arrow('M3 12l6-6 6 6')}</button><button data-a="mv" data-id="${d}" data-n="1" data-f="d-${d}" aria-label="${L(DEPS[d])} ${t('ned', 'down')}" ${n < o.length - 1 ? '' : 'disabled'}>${arrow('M3 6l6 6 6-6')}</button></li>`).join('')}</ol><div class="end">${t('Kassen', 'Checkout')}</div>
   <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button><button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
 }
@@ -661,7 +675,7 @@ function draw() {
   [...$('nav').children].forEach(b => { b.lastElementChild.textContent = { list: t('Listen', 'List'), add: t('Tilføj', 'Add'), store: t('Butikken', 'Store') }[b.dataset.v]; b.dataset.v === (view === 'build' ? 'store' : view) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   if (view === 'build') { if (draw.last !== 'build') { draw.last = 'build'; paintB(); } return; }
   const f = document.activeElement?.dataset?.f, admX = $('admdeps')?.scrollLeft, html = view === 'add' ? drawAdd() : view === 'store' ? drawStore() : drawList();
-  if (html !== draw.last) { draw.last = html; $('main').innerHTML = html; if (admX && $('admdeps')) $('admdeps').scrollLeft = admX; if (f) $('main').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); }
+  if (html !== draw.last) { draw.last = html; $('main').innerHTML = html; if ($('ns')) $('ns').value = shopName; if (admX && $('admdeps')) $('admdeps').scrollLeft = admX; if (f) $('main').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); }
   if (fresh.size) { clearTimeout(draw.t); draw.t = setTimeout(() => { fresh.clear(); document.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); draw.last = null; }, 600); }
   keep();
 }
@@ -772,7 +786,7 @@ function say(text, undo) {
   const b = $('toast'); b.textContent = ''; b.append(Object.assign(document.createElement('span'), { textContent: text }));
   b.style.paddingRight = undo ? '' : '16px';
   if (undo) { const u = Object.assign(document.createElement('button'), { textContent: t('Fortryd', 'Undo') }); u.onclick = () => { b.hidden = true; undo(); draw(); }; b.append(u); }
-  b.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, undo ? 6000 : 4000);
+  b.hidden = false; try { b.hidePopover(); b.showPopover(); } catch {} clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, undo ? 6000 : 4000);
 }
 
 // ---------- sheets
@@ -819,7 +833,8 @@ function keepItem(s, list) {
   fresh.add(id); return true;
 }
 $('dlg').addEventListener('close', () => { sheet = null; });
-$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) shut(); });
+let pressed = null; $('dlg').addEventListener('pointerdown', e => { pressed = e.target; });
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg') && pressed === $('dlg')) shut(); });
 $('dlg').addEventListener('input', e => { if (sheet && e.target.dataset.k) { sheet[e.target.dataset.k] = e.target.value; keep(); } });
 $('dlg').addEventListener('submit', e => {
   e.preventDefault(); const s = sheet, name = (s.name || '').trim();
@@ -830,16 +845,15 @@ $('dlg').addEventListener('submit', e => {
     const col = s.t === 'lists' ? 'lists' : s.col;
     if (s.id) write(db.doc(`${col}/${s.id}`).update({ name }));
     else {
-      const ref = db.collection(col).doc();
-      if (col === 'lists') { write(ref.set({ name, store: store()?.id || null, at: Date.now() })); lists.push({ id: ref.id, name, store: store()?.id, at: Date.now() }); openList(ref.id); view = 'list'; }
-      else { write(ref.set({ name, order: order(), at: Date.now() }).then(() => listId && db.doc('lists/' + listId).update({ store: ref.id }))); }
+      const ref = db.doc(col + '/' + newId('l-'));
+      write(ref.set({ name, store: store()?.id || null, at: Date.now() })); lists.push({ id: ref.id, name, store: store()?.id, at: Date.now() }); openList(ref.id); view = 'list';
     }
   }
   shut(); draw();
 });
 
 // ---------- taps
-const setOrder = o => { if (readOnly || !db) return can(); const s = store(); if (s) { s.order = o; write(db.doc('stores/' + s.id).update({ order: o })); } else { const ref = db.collection('stores').doc(); write(ref.set({ name: t('Vores butik', 'Our store'), order: o, at: Date.now() })); } };
+const setOrder = o => { if (readOnly || !db) return can(); const s = store(); if (s) { s.order = o; write(db.doc('stores/' + s.id).update({ order: o })); } else { const ref = db.doc('stores/' + newId('s-')); write(ref.set({ name: t('Vores butik', 'Our store'), order: o, at: Date.now() })); } };
 const ACT = {
   view: d => go(d.id), jump: d => $('s-' + d.id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }),
   tick(d) { const i = info(d.id), to = i.state === 'need' ? 'got' : 'need'; if (save(d.id, { state: to }) && to === 'got') say(i.full + t(' er i kurven', ' is in the basket'), () => save(d.id, { state: 'need' })); },
@@ -855,7 +869,7 @@ const ACT = {
   off() { const s = sheet; if (save(s.id, { state: 'off' })) { shut(); say(s.full + t(' er fjernet', ' was removed'), () => save(s.id, { state: 'need' })); } },
   lists: () => open({ t: 'lists', name: '' }), uselist(d) { shut(); if (d.id !== listId) openList(d.id); },
   editlist: () => open({ t: 'name', col: 'lists', id: listId, name: list().name, title: t('Listens navn', 'List name') }),
-  newstore: () => open({ t: 'name', col: 'stores', name: '', title: t('Ny butik', 'New store') }), editstore: () => open({ t: 'name', col: 'stores', id: store().id, name: store().name, title: t('Butikkens navn', 'Store name') }),
+  editstore: () => open({ t: 'name', col: 'stores', id: store().id, name: store().name, title: t('Butikkens navn', 'Store name') }),
   usestore(d) { if (readOnly || !list()) return can(); list().store = d.id; write(db.doc('lists/' + listId).update({ store: d.id })); },
   async del() {
     if (!sheet.sure) { sheet.sure = 1; return paint(); } if (readOnly) return can(); const { col, id } = sheet; shut();
@@ -879,6 +893,8 @@ $('q').addEventListener('keydown', e => {
 });
 // drag a row in the route or on a shelf; the page scrolls when held near an edge
 let dragY = 0, dragT;
+$('main').addEventListener('input', e => { if (e.target.id === 'ns') { shopName = e.target.value; } });
+$('main').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'nsf') addStore(); });
 function dragTo() {
   const box = drag.parentElement, o = [...box.children].find(l => { const r = l.getBoundingClientRect(); return l !== drag && dragY > r.top + 14 && dragY < r.bottom - 14; });
   if (o) box.insertBefore(drag, o.compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING ? o : o.nextSibling);
