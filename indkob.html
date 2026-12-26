@@ -66,6 +66,15 @@ header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;
 .new{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:12px max(16px,calc(50vw - 560px));background:var(--ink);color:var(--bg);min-height:72px;font-weight:800;font-size:18px}.new svg{width:52px;flex:none}.new small{display:block;font-weight:400;font-size:15px}
 .route{list-style:none;margin:0;padding:0}.route li{background:var(--c);display:flex;align-items:center;min-height:64px;padding:0 max(8px,calc(50vw - 560px));user-select:none;-webkit-user-select:none}.route li.up{position:relative;z-index:2;box-shadow:0 6px 18px #0006}
 .route b{flex:1;font-size:18px;line-height:1.15;padding-inline:6px}.route svg.a{width:46px;height:46px}.route button,.grip{width:44px;height:56px;display:grid;place-items:center;flex:none}.route button:disabled{opacity:.25}.grip{touch-action:none;cursor:grab}
+.adm li b{font-size:17px}.adm .nm{flex:1;padding:8px 6px}.adm .nm b{display:block;flex:none;padding:0}.adm .nm small{font-size:14px;font-weight:400}.adm select{font:inherit;font-weight:600;font-size:15px;color:inherit;min-height:40px;max-width:100%;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;background:transparent;padding:0 6px;margin-top:4px}.adm option{background:var(--bg);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:14px;overflow:hidden}.seg button{min-height:46px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:800}
+.scrl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.scrl button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:var(--c,transparent);font-weight:600}.scrl [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}.scrl .nob{box-shadow:inset 0 0 0 2px var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.gal button{background:var(--c);border-radius:14px;padding:10px 6px;display:grid;justify-items:center;gap:6px;font-weight:600;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.gal svg{width:76px;height:76px}
+#stage{position:sticky;top:0;z-index:3;background:linear-gradient(var(--c) 0 82%,color-mix(in srgb,var(--c),light-dark(#4a2c10,#000) 30%) 82%);display:grid;place-items:center}
+#cv{width:min(100%,250px);height:250px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cv.cut{cursor:crosshair}#cv.paint{cursor:cell}
+.sl{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-weight:600}.sl input{width:100%;height:44px;accent-color:var(--red);touch-action:pan-y}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.sw button{height:44px;border-radius:10px;border:2px solid var(--line)}.sw [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-2px}
+.bld{padding-top:14px}.bld input[type=text]{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.tx{display:flex;gap:8px}.tx .btn{flex:none}.strip{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.strip button{flex:none;width:72px;height:72px;background:var(--c,light-dark(#ece7de,#302b25));border-radius:12px;padding:6px}.strip svg{width:100%;height:100%}
 .end{padding:12px max(16px,calc(50vw - 560px));background:var(--ink);color:var(--bg);font-weight:800}
 .pad{padding:4px max(16px,calc(50vw - 560px)) 18px;display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
@@ -85,7 +94,7 @@ dialog label{display:grid;gap:6px;font-weight:600}dialog input{height:48px;borde
 .hd{display:flex;gap:14px;align-items:center}.hd h2{flex:1;font-size:24px;overflow-wrap:anywhere}.hd svg.a{width:84px;height:84px;border-radius:16px;background:var(--c);padding:6px;flex:none}
 .x{width:44px;height:44px;font-size:28px;line-height:1;align-self:start}
 .qty{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center;font-size:28px;font-weight:800;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line)}.qty button{height:60px;font-size:32px}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;max-height:236px;overflow-y:auto;border-radius:12px}.pics button{background:var(--c);border-radius:10px;padding:5px}.pics [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px;max-height:236px;overflow-y:auto;border-radius:12px}.pics button{background:var(--c,light-dark(#ece7de,#302b25));border-radius:10px;padding:5px}.pics [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px}
 .dep{display:flex;flex-wrap:wrap;gap:6px}.dep button{min-height:44px;padding:0 12px;border-radius:12px;background:var(--c);font-weight:600;font-size:15px}.dep [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
 .kinds{display:flex;flex-wrap:wrap;gap:6px}.lnk{min-height:44px;text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .pick{display:grid;gap:8px}.pick button{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600;font-size:18px;text-align:start}.pick [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);font-weight:800}
@@ -101,7 +110,7 @@ dialog label{display:grid;gap:6px;font-weight:600}dialog input{height:48px;borde
 <script>
 // Illustrations for the shopping list. Each is drawn on a 64x64 board, standing on y=60, lit from the left.
 // Food is drawn first, then reused as the picture on cartons, bags, tins and boxes.
-const ART = {};
+const ART = {}, PACK = {}, BITS = {};
 {
   const at = (f, o) => ` fill="${f}"${o ? ` opacity="${o}"` : ''}/>`;
   const P = (d, f, o) => `<path d="${d}"` + at(f, o);
@@ -187,7 +196,7 @@ const ART = {};
 
   // ---- packaging
   const g = (m, x, y, s) => m ? G(m, x, y, s) : '';
-  const carton = (c, m, lab = W) => P('M14 22h26v38H14z', c) + P('M40 22l10-5v38l-10 5z', c) + dim('M40 22l10-5v38l-10 5z', .24) + P('M14 22l5-11h25l-4 11z', c) + lit('M14 22l5-11h25l-4 11z', .3) + dim('M40 22l4-11 6 6z', .3) + R(19, 5, 25, 7, 1, c) + dim('M19 10h25v2H19z', .2) + C(27, 41, 11, lab) + g(m, 27, 41, .29);
+  const carton = (c, m, lab = W) => P('M14 22h26v38H14z', c) + P('M40 22l10-5v38l-10 5z', c) + dim('M40 22l10-5v38l-10 5z', .24) + P('M14 22l5-11h25l-4 11z', c) + lit('M14 22l5-11h25l-4 11z', .3) + P('M40 22l4-11 6 6z', c) + dim('M40 22l4-11 6 6z', .3) + R(19, 5, 25, 7, 1, c) + dim('M19 10h25v2H19z', .2) + C(27, 41, 11, lab) + g(m, 27, 41, .29);
   const tub = (c, lid, m, lab = W) => P('M11 28h42l-5 32H16z', c) + dim('M44 28h9l-5 32h-8z', .16) + C(31, 44, 11.5, lab) + g(m, 31, 44, .31) + R(8, 20, 48, 9, 3, lid) + dim('M8 26h48v1c0 1-1 2-3 2H11c-2 0-3-1-3-2z', .16);
   const jar = (c, lid, m, lab = W) => R(12, 17, 40, 43, 8, c) + dim('M43 17h1c5 0 8 3 8 8v27c0 5-3 8-8 8h-1z', .16) + (m ? R(12, 29, 40, 22, 0, lab) + g(m, 32, 40, .33) : '') + R(16, 7, 32, 11, 3, lid) + dim('M16 14h32v1c0 2-1 3-3 3H19c-2 0-3-1-3-3z', .2) + R(16, 21, 3, 6, 1.5, W, .5);
   const tin = (c, m, lab = W) => P('M13 12v43c0 7 38 7 38 0V12z', '#c9d0d3') + P('M13 17v34c0 7 38 7 38 0V17c0 6-38 6-38 0z', c) + dim('M42 12v47c6-1 9-2 9-4V12z', .18) + E(32, 12, 19, 5, '#eef2f3') + E(32, 12, 15, 3.4, '#b4bdc1') + C(31, 39, 12, lab) + g(m, 31, 39, .33);
@@ -272,6 +281,25 @@ const ART = {};
   ART.catfood = tin('#3aa39a', 'cat'); ART.dogfood = bag('#c96a2c', 'dog', '#fff1dc');
   ART.gift = R(8, 28, 48, 32, 2, '#3d8fd0') + dim('M44 28h12v32H44z') + R(5, 20, 54, 11, 2, '#58a7e4') + R(27, 20, 10, 40, 0, '#ffd23c') + P('M32 20C22 22 13 15 18 9s13 1 14 11zM32 20c10 2 19-5 14-11s-13 1-14 11z', '#f0b41c') + C(32, 18, 4, '#ffd23c');
   ART.basket = L('M14 30C14 2 50 2 50 30', '#8f2a1a', 4) + P('M4 28h56l-6 30c0 2-2 2-3 2H13c-1 0-3 0-3-2z', '#d8452e') + dim('M48 28h12l-6 30c0 2-2 2-3 2h-9z') + L('M18 36l2 17M27 36l1 17M37 36l-1 17M46 36l-2 17', '#8f2a1a', 3) + R(2, 25, 60, 7, 3, '#ee6048');
+
+  // ---- blanks and loose parts for the picture builder: [Danish, English, drawing, where a picture lands on it]
+  const spot = (x, y, s, behind) => ({ x, y, s, behind });
+  Object.assign(PACK, {
+    carton: ['Karton', 'Carton', carton('#3f86d6'), spot(27, 41, .3)], bottle: ['Flaske', 'Bottle', bottle('#7fb04a', '#2c2a28', W, '', 2), spot(32, 45, .26)], jar: ['Glas med låg', 'Jar', jar('#e08a2e', '#f3efe4', ' '), spot(32, 40, .33)],
+    tub: ['Bæger', 'Tub', tub('#f7f4ee', '#3f86d6', '', '#d8ecfa'), spot(31, 44, .32)], tin: ['Dåse', 'Tin', tin('#c8322b'), spot(31, 39, .33)], bag: ['Pose', 'Bag', bag('#e0a21e'), spot(32, 35, .42)],
+    box: ['Æske', 'Box', box('#7b5cc0'), spot(26, 38, .42)], tray: ['Bakke', 'Tray', P('M4 34h56l-5 24c0 1-1 2-3 2H12c-2 0-3-1-3-2z', '#2f3438') + dim('M4 34h56l-1 4H5z', .15) + dim('M48 38h11l-4 20c0 1-1 2-3 2h-8z', .1), spot(32, 29, .72, true)],
+    tube: ['Tube', 'Tube', tube('#f7fafb', '#3f86d6'), spot(31, 27, .32)], can: ['Sodavandsdåse', 'Drinks can', P('M16 12v42c0 7 32 7 32 0V12z', '#3f8d3a') + dim('M40 12v46c5-1 8-2 8-4V12z', .2) + E(32, 12, 16, 4.6, '#e6ebed') + E(32, 12, 12, 3, '#b4bdc1') + E(33, 11, 4, 1.4, '#7e898f'), spot(31, 38, .42)],
+    glass: ['Drikkeglas', 'Glass', ART.milkglass, spot(32, 40, .36)], bowl: ['Skål', 'Bowl', P('M4 36h56c-2 16-13 24-28 24S6 52 4 36z', '#3d74b8') + dim('M46 36h14c-2 16-13 24-28 24 9-5 13-13 14-24z'), spot(32, 28, .7, true)],
+  });
+  Object.assign(BITS, {
+    cookie: ['Småkage', 'Plain biscuit', C(32, 36, 24, '#dda25a') + dim('M44 15c10 14 5 36-12 45a24 24 0 0 0 12-45z', .12)], raisins: ['Rosiner', 'Raisins', many([[21, 28, 20], [36, 24, -30], [46, 37, 60], [30, 40, 0], [19, 44, -40], [39, 50, 30]], (x, y, r) => E(x, y, 4.2, 3, '#4a2338', r) + L(`M${x - 2} ${y}l4-.5`, '#7d4a66', 1.2))],
+    chocchips: ['Chokoladestykker', 'Chocolate chips', many([[20, 28], [35, 24], [45, 38], [29, 41], [18, 46], [39, 52]], (x, y) => P(`M${x - 4} ${y + 3}l4-7 4 7z`, '#5a3018'))], seeds: ['Kerner', 'Seeds', many([[20, 26, 20], [34, 22, -30], [46, 32, 60], [28, 38, 0], [42, 46, -20], [18, 46, 40], [32, 52, 10]], (x, y, r) => E(x, y, 3.2, 1.7, '#fff0cf', r))],
+    sprinkles: ['Krymmel', 'Sprinkles', many([[18, 26, 30, '#ef5d8f'], [32, 20, -30, '#3d9ad8'], [46, 28, 70, '#ffc52e'], [25, 40, -60, '#4f9d3a'], [40, 42, 10, '#d6332a'], [30, 54, 45, '#8a63c4']], (x, y, r, c) => `<g transform="rotate(${r} ${x} ${y})">${R(x - 4, y - 1.5, 8, 3, 1.5, c)}</g>`)],
+    leafbit: ['Blad', 'Leaf', P('M8 42C12 18 34 10 58 14c-2 26-24 40-50 28z', '#4f9d3a') + L('M4 48c14-14 28-22 42-26', '#a6d568', 2)], drop: ['Dråbe', 'Drop', P('M32 6c8 14 18 22 18 34 0 11-8 18-18 18s-18-7-18-18C14 28 24 20 32 6z', '#3d9ad8') + E(24, 41, 3, 7, W, 14, .5)],
+    cream: ['Creme', 'Cream', P('M8 50c0-10 10-10 10-18 0-10 10-8 14-20 4 12 14 10 14 20 0 8 10 8 10 18s-48 10-48 0z', '#f3e7cf') + L('M18 40c8 5 20 5 28 0', '#d5c39c', 3)], slice: ['Citrusskive', 'Citrus slice', C(32, 34, 24, '#ff9220') + C(32, 34, 21, '#fff0d2') + many([[0], [60], [120], [180], [240], [300]], r => `<g transform="rotate(${r} 32 34)">${P('M32 32l-8-15c5-3 11-3 16 0z', '#ffac4a')}</g>`)],
+    steam: ['Damp', 'Steam', L('M18 54c-8-12 8-18 0-34M32 54c-8-12 8-18 0-34M46 54c-8-12 8-18 0-34', '#b9a99a', 4)], snow: ['Frost', 'Frost', L('M32 8v52M9.500 21l45 26M54.500 21l-45 26M26 12l6 6 6-6M26 56l6-6 6 6M10 29l8-2-2-8M54 39l-8 2 2 8M54 29l-8-2 2-8M10 39l8 2-2 8', '#5fb0dd', 4)],
+    round: ['Rund etiket', 'Round label', C(32, 34, 22, W)], square: ['Firkantet etiket', 'Square label', R(8, 18, 48, 32, 4, W)], ribbon: ['Bånd', 'Stripe', R(4, 26, 56, 16, 0, '#d6332a')], star: ['Stjerne', 'Star', P('M32 6l8 18 20 2-15 13 4 20-17-10-17 10 4-20L4 26l20-2z', '#ffc52e')], heart: ['Hjerte', 'Heart', P('M32 58C14 46 6 36 8 24c2-12 18-14 24-3 6-11 22-9 24 3 2 12-6 22-24 34z', '#e23b3b')],
+  });
 }
 
 // Shelves of the shop: [Danish, English, colour by day, colour by night]
@@ -417,17 +445,39 @@ const DEFAULT = Object.keys(DEPS);
 const CAT = {}; for (const d in GOODS) for (const k in GOODS[d]) CAT[k] = { dep: d, w: GOODS[d][k] };
 document.head.appendChild(document.createElement('style')).textContent = Object.entries(DEPS).map(([k, d]) => `.d-${k}{--c:light-dark(${d[2]},${d[3]})}`).join('');
 
-const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${has(ART, k) ? ART[k] : ART.basket}</svg>`;
+// ---------- pictures: drawn ones, and ones the family has put together from their parts
+const pics = new Map(), drawn = new Map(), cuts = new Map();
+const source = k => has(ART, k) ? ART[k] : k?.startsWith?.('pack-') && has(PACK, k.slice(5)) ? PACK[k.slice(5)][2] : k?.startsWith?.('bit-') && has(BITS, k.slice(4)) ? BITS[k.slice(4)][2] : null;
+const HEX = /^#[0-9a-f]{3}([0-9a-f]{3})?$/i, num = (v, lo, hi, d) => Number.isFinite(+v) && v !== null && v !== '' ? Math.min(hi, Math.max(lo, +v)) : d;
+// the shapes a drawing is made of; a drawing held in one group is opened up
+function pieces(k) {
+  if (cuts.has(k)) return cuts.get(k);
+  const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.innerHTML = source(k) || ''; let box = v, pre = '', post = '';
+  if (v.children.length === 1 && v.firstElementChild.tagName === 'g') { box = v.firstElementChild; pre = `<g transform="${box.getAttribute('transform')}">`; post = '</g>'; }
+  const out = { pre, post, list: [...box.children].map(e => e.outerHTML) }; cuts.set(k, out); return out;
+}
+const shade = h => /^<(path|ellipse|rect|circle)[^>]*fill="(#1c1a17|#fff)" opacity=/i.test(h);
+const tidy = p => p && (p.k === 'txt' || source(p.k)) ? { k: p.k, x: num(p.x, -20, 84, 32), y: num(p.y, -20, 84, 34), s: num(p.s, .08, 2.5, 1), r: num(p.r, -180, 180, 0), f: p.f ? 1 : 0, t: String(p.t || '').slice(0, 8), off: Object.values(p.off || {}).map(Number).filter(Number.isInteger), col: Object.values(p.col || {}).filter(c => c && HEX.test(c.f) && HEX.test(c.t)).map(c => ({ f: c.f, t: c.t })) } : null;
+function part(p, live) {
+  const src = p.k === 'txt' ? { pre: '', post: '', list: [`<text x="32" y="42" font-size="24" font-weight="800" text-anchor="middle" font-family="Gabarito,Arial,sans-serif" fill="#1c1a17">${esc(p.t)}</text>`] } : pieces(p.k);
+  const paint = h => p.col.length ? h.replace(/(fill|stroke)="(#[0-9a-f]+)"(?! opacity)/gi, (m, a, c) => { const to = p.col.find(x => x.f.toLowerCase() === c.toLowerCase()); return to ? `${a}="${to.t}"` : m; }) : h;
+  return `<g transform="translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.r}) scale(${p.f ? -p.s : p.s} ${p.s}) translate(-32 -34)">${src.pre}${src.list.map((h, n) => p.off.includes(n) ? '' : live ? `<g data-p="${n}"${shade(h) ? ' data-sh' : ''}>${paint(h)}</g>` : paint(h)).join('')}${src.post}</g>`;
+}
+const parts = o => Object.values(o?.parts || {}).map(tidy).filter(Boolean).slice(0, 16);
+function inner(k) { if (has(ART, k)) return ART[k]; if (!pics.has(k)) return source(k) || ART.basket; if (!drawn.has(k)) drawn.set(k, parts(pics.get(k)).map(p => part(p)).join('')); return drawn.get(k); }
+const known = k => typeof k === 'string' && (has(ART, k) || pics.has(k)) ? k : null;
+const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${inner(k)}</svg>`;
 
 // ---------- state
 let db = null, view = 'list', q = '', sheet = null, listId = mem.get('list'), lists = [], stores = [], listsIn = false, itemsIn = false, late = false, readOnly = false, noDb = false;
+const shelves = new Map(); let sub = 'route', adm = 'produce', B = null;
 const goods = new Map(); let goodsIn = false;
 const server = new Map(), items = new Map(), pend = new Map(), mine = new Map(), fresh = new Set();
 const list = () => lists.find(l => l.id === listId), store = () => stores.find(s => s.id === list()?.store) || stores[0];
 const order = () => { const o = (Array.isArray(store()?.order) ? store().order : []).filter(d => has(DEPS, d)); return [...new Set([...o, ...DEFAULT])]; };
 const info = id => {
   const i = items.get(id), g = goods.get(id) || {}, c = has(CAT, id) ? CAT[id] : null, b = g.base && g.base !== id && !goods.get(g.base)?.base ? info(g.base) : null;
-  const pic = g.pic || b?.pic || (c ? id : i?.pic), dep = [g.dep, i?.dep, b?.dep, c?.dep].find(d => typeof d === 'string' && has(DEPS, d)) || 'other';
+  const pic = known(g.pic) || b?.pic || (c ? id : known(i?.pic) || 'basket'), dep = [g.dep, i?.dep, b?.dep, c?.dep].find(d => typeof d === 'string' && has(DEPS, d)) || 'other';
   const name = String(b ? b.name : g.name || (c ? L(c.w) : i?.name || '?')), kind = b ? String(g.kind || '') : '';
   return { id, name, kind, full: kind ? name + ', ' + kind : name, base: b ? b.id : null, pic, dep, qty: Math.max(1, Math.min(99, i?.qty | 0)), note: String(i?.note || ''), state: i?.state || 'off', n: i?.n | 0, hidden: !!g.hidden, custom: !c && !b };
 };
@@ -504,6 +554,8 @@ async function start() {
     draw();
   }, dead);
   db.collection('goods').onSnapshot(s => { goods.clear(); s.docs.forEach(d => goods.set(d.id, d.data())); if (!s.metadata.fromCache || s.docs.length) goodsIn = true; draw(); }, dead);
+  db.collection('shelves').onSnapshot(s => { shelves.clear(); s.docs.forEach(d => shelves.set(d.id, d.data())); draw(); }, dead);
+  db.collection('pics').onSnapshot(s => { pics.clear(); drawn.clear(); s.docs.forEach(d => pics.set(d.id, d.data())); draw(); }, dead);
   db.collection('stores').onSnapshot(s => { stores = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.at || 0) - (b.at || 0)); if (!drag) draw(); }, dead);
 }
 
@@ -519,12 +571,22 @@ const tile = (i, mode) => {
 };
 const plusTile = d => `<div class="it newt"><button class="go" data-a="newin" data-id="${d}" data-f="n-${d}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" stroke-dasharray="7 8"/><path d="M32 22v20M22 32h20"/></svg><span></span><span class="tag">${t('Ny vare', 'New item')}</span></button></div>`;
 const band = (d, arr, mode, extra = '') => arr.length ? `<section class="band d-${d}" id="s-${d}" style="--k:${Math.min(3, arr.length)}"><h2>${L(DEPS[d])}</h2><div class="shelf ${mode}">${arr.map(i => tile(i, mode)).join('')}${extra}</div></section>` : '';
+// each shelf's own order; anything not placed yet follows its neighbour in the standard order
+let ranks = null;
+function shelfOrder(d) {
+  const std = [...catalogue(), ...catalogue(true)].filter(i => i.dep === d).map(i => i.id), set = shelves.get(d)?.order, out = (Array.isArray(set) ? set : []).filter(k => std.includes(k));
+  if (!out.length) return std;
+  std.forEach((k, n) => { if (!out.includes(k)) out.splice(n ? out.indexOf(std[n - 1]) + 1 : 0, 0, k); }); return out;
+}
+const rank = i => { ranks ||= Object.fromEntries(DEFAULT.map(d => [d, new Map(shelfOrder(d).map((k, n) => [k, n]))])); return ranks[i.dep].get(i.id) ?? 1e6; };
+const onShelf = a => a.sort((x, y) => rank(x) - rank(y) || x.full.localeCompare(y.full, lang));
+function setRank(d, ids) { if (!can()) return false; shelves.set(d, { order: ids }); ranks = null; write(db.doc('shelves/' + d).set({ order: ids })); return true; }
 const sortName = a => a.sort((x, y) => x.full.localeCompare(y.full, lang));
 
 function drawList() {
   if (!listId && listsIn) return `<div class="empty d-produce">${art('basket')}<h2>${t('Lav jeres første liste', 'Make your first list')}</h2><button class="btn" data-a="lists">${t('Ny liste', 'New list')}</button></div>`;
   if (!itemsIn) return `<div class="empty d-produce">${art('basket')}<p>${late || noDb ? '' : t('Henter listen', 'Loading the list')}</p></div>`;
-  const all = sortName([...byState('need'), ...byState('got')]), left = byState('need').length, got = all.length - left;
+  const all = onShelf([...byState('need'), ...byState('got')]), left = byState('need').length, got = all.length - left;
   if (!all.length) return `<div class="empty d-produce">${art('basket')}<h2>${t('Listen er tom', 'The list is empty')}</h2><p>${t('Tryk på det, I mangler. Det dukker op hos hele familien med det samme.', 'Tap what you need. It shows up for the whole family right away.')}</p><button class="btn" data-a="view" data-id="add">${t('Tilføj varer', 'Add groceries')}</button></div>`;
   const done = got ? `<div class="done"><h2>${left ? got + ' ' + t('i kurven', 'in the basket') : t('Alt er i kurven', 'Everything is in the basket')}</h2><button class="btn${left ? ' alt' : ''}" data-a="clear">${t('Færdig, ryd kurven', 'Done, empty the basket')}</button></div>` : '';
   return (left ? '' : done) + `<div class="flow">${order().map(d => band(d, all.filter(i => i.dep === d), 'need')).join('')}</div>` + (left ? done : '');
@@ -544,7 +606,7 @@ function matches(s, hidden) {
 }
 const removed = arr => arr.length ? `<section class="band d-other"><h2>${t('Fjernede varer', 'Removed items')}</h2><p style="padding:0 max(16px,calc(50vw - 560px))">${t('Tryk på en vare for at få den tilbage.', 'Tap an item to bring it back.')}</p><div class="shelf add">${arr.map(i => tile(i, 'add').replace('data-a="add"', 'data-a="back"')).join('')}</div></section>` : '';
 function drawAdd() {
-  const all = catalogue();
+  const all = onShelf(catalogue());
   if (q.trim()) {
     const [, s] = parse(q), m = matches(s);
     const own = `<button class="new" data-a="new">${art('basket')}<span>${t('Tilføj', 'Add')} “${esc(s)}”<small>${t('Vælg selv billede og hylde', 'Choose its picture and shelf')}</small></span></button>`;
@@ -555,20 +617,40 @@ function drawAdd() {
   return (usual.length ? `<section class="band d-other"><h2>${t('Køber I tit', 'You often buy')}</h2><div class="shelf add">${usual.map(i => tile(i, 'add')).join('')}</div></section>` : '') + order().map(d => band(d, all.filter(i => i.dep === d), 'add', plusTile(d))).join('') + removed(catalogue(true));
 }
 const face = { produce: 'apple', bakery: 'bread', deli: 'salami', meat: 'steak', dairy: 'cheese', baking: 'coffee', dry: 'pastabag', frozen: 'icecream', drinks: 'juice', snacks: 'candy', baby: 'nappies', household: 'toiletpaper', care: 'toothpaste', other: 'gift' };
+function drawGoods(arrow) {
+  const all = catalogue(), mineHere = onShelf(all.filter(i => i.dep === adm)), off = catalogue(true).filter(i => i.dep === adm);
+  return `<p>${t('Træk varerne i den rækkefølge, I vil se dem. Skift gruppe i menuen under navnet.', 'Drag items into the order you want to see them. Change the group in the menu under the name.')}</p>
+  <div class="scrl" id="admdeps">${order().map(d => `<button class="d-${d}" data-a="adm" data-id="${d}" data-f="ad-${d}" aria-pressed="${adm === d}">${L(DEPS[d])} ${all.filter(i => i.dep === d).length}</button>`).join('')}</div>
+  <div class="row"><button class="chip" data-a="az">${t('Sortér A-Å', 'Sort A-Z')}</button><button class="chip" data-a="most">${t('Mest købte først', 'Most bought first')}</button><button class="chip" data-a="newin" data-id="${adm}">${t('+ Ny vare', '+ New item')}</button></div></div>
+  <ol class="route adm" id="shelf" data-d="${adm}">${mineHere.map((i, n) => `<li class="d-${i.dep}" data-d="${esc(i.id)}"><button class="grip" data-f="g-${esc(i.id)}" aria-label="${esc(i.full)}. ${t('Flyt med pil op og ned', 'Move with arrow up and down')}"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>${art(i.pic)}<div class="nm"><b>${esc(i.name)}${i.kind ? ` <small>${esc(i.kind)}</small>` : ''}</b><select data-id="${esc(i.id)}" data-f="s-${esc(i.id)}" aria-label="${t('Gruppe for', 'Group for')} ${esc(i.full)}">${order().map(d => `<option value="${d}"${d === i.dep ? ' selected' : ''}>${L(DEPS[d])}</option>`).join('')}</select></div><button data-a="first" data-id="${esc(i.id)}" data-f="t-${esc(i.id)}" aria-label="${esc(i.full)} ${t('øverst', 'to the top')}" ${n ? '' : 'disabled'}><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12M4 11l5-5 5 5M9 6v10"/></svg></button><button data-a="edit" data-id="${esc(i.id)}" data-f="e-${esc(i.id)}" aria-label="${t('Ret', 'Edit')} ${esc(i.full)}">${dots}</button></li>`).join('')}</ol>${off.length ? `<div class="pad" style="padding-top:16px"><h2>${t('Fjernede varer', 'Removed items')}</h2><div class="row">${off.map(i => `<button class="chip" data-a="back" data-id="${esc(i.id)}">${esc(i.full)} +</button>`).join('')}</div></div>` : ''}`;
+}
+const START = [
+  { name: ['Æblejuice', 'Apple juice'], parts: [{ k: 'pack-carton', x: 32, y: 34, s: 1, col: [{ f: '#3f86d6', t: '#74b23c' }] }, { k: 'apple', x: 27, y: 41, s: .3 }] },
+  { name: ['Rosinkiks', 'Raisin cookies'], parts: [{ k: 'bit-cookie', x: 38, y: 25, s: .74, col: [{ f: '#dda25a', t: '#c98a45' }] }, { k: 'bit-raisins', x: 39, y: 23, s: .62 }, { k: 'bit-cookie', x: 26, y: 38, s: .86 }, { k: 'bit-raisins', x: 26, y: 36, s: .78, r: 40 }] },
+];
+function drawPics() {
+  const own = [...pics.keys()];
+  return `<p>${t('Sæt egne billeder sammen af emballage, varer og løsdele. De kan bruges til alle varer.', 'Put your own pictures together from packaging, groceries and loose parts. Use them for any item.')}</p><button class="btn" data-a="build">${t('Byg et nyt billede', 'Build a new picture')}</button>
+  ${own.length ? `<h2>${t('Jeres billeder', 'Your pictures')}</h2><div class="gal d-other">${own.map(k => `<button data-a="rebuild" data-id="${esc(k)}">${art(k)}${esc(pics.get(k).name)}</button>`).join('')}</div>` : ''}
+  <h2>${t('Start med et eksempel', 'Start from an example')}</h2><div class="gal d-snacks">${START.map((x, n) => `<button data-a="example" data-n="${n}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true">${parts(x).map(p => part(p)).join('')}</svg>${L(x.name)}</button>`).join('')}</div></div>`;
+}
 function drawStore() {
   const o = order(), arrow = d => `<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-  return `<div class="pad"><div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}<button class="chip" data-a="newstore">${t('+ Ny butik', '+ New store')}</button></div><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
+  const seg = `<div class="pad"><div class="seg">${[['route', t('Rute', 'Route')], ['goods', t('Varer', 'Items')], ['pics', t('Billeder', 'Pictures')]].map(([k, n]) => `<button data-a="sub" data-id="${k}" data-f="sub-${k}" aria-pressed="${sub === k}">${n}</button>`).join('')}</div>`;
+  if (sub === 'goods') return seg + drawGoods(arrow);
+  if (sub === 'pics') return seg + drawPics();
+  return seg + `<div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}<button class="chip" data-a="newstore">${t('+ Ny butik', '+ New store')}</button></div><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
   <div class="end">${t('Indgang', 'Entrance')}</div><ol class="route" id="route">${o.map((d, n) => `<li class="d-${d}" data-d="${d}"><span class="grip" aria-hidden="true"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></span>${art(face[d])}<b>${L(DEPS[d])}</b><button data-a="mv" data-id="${d}" data-n="-1" data-f="u-${d}" aria-label="${L(DEPS[d])} ${t('op', 'up')}" ${n ? '' : 'disabled'}>${arrow('M3 12l6-6 6 6')}</button><button data-a="mv" data-id="${d}" data-n="1" data-f="d-${d}" aria-label="${L(DEPS[d])} ${t('ned', 'down')}" ${n < o.length - 1 ? '' : 'disabled'}>${arrow('M3 6l6 6 6-6')}</button></li>`).join('')}</ol><div class="end">${t('Kassen', 'Checkout')}</div>
   <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button><button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
 }
-let drag = null;
+let drag = null, ACT_B;
 function draw() {
-  if (drag) return;
+  if (drag) return; ranks = null; if (view === 'build' && !B) view = 'store';
   document.documentElement.lang = lang;
   const need = byState('need').length, got = byState('got').length;
-  $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'store' ? t('Butikken', 'The store') : list()?.name || t('Indkøb', 'Shopping');
+  $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'build' ? t('Byg billede', 'Build a picture') : view === 'store' ? t('Butikken', 'The store') : list()?.name || t('Indkøb', 'Shopping');
   $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
-  $('sub').textContent = view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${list()?.name || ''}: ${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : '', store()?.name].filter(Boolean).join(' · ');
+  $('sub').textContent = view === 'build' ? B.name : view === 'store' && sub === 'goods' ? t('Grupper og rækkefølge', 'Groups and order') : view === 'store' && sub === 'pics' ? t('Jeres egne billeder', 'Your own pictures') : view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${list()?.name || ''}: ${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : '', store()?.name].filter(Boolean).join(' · ');
   const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
   $('note').hidden = !msg; if ($('note').textContent !== msg) $('note').textContent = msg;
   $('theme').setAttribute('aria-label', dark() ? t('Skift til lys', 'Switch to light') : t('Skift til mørk', 'Switch to dark'));
@@ -576,13 +658,114 @@ function draw() {
   $('find').hidden = view !== 'add'; $('q').placeholder = t('Søg, fx 2 mælk', 'Search, e.g. 2 milk'); $('q').setAttribute('aria-label', t('Søg varer', 'Search groceries'));
   const jump = q.trim() ? '' : order().map(d => `<button class="d-${d}" data-a="jump" data-id="${d}">${L(DEPS[d])}</button>`).join('');
   if ($('jump').dataset.h !== jump) { $('jump').dataset.h = jump; $('jump').innerHTML = jump; }
-  [...$('nav').children].forEach(b => { b.lastElementChild.textContent = { list: t('Listen', 'List'), add: t('Tilføj', 'Add'), store: t('Butikken', 'Store') }[b.dataset.v]; b.dataset.v === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-  const f = document.activeElement?.dataset?.f, html = view === 'add' ? drawAdd() : view === 'store' ? drawStore() : drawList();
-  if (html !== draw.last) { draw.last = html; $('main').innerHTML = html; if (f) $('main').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); }
+  [...$('nav').children].forEach(b => { b.lastElementChild.textContent = { list: t('Listen', 'List'), add: t('Tilføj', 'Add'), store: t('Butikken', 'Store') }[b.dataset.v]; b.dataset.v === (view === 'build' ? 'store' : view) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  if (view === 'build') { if (draw.last !== 'build') { draw.last = 'build'; paintB(); } return; }
+  const f = document.activeElement?.dataset?.f, admX = $('admdeps')?.scrollLeft, html = view === 'add' ? drawAdd() : view === 'store' ? drawStore() : drawList();
+  if (html !== draw.last) { draw.last = html; $('main').innerHTML = html; if (admX && $('admdeps')) $('admdeps').scrollLeft = admX; if (f) $('main').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({ preventScroll: true }); }
   if (fresh.size) { clearTimeout(draw.t); draw.t = setTimeout(() => { fresh.clear(); document.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); draw.last = null; }, 600); }
   keep();
 }
-function go(v) { view = v; q = ''; $('q').value = ''; draw(); scrollTo(0, 0); }
+function go(v) { if (B) { const x = B; B = null; if (x.undo.length) say(t('Billedet blev ikke gemt', 'The picture was not saved'), () => { B = x; view = 'build'; draw.last = null; }); } view = v; q = ''; $('q').value = ''; draw(); scrollTo(0, 0); }
+
+// ---------- picture builder
+const INKS = ['#ffffff', '#f3e7cf', '#ffd23c', '#ff9220', '#e23b3b', '#b8203e', '#ff86ad', '#8a63c4', '#3f86d6', '#8fd0ea', '#2f8f7d', '#74b23c', '#3f8d3a', '#d79a4f', '#8a5429', '#4a2338', '#98a4aa', '#1c1a17'];
+const cvIn = () => B.parts.map((p, n) => `<g data-i="${n}">${part(p, true)}</g>`).join('') + (B.sel >= 0 && B.parts[B.sel] && B.tool === 'move' ? frame(B.parts[B.sel]) : '');
+const frame = p => { const h = 31 * p.s; return `<rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}" rx="2" transform="translate(${p.x} ${p.y}) rotate(${p.r})" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 1.500" pointer-events="none"/>`; };
+const redraw = () => { const c = $('cv'); if (c) c.innerHTML = cvIn(); };
+const snap = () => { B.undo.push(JSON.stringify(B.parts)); if (B.undo.length > 60) B.undo.shift(); };
+function startB(o, ret) { if (!can()) return; B = { id: o?.id || null, name: o?.name || '', parts: parts(o), sel: -1, tool: 'move', ink: INKS[4], tab: 'pack', undo: [], ret: ret || null, from: view }; B.sel = B.parts.length - 1; view = 'build'; draw.last = null; draw(); scrollTo(0, 0); }
+function endB() { const x = B; B = null; view = x.from === 'build' ? 'store' : x.from; draw.last = null; draw(); return x; }
+function paintB() {
+  const keepX = $('btabs')?.scrollLeft || 0, keepY = $('bpics')?.dataset.t === B.tab ? $('bpics').scrollLeft : 0, p = B.parts[B.sel], tabs = [['pack', t('Emballage', 'Packaging')], ['bits', t('Løsdele', 'Loose parts')], ['txt', t('Tekst', 'Text')], ...order().map(d => [d, L(DEPS[d])])];
+  const thumb = (k, name) => `<button data-a="badd" data-id="${k}" aria-label="${name}" title="${name}">${art(k)}</button>`;
+  const grid = B.tab === 'pack' ? Object.keys(PACK).map(k => thumb('pack-' + k, L(PACK[k]))) : B.tab === 'bits' ? Object.keys(BITS).map(k => thumb('bit-' + k, L(BITS[k]))) : B.tab === 'txt' ? null : Object.keys(GOODS[B.tab]).map(k => thumb(k, L(CAT[k].w)));
+  const help = !B.parts.length ? t('Vælg fx en karton og derefter et æble.', 'Pick a carton, for example, and then an apple.') : B.tool === 'cut' ? t('Tryk på en del af billedet for at klippe den væk.', 'Tap a piece of the picture to cut it away.') : B.tool === 'paint' ? t('Vælg en farve, og tryk på det, der skal males.', 'Choose a colour and tap what you want to paint.') : t('Træk delen på plads. Knib med to fingre for at ændre størrelse.', 'Drag the part into place. Pinch with two fingers to resize.');
+  $('main').innerHTML = `<div id="stage" class="d-${B.ret?.dep && has(DEPS, B.ret.dep) ? B.ret.dep : 'other'}"><svg id="cv" class="${B.tool}" viewBox="0 0 64 64" tabindex="0" role="img" aria-label="${t('Billedet. Flyt delen med piletasterne.', 'The picture. Move the part with the arrow keys.')}">${cvIn()}</svg></div>
+  <div class="pad bld"><p>${help}</p><div class="seg">${[['move', t('Flyt', 'Move')], ['cut', t('Klip', 'Cut')], ['paint', t('Mal', 'Paint')]].map(([k, n]) => `<button data-a="btool" data-id="${k}" aria-pressed="${B.tool === k}">${n}</button>`).join('')}</div>
+  ${B.tool === 'paint' ? `<div class="sw">${INKS.map((c, n) => `<button data-a="bink" data-id="${c}" style="background:${c}" aria-label="${t('Farve', 'Colour')} ${n + 1}" aria-pressed="${B.ink === c}"></button>`).join('')}</div>` : ''}
+  <div class="scrl" id="btabs">${tabs.map(([k, n]) => `<button class="${has(DEPS, k) ? 'd-' + k : 'nob'}" data-a="btab" data-id="${k}" aria-pressed="${B.tab === k}">${n}</button>`).join('')}</div>
+  ${grid ? `<div class="strip${has(DEPS, B.tab) ? ' d-' + B.tab : ''}" id="bpics">${grid.join('')}</div>` : `<div class="tx"><input type="text" id="b-t" maxlength="8" placeholder="${t('fx ØKO eller 00', 'e.g. ECO or 00')}" aria-label="${t('Tekst', 'Text')}"><button class="btn" data-a="btext">${t('Læg på', 'Add')}</button></div>`}
+  ${B.tool === 'move' && p ? `<div><label class="sl">${t('Størrelse', 'Size')}<input id="b-s" type="range" min="8" max="180" value="${Math.round(p.s * 100)}"></label><label class="sl">${t('Drej', 'Turn')}<input id="b-r" type="range" min="-180" max="180" value="${Math.round(p.r)}"></label></div>` : ''}
+  <div class="row">${B.undo.length ? `<button class="chip" data-a="bundo">${t('Fortryd', 'Undo')}</button>` : ''}${p ? [['bdel', t('Slet del', 'Delete part')], ['bup', t('Frem', 'Forward')], ['bdown', t('Tilbage', 'Back')], ['bflip', t('Spejlvend', 'Flip')], ['bcopy', t('Kopiér', 'Copy')]].map(([k, n]) => `<button class="chip" data-a="${k}">${n}</button>`).join('') : ''}</div>
+  <label style="display:grid;gap:6px;font-weight:600">${t('Navn', 'Name')}<input type="text" id="b-n" maxlength="40" value="${esc(B.name)}" placeholder="${t('fx Æblejuice', 'e.g. Apple juice')}"></label>
+  <button class="btn" data-a="bsave" data-n="${B.ret ? 0 : 1}">${B.ret ? t('Gem og brug billedet', 'Save and use the picture') : t('Gem, og lav en vare med billedet', 'Save and make an item with it')}</button>${B.ret ? '' : `<button class="btn alt" data-a="bsave" data-n="0">${t('Gem kun billedet', 'Save the picture only')}</button>`}<button class="btn alt" data-a="bquit">${t('Luk uden at gemme', 'Close without saving')}</button>${B.id ? `<button class="btn bad" data-a="bwipe">${B.sure ? t('Tryk igen for at slette billedet', 'Tap again to delete the picture') : t('Slet billedet', 'Delete the picture')}</button>` : ''}</div>`;
+  $('btabs').scrollLeft = keepX; if ($('bpics')) { $('bpics').scrollLeft = keepY; $('bpics').dataset.t = B.tab; } keep();
+}
+function addPart(k, text) {
+  if (B.parts.length >= 16) return say(t('Der er plads til 16 dele i et billede.', 'A picture has room for 16 parts.'));
+  snap(); const under = B.parts.findLast(p => p.k.startsWith('pack-')), sp = under && PACK[under.k.slice(5)][3], whole = k.startsWith('pack-');
+  const p = tidy({ k, t: text, x: 32, y: 34, s: 1 }); let n = B.parts.length;
+  if (!whole && sp) { const a = under.r * Math.PI / 180, dx = (sp.x - 32) * (under.f ? -1 : 1) * under.s, dy = (sp.y - 34) * under.s; p.x = under.x + dx * Math.cos(a) - dy * Math.sin(a); p.y = under.y + dx * Math.sin(a) + dy * Math.cos(a); p.s = sp.s * under.s; p.r = under.r; if (sp.behind) n = B.parts.indexOf(under); }
+  else if (B.parts.length && !k.startsWith('bit-')) p.s = .5;
+  B.parts.splice(n, 0, p); B.sel = n; B.tool = 'move'; paintB();
+}
+const fingers = new Map(); let grab = null;
+const toCv = e => { const m = $('cv').getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return { x: q.x, y: q.y }; };
+const under = e => document.elementsFromPoint(e.clientX, e.clientY).filter(x => x.closest('#cv [data-i]'));
+function grabStart() { const p = B.parts[B.sel], f = [...fingers.values()]; grab = p ? { f: f.map(v => ({ ...v })), p: { ...p } } : null; }
+$('main').addEventListener('pointerdown', e => {
+  if (!B || !e.target.closest('#cv')) return; e.preventDefault(); $('cv').focus({ preventScroll: true });
+  const hits = under(e), hit = hits.find(x => !x.closest('[data-sh]')) || hits[0];
+  if (B.tool === 'move') {
+    if (!fingers.size) { if (hit) B.sel = +hit.closest('[data-i]').dataset.i; snap(); B.moved = false; }
+    fingers.set(e.pointerId, toCv(e)); $('main').setPointerCapture(e.pointerId); grabStart(); redraw(); return;
+  }
+  if (!hit) return; const n = +hit.closest('[data-i]').dataset.i, p = B.parts[n]; snap(); B.sel = n;
+  if (B.tool === 'cut') {
+    if (p.k === 'txt') B.parts.splice(n, 1);
+    else { const list = pieces(p.k).list; let c = +hit.closest('[data-p]').dataset.p; p.off.push(c); while (++c < list.length && shade(list[c])) p.off.push(c); if (list.every((h, j) => p.off.includes(j) || shade(h))) B.parts.splice(n, 1); }
+    B.sel = Math.min(B.sel, B.parts.length - 1);
+  } else {
+    const el = hit.matches('path,circle,ellipse,rect,text') ? hit : hit.querySelector('path'), f = el?.getAttribute('fill'), cur = f && f !== 'none' ? f : el?.getAttribute('stroke');
+    if (cur && HEX.test(cur)) { const had = p.col.find(c => c.t.toLowerCase() === cur.toLowerCase()); if (had) had.t = B.ink; else p.col.push({ f: cur, t: B.ink }); }
+  }
+  paintB();
+});
+$('main').addEventListener('pointermove', e => {
+  if (!B || !fingers.has(e.pointerId) || !grab) return; fingers.set(e.pointerId, toCv(e)); B.moved = true;
+  const p = B.parts[B.sel], a = grab.f, b = [...fingers.values()], o = grab.p; if (!p || a.length !== b.length) return;
+  if (b.length === 1) { p.x = num(o.x + b[0].x - a[0].x, -10, 74, 32); p.y = num(o.y + b[0].y - a[0].y, -10, 74, 34); }
+  else { const v = (u, w) => [w.x - u.x, w.y - u.y], A = v(a[0], a[1]), Z = v(b[0], b[1]); p.s = num(o.s * Math.hypot(...Z) / (Math.hypot(...A) || 1), .08, 2.5, o.s); let r = o.r + (Math.atan2(Z[1], Z[0]) - Math.atan2(A[1], A[0])) * 180 / Math.PI; p.r = Math.round(((r + 540) % 360) - 180); p.x = o.x + (b[0].x + b[1].x - a[0].x - a[1].x) / 2; p.y = o.y + (b[0].y + b[1].y - a[0].y - a[1].y) / 2; }
+  redraw();
+});
+const lift = e => { if (!B || !fingers.delete(e.pointerId)) return; if (fingers.size) return grabStart(); grab = null; if (!B.moved) B.undo.pop(); paintB(); };
+$('main').addEventListener('pointerup', lift); $('main').addEventListener('pointercancel', lift);
+$('main').addEventListener('input', e => {
+  if (!B) return; const p = B.parts[B.sel], v = +e.target.value;
+  if (e.target.id === 'b-n') { B.name = e.target.value; return keep(); }
+  if (!p || !/^b-[sr]$/.test(e.target.id)) return; if (!B.slide) { snap(); B.slide = true; }
+  if (e.target.id === 'b-s') p.s = v / 100; else p.r = Math.abs(v) < 4 ? 0 : v; redraw(); keep();
+});
+$('main').addEventListener('change', e => {
+  if (B) { if (B.slide) { B.slide = false; if (B.undo.length === 1) paintB(); } return; }
+  if (e.target.matches('.adm select')) { const i = info(e.target.dataset.id), was = i.dep, to = e.target.value; if (setGood(i.id, { dep: to })) say(`${i.full}${t(' er flyttet til ', ' moved to ')}${L(DEPS[to])}`, () => setGood(i.id, { dep: was })); draw.last = null; draw(); }
+});
+$('main').addEventListener('keydown', e => {
+  const go = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!go) { if (e.key === 'Enter' && e.target.id === 'b-t') ACT.btext(); return; }
+  if (B && e.target.id === 'cv' && B.parts[B.sel]) { e.preventDefault(); snap(); B.parts[B.sel].x += go[0]; B.parts[B.sel].y += go[1]; return redraw(); }
+  const g = e.target.closest('#shelf .grip'); if (g && go[1]) { e.preventDefault(); const ids = [...$('shelf').children].map(l => l.dataset.d), i = ids.indexOf(g.closest('li').dataset.d), j = i + go[1]; if (j < 0 || j >= ids.length) return; ids.splice(j, 0, ids.splice(i, 1)[0]); setRank(adm, ids); draw(); }
+});
+Object.assign(ACT_B = {}, {
+  btool(d) { B.tool = d.id; paintB(); }, btab(d) { B.tab = d.id; paintB(); }, bink(d) { B.ink = d.id; paintB(); }, badd: d => addPart(d.id),
+  btext() { const v = $('b-t').value.trim(); if (v) addPart('txt', v); else $('b-t').focus(); },
+  bundo() { B.parts = JSON.parse(B.undo.pop()); B.sel = Math.min(Math.max(B.sel, 0), B.parts.length - 1); paintB(); },
+  bdel() { snap(); B.parts.splice(B.sel, 1); B.sel = B.parts.length - 1; paintB(); },
+  bup() { if (B.sel < B.parts.length - 1) { snap(); B.parts.splice(B.sel + 1, 0, B.parts.splice(B.sel, 1)[0]); B.sel++; paintB(); } }, bdown() { if (B.sel > 0) { snap(); B.parts.splice(B.sel - 1, 0, B.parts.splice(B.sel, 1)[0]); B.sel--; paintB(); } },
+  bflip() { snap(); B.parts[B.sel].f = B.parts[B.sel].f ? 0 : 1; paintB(); },
+  bcopy() { if (B.parts.length >= 16) return; snap(); const p = JSON.parse(JSON.stringify(B.parts[B.sel])); p.x += 6; p.y += 4; B.parts.push(p); B.sel = B.parts.length - 1; paintB(); },
+  bsave(d) {
+    if (!B.parts.length) return say(t('Læg mindst én del på først.', 'Add at least one part first.')); if (!B.name.trim()) { say(t('Giv billedet et navn.', 'Give the picture a name.')); return $('b-n').focus(); } if (!can()) return;
+    const id = B.id || 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), doc = { name: B.name.trim(), parts: B.parts.map(p => ({ ...p, x: +p.x.toFixed(2), y: +p.y.toFixed(2), s: +p.s.toFixed(3) })) };
+    pics.set(id, doc); drawn.delete(id); write(db.doc('pics/' + id).set(doc)); const x = endB();
+    if (x.ret) open({ ...x.ret, pic: id, more: 1, name: x.ret.name || doc.name }); else if (+d.n) open({ t: 'item', name: doc.name, qty: 1, pic: id, dep: 'other' }); else say(doc.name + t(' er gemt', ' is saved'));
+  },
+  bquit() { const x = endB(); if (x.ret) open(x.ret); },
+  bwipe() { if (!B.sure) { B.sure = 1; return paintB(); } if (!can()) return; const id = B.id; pics.delete(id); drawn.delete(id); write(db.doc('pics/' + id).delete()); endB(); say(t('Billedet er slettet', 'The picture is deleted')); },
+  build() { const x = sheet; if (x) { sheet = null; $('dlg').close(); } startB(x && pics.has(x.pic) ? { id: null, name: '', ...pics.get(x.pic) } : null, x ? { ...x } : null); }, rebuild: d => startB({ id: d.id, ...pics.get(d.id) }), example: d => startB({ name: L(START[d.n].name), parts: START[d.n].parts }),
+  sub(d) { sub = d.id; }, adm(d) { adm = d.id; }, first(d) { const ids = [...$('shelf').children].map(l => l.dataset.d); setRank(adm, [d.id, ...ids.filter(k => k !== d.id)]); },
+  az() { const old = shelfOrder(adm), d = adm; if (setRank(d, sortName(catalogue().filter(i => i.dep === d)).map(i => i.id))) say(t('Sorteret A-Å', 'Sorted A-Z'), () => setRank(d, old)); },
+  most() { const old = shelfOrder(adm), d = adm; if (setRank(d, onShelf(catalogue().filter(i => i.dep === d)).sort((a, b) => b.n - a.n).map(i => i.id))) say(t('De mest købte står først', 'Most bought come first'), () => setRank(d, old)); },
+});
 
 let toastT;
 function say(text, undo) {
@@ -595,15 +778,15 @@ function say(text, undo) {
 // ---------- sheets
 const top = (h, pic, dep) => `<div class="hd ${dep ? 'd-' + dep : ''}">${pic ? art(pic) : ''}<h2>${esc(h)}</h2><button type="button" class="x" data-a="shut" aria-label="${t('Luk', 'Close')}">×</button></div>`;
 const depPick = s => `<div class="dep" role="group" aria-label="${t('Hylde', 'Shelf')}">${order().map(d => `<button type="button" class="d-${d}" data-a="sdep" data-id="${d}" aria-pressed="${s.dep === d}">${L(DEPS[d])}</button>`).join('')}</div>`;
-const pics = s => `<div class="pics" role="group" aria-label="${t('Billede', 'Picture')}">${order().flatMap(d => Object.keys(GOODS[d]).map(k => `<button type="button" class="d-${d}" data-a="spic" data-id="${k}" aria-pressed="${s.pic === k}" aria-label="${L(CAT[k].w)}">${art(k)}</button>`)).join('')}</div>`;
+const picPick = s => `<div class="pics" role="group" aria-label="${t('Billede', 'Picture')}"><button type="button" data-a="build" aria-label="${t('Byg et nyt billede', 'Build a new picture')}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="8" y="8" width="48" height="48" rx="12" stroke-width="4" stroke-dasharray="7 8"/><path d="M32 22v20M22 32h20"/></svg></button>${[...pics.keys()].map(k => `<button type="button" data-a="spic" data-id="${esc(k)}" aria-pressed="${s.pic === k}" aria-label="${esc(pics.get(k).name)}">${art(k)}</button>`).join('')}${order().flatMap(d => Object.keys(GOODS[d]).map(k => `<button type="button" class="d-${d}" data-a="spic" data-id="${k}" aria-pressed="${s.pic === k}" aria-label="${L(CAT[k].w)}">${art(k)}</button>`)).join('')}</div>`;
 const SHEET = {
   edit: s => { const on = s.state !== 'off', base = s.base || s.id, ks = kindsOf(base); return top(s.name, s.pic, s.dep) + `<div class="qty"><button type="button" data-a="sq" data-n="-1" aria-label="${t('Færre', 'Fewer')}">−</button><output>${s.qty}</output><button type="button" data-a="sq" data-n="1" aria-label="${t('Flere', 'More')}">+</button></div>
     <label>${t('Hvilken slags?', 'Which kind?')}<input id="f-kind" data-k="kind" maxlength="40" value="${esc(s.kind)}" placeholder="${base === 'flour' ? 'Tipo 00' : t('fx mærke, type eller størrelse', 'e.g. brand, type or size')}"></label>${ks.length ? `<div class="kinds">${[{ kind: '' }, ...ks].map(k => `<button type="button" class="chip" data-a="skind" data-id="${esc(k.kind)}" aria-pressed="${fold(s.kind) === fold(k.kind)}">${esc(k.kind) || t('Lige meget', 'Any kind')}</button>`).join('')}</div>` : ''}
     <label>${t('Besked til denne gang', 'Note for this time')}<input id="f-note" data-k="note" maxlength="60" value="${esc(s.note)}" placeholder="${t('fx kun hvis på tilbud', 'e.g. only if on offer')}"></label>
     <button class="btn">${on ? t('Gem', 'Save') : t('Sæt på listen', 'Put on the list')}</button>${on ? `<button type="button" class="btn alt" data-a="off">${t('Fjern fra listen', 'Remove from the list')}</button>` : `<button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`}
-    ${s.more ? `${s.base ? '' : `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}"></label>`}${pics(s)}${depPick(s)}` : `<button type="button" class="lnk" data-a="smore">${t('Ret navn, billede og hylde', 'Edit name, picture and shelf')}</button>`}
+    ${s.more ? `${s.base ? '' : `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}"></label>`}${picPick(s)}${depPick(s)}` : `<button type="button" class="lnk" data-a="smore">${t('Ret navn, billede og hylde', 'Edit name, picture and shelf')}</button>`}
     <button type="button" class="btn bad" data-a="hide">${t('Fjern varen fra butikken', 'Remove this item from the store')}</button>`; },
-  item: s => top(t('Ny vare', 'New item'), s.pic, s.dep) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label>${pics(s)}${depPick(s)}<button class="btn">${t('Sæt på listen', 'Put on the list')}</button><button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`,
+  item: s => top(t('Ny vare', 'New item'), s.pic, s.dep) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label>${picPick(s)}<button type="button" class="btn alt" data-a="build">${t('Byg et nyt billede', 'Build a new picture')}</button>${depPick(s)}<button class="btn">${t('Sæt på listen', 'Put on the list')}</button><button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`,
   lists: s => top(t('Jeres lister', 'Your lists')) + `<div class="pick">${lists.map(l => `<button type="button" data-a="uselist" data-id="${esc(l.id)}" aria-pressed="${l.id === listId}">${esc(l.name)}</button>`).join('')}</div>
     <label>${t('Ny liste', 'New list')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}" placeholder="${t('fx Sommerhus', 'e.g. Holiday house')}"></label><button class="btn">${t('Opret liste', 'Create list')}</button>${list() ? `<button type="button" class="btn alt" data-a="editlist">${t('Omdøb eller slet', 'Rename or delete')} “${esc(list().name)}”</button>` : ''}`,
   name: s => top(s.title) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label><button class="btn">${t('Gem', 'Save')}</button>${s.id && (s.col === 'lists' ? lists : stores).length > 1 ? `<button type="button" class="btn bad" data-a="del">${s.sure ? t('Tryk igen for at slette', 'Tap again to delete') : t('Slet', 'Delete')}</button>` : ''}`,
@@ -665,7 +848,7 @@ const ACT = {
   clear() { const g = byState('got'); if (g.every(i => save(i.id, { state: 'off' }))) say(t('Kurven er ryddet', 'The basket is empty'), () => g.forEach(i => save(i.id, { state: 'got' }))); },
   edit: d => open({ t: 'edit', ...info(d.id) }), newin(d) { if (can()) open({ t: 'item', name: '', qty: 1, pic: face[d.id], dep: d.id }); }, back(d) { if (setGood(d.id, { hidden: false })) say(info(d.id).full + t(' er tilbage på hylden', ' is back on the shelf')); }, new() { const [n, s] = parse(q); if (can()) open({ t: 'item', name: s[0].toUpperCase() + s.slice(1), qty: n, pic: 'basket', dep: 'other' }); },
   shut, sq(d) { sheet.qty = Math.max(1, Math.min(99, sheet.qty + +d.n)); $('dlg').querySelector('output').textContent = sheet.qty; keep(); },
-  sdep(d) { sheet.dep = d.id; paint(); }, spic(d) { sheet.pic = d.id; if (sheet.t === 'item') sheet.dep = CAT[d.id].dep; paint(); },
+  sdep(d) { sheet.dep = d.id; paint(); }, spic(d) { sheet.pic = d.id; if (sheet.t === 'item' && has(CAT, d.id)) sheet.dep = CAT[d.id].dep; paint(); },
   skind(d) { sheet.kind = d.id; paint(); }, smore() { sheet.more = 1; paint(); },
   keeponly() { if (sheet.t === 'item' && !sheet.name.trim()) return $('f-name').focus(); if (keepItem(sheet, false)) shut(); },
   hide() { const { id, full, state } = sheet; if (!setGood(id, { hidden: true })) return; if (state !== 'off') save(id, { state: 'off' }); shut(); say(full + t(' er fjernet fra butikken', ' was removed from the store'), () => { setGood(id, { hidden: false }); if (state !== 'off') save(id, { state }); }); },
@@ -683,7 +866,7 @@ const ACT = {
   share: () => window.shareFamily(document.querySelector('[data-a=share]')),
   lang() { lang = lang === 'da' ? 'en' : 'da'; mem.set('lang', lang); },
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; ACT[b.dataset.a](b.dataset); draw(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; (ACT[b.dataset.a] || ACT_B[b.dataset.a])(b.dataset); draw(); });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
 const dark = () => document.documentElement.style.colorScheme === 'dark';
 $('theme').addEventListener('click', () => { const to = dark() ? 'light' : 'dark'; document.documentElement.style.colorScheme = to; mem.set('theme', to); draw(); });
@@ -694,19 +877,20 @@ $('q').addEventListener('keydown', e => {
   const [n, s] = parse(q), m = matches(s)[0]; if (!m) { ACT.new(); return draw(); }
   if (add(m.id, n)) { q = ''; $('q').value = ''; say(`${n > 1 ? n + ' ' : ''}${m.full}${t(' er på listen', n > 1 ? ' are on the list' : ' is on the list')}`); draw(); }
 });
-// drag a shelf along the route
-$('main').addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g) return; drag = g.closest('li'); drag.classList.add('up'); $('main').setPointerCapture(e.pointerId); });
-$('main').addEventListener('pointermove', e => {
-  if (!drag) return; const o = [...$('route').children].find(l => { const r = l.getBoundingClientRect(); return l !== drag && e.clientY > r.top + 12 && e.clientY < r.bottom - 12; });
-  if (o) $('route').insertBefore(drag, o.compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING ? o : o.nextSibling);
-  if (e.clientY < 90) scrollBy(0, -10); else if (e.clientY > innerHeight - 110) scrollBy(0, 10);
-});
-const drop = () => { if (!drag) return; const o = [...$('route').children].map(l => l.dataset.d); drag = null; draw.last = null; setOrder(o); draw(); };
+// drag a row in the route or on a shelf; the page scrolls when held near an edge
+let dragY = 0, dragT;
+function dragTo() {
+  const box = drag.parentElement, o = [...box.children].find(l => { const r = l.getBoundingClientRect(); return l !== drag && dragY > r.top + 14 && dragY < r.bottom - 14; });
+  if (o) box.insertBefore(drag, o.compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING ? o : o.nextSibling);
+}
+$('main').addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g) return; e.preventDefault(); g.focus?.({ preventScroll: true }); drag = g.closest('li'); drag.classList.add('up'); dragY = e.clientY; $('main').setPointerCapture(e.pointerId); dragT = setInterval(() => { const d = dragY < 100 ? -9 : dragY > innerHeight - 120 ? 9 : 0; if (d) { scrollBy(0, d); dragTo(); } }, 16); });
+$('main').addEventListener('pointermove', e => { if (drag) { dragY = e.clientY; dragTo(); } });
+const drop = () => { if (!drag) return; clearInterval(dragT); const box = drag.parentElement, o = [...box.children].map(l => l.dataset.d); drag = null; draw.last = null; box.id === 'route' ? setOrder(o) : setRank(box.dataset.d, o); draw(); };
 $('main').addEventListener('pointerup', drop); $('main').addEventListener('pointercancel', drop);
 
 // ---------- keep place and drafts when a new version loads
-function keep() { window.claude?.hot?.snapshot?.(() => ({ view, q, sheet })); }
-const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) view = d.view; q = String(d.q || ''); $('q').value = q; draw(); if (d.sheet && has(SHEET, d.sheet.t)) open(d.sheet); if (window.claude?.use) start(); else { noDb = true; draw(); } };
+function keep() { window.claude?.hot?.snapshot?.(() => ({ view, q, sheet, sub, adm, B })); }
+const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) view = d.view; if (['route', 'goods', 'pics'].includes(d.sub)) sub = d.sub; if (has(DEPS, d.adm || '')) adm = d.adm; if (d.B?.undo) { B = { ...d.B, parts: parts(d.B) }; view = 'build'; } q = String(d.q || ''); $('q').value = q; draw(); if (d.sheet && has(SHEET, d.sheet.t)) open(d.sheet); if (window.claude?.use) start(); else { noDb = true; draw(); } };
 addEventListener('conn', e => { late = !e.detail; draw(); });
 addEventListener('unsaved', () => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
 if (!window.SETUP) boot();
