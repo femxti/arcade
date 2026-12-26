@@ -345,9 +345,20 @@ const GOODS = {
 const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebasedatabase\.app|firebaseio\.com)$/i, CODE = /^[a-z0-9]{24,40}$/;
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem('indkob.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('indkob.' + k, JSON.stringify(v)); } catch {} } };
 const da = /^(da|nb|nn|no)/i.test(navigator.language), T = (a, b) => da ? a : b;
-const read = s => { const [host, code] = decodeURIComponent(s || '').replace(/^#/, '').split('~'); return HOST.test(host || '') && CODE.test(code || '') ? { host, code } : null; };
+// takes a family link, or the address of the family's page in the Firebase console, in any text around it
+const read = s => {
+  try { s = decodeURIComponent(s || ''); } catch { s = String(s || ''); }
+  const m = /([a-z0-9.:-]+)~([a-z0-9]{24,40})(?![a-z0-9])/i.exec(s.split('#').pop()); if (m && HOST.test(m[1])) return { host: m[1].toLowerCase(), code: m[2].toLowerCase() };
+  const c = /\/database\/([a-z0-9-]+)\/data\/.*families(?:~2F|\/)([a-z0-9]{24,40})(?![a-z0-9])/i.exec(s); return c ? { host: c[1].toLowerCase() + '.firebaseio.com', code: c[2].toLowerCase() } : null;
+};
 let cfg = read(location.hash) || read(ls.get('family'));
 const linkOf = c => location.href.split('#')[0] + '#' + c.host + '~' + c.code;
+// a database answers only at the address of its own region: ask, then try the known regions
+async function findHost(c) {
+  const name = c.host.split('.')[0], test = async h => { const x = await fetch(`https://${h}/families/${c.code}/lists.json`, { cache: 'no-store' }); if (x.ok) return h; const b = await x.json().catch(() => null), to = String(b?.correctUrl || '').replace(/^https:\/\//, '').split('/')[0]; return HOST.test(to) && to !== h ? to : null; };
+  for (const h of new Set([c.host, name + '.europe-west1.firebasedatabase.app', name + '.asia-southeast1.firebasedatabase.app', name + '.firebaseio.com'])) { try { const ok = await test(h); if (ok) return ok; } catch {} }
+  return null;
+}
 const base = c => `https://${c.host}/families/${c.code}`;
 
 function makeDb(c) {
@@ -362,7 +373,7 @@ function makeDb(c) {
   const store = () => { ls.set('tree.' + key, tree); ls.set('out.' + key, out); };
   const emit = s => s.next({ docs: Object.entries(at(s.p) || {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]) => ({ id, exists: true, data: () => v })), metadata: { fromCache: !synced || lastOk === false } });
   const fire = () => subs.forEach(emit);
-  const conn = ok => { if (ok !== lastOk) { lastOk = ok; dispatchEvent(new CustomEvent('conn', { detail: ok })); } };
+  let why = ''; const conn = (ok, w = '') => { if (ok !== lastOk || w !== why) { lastOk = ok; why = w; window.syncWhy = w; dispatchEvent(new CustomEvent('conn', { detail: ok })); } };
   async function flush() {
     if (busy) return; busy = true;
     try { while (out.length) {
@@ -374,12 +385,28 @@ function makeDb(c) {
   }
   function apply(w) { put(w.p, w.m === 'DELETE' ? null : w.v, w.m === 'PATCH'); }
   async function change(m, p, v) { const w = { m, p: real(p), v }; out.push(w); apply(w); store(); fire(); flush(); }
+  const take = (path, data, merge) => { put(path, data, merge); out.forEach(apply); synced = true; store(); conn(true); fire(); flush(); };
+  let live = false, pollT, retryT, checked = false;
+  // plain asking every few seconds, for networks and browsers that block the live stream
+  async function poll() {
+    clearTimeout(pollT); if (live) return;
+    try {
+      const x = await fetch(base(c) + '.json', { cache: 'no-store' });
+      if (x.ok) { const d = await x.json(); if (!live) take('/', d, false); } else if (!(await move())) conn(false, x.status);
+    } catch { if (!(await move())) conn(false); }
+    if (!live && !document.hidden) pollT = setTimeout(poll, 4000);
+  }
+  async function move() {
+    if (synced || checked || !navigator.onLine) return false; checked = true; const h = await findHost(c); if (!h || h === c.host) return false;
+    c.host = h; ls.set('family', h + '~' + c.code); history.replaceState(null, '', linkOf(c)); listen(); return true;
+  }
   function listen() {
-    es?.close(); es = new EventSource(base(c) + '.json');
-    const got = merge => e => { const { path, data } = JSON.parse(e.data); put(path, data, merge); out.forEach(apply); synced = true; store(); conn(true); fire(); flush(); };
+    es?.close(); clearTimeout(retryT); live = false; const me = es = new EventSource(base(c) + '.json');
+    const got = merge => e => { if (me !== es) return; const { path, data } = JSON.parse(e.data); live = true; clearTimeout(pollT); take(path, data, merge); };
     es.addEventListener('put', got(false)); es.addEventListener('patch', got(true));
-    es.addEventListener('cancel', () => conn(false));
-    es.onerror = () => { conn(false); if (es.readyState === 2) setTimeout(listen, 5000); };
+    es.addEventListener('cancel', () => { live = false; poll(); });
+    es.onerror = () => { if (me !== es) return; live = false; poll(); if (es.readyState === 2) retryT = setTimeout(listen, 15000); };
+    clearTimeout(pollT); pollT = setTimeout(poll, 5000);
   }
   listen(); flush();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { listen(); flush(); } });
@@ -402,6 +429,7 @@ const RULES = `{
 async function copy(text, b) { try { await navigator.clipboard.writeText(text); } catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } const o = b.textContent; b.textContent = T('Kopieret', 'Copied'); setTimeout(() => b.textContent = o, 1800); }
 window.shareFamily = async b => { const url = linkOf(cfg); if (navigator.share) { try { return await navigator.share({ title: T('Familiens indkøb', 'Family shopping'), url }); } catch (e) { if (e.name === 'AbortError') return; } } copy(url, b); };
 
+addEventListener('hashchange', () => { const n = read(location.hash); if (n && (n.host !== cfg?.host || n.code !== cfg?.code)) location.reload(); });
 if (cfg) {
   ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(null, '', linkOf(cfg));
   let db; window.claude = { use: async n => n === 'db' ? (db ||= makeDb(cfg)) : null };
@@ -410,14 +438,18 @@ if (cfg) {
   document.querySelector('nav').hidden = true; document.querySelector('header').hidden = true;
   document.getElementById('main').innerHTML = `<style>.set{padding:24px max(16px,calc(50vw - 300px)) 40px;display:grid;gap:18px}.set svg{width:150px;height:150px;margin:auto}.set ol{margin:0;padding-left:24px;display:grid;gap:10px}.set input{width:100%;height:52px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;background:var(--bg)}.set pre{margin:0;padding:12px;border-radius:12px;background:light-dark(#f3efe7,#26211c);font-size:13px;overflow-x:auto}.set a{color:var(--red);font-weight:600}#err{color:var(--red);font-weight:600}</style>
   <form class="set"><svg viewBox="0 0 64 64" aria-hidden="true">${ART.basket}</svg><h1>${T('Familiens indkøb', 'Family shopping')}</h1>
-  <p>${T('Har en i familien allerede sat appen op? Så skal du bare åbne det link, de har sendt dig. Ellers gør du det her én gang:', 'Has someone in the family already set this up? Then just open the link they sent you. Otherwise, do this once:')}</p>
+  <h2>${T('Har I allerede en liste?', 'Do you already have a list?')}</h2><p>${T('Indsæt familiens link her. Så behøver du ikke gøre andet.', 'Paste the family link here. That is all you need to do.')}</p>
+  <input id="join" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${T('Familiens link', 'Family link')}" placeholder="https://…#…"><p id="jerr" role="alert" hidden style="color:var(--red);font-weight:600"></p><button type="button" class="btn" id="joinb">${T('Åbn vores liste', 'Open our list')}</button>
+  <h2>${T('Ellers: sæt appen op', 'Otherwise: set it up')}</h2><p>${T('Det gøres kun én gang, på én enhed.', 'This is done only once, on one device.')}</p>
   <ol><li>${T('Åbn', 'Open')} <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> ${T('med en Google-konto, og opret et projekt. Google Analytics kan slås fra.', 'with a Google account and create a project. Google Analytics can be off.')}</li>
   <li>${T('Vælg <b>Realtime Database</b> (under Databases & Storage), tryk <b>Create database</b>, vælg Belgien og <b>Locked mode</b>.', 'Choose <b>Realtime Database</b> (under Databases & Storage), press <b>Create database</b>, pick Belgium and <b>Locked mode</b>.')}</li>
   <li>${T('Åbn fanen <b>Rules</b>, erstat alt med teksten herunder, og tryk <b>Publish</b>.', 'Open the <b>Rules</b> tab, replace everything with the text below and press <b>Publish</b>.')}</li>
   <li>${T('Åbn fanen <b>Data</b>, kopiér adressen, der begynder med https://, og sæt den ind her.', 'Open the <b>Data</b> tab, copy the address that starts with https:// and paste it here.')}</li></ol>
   <pre>${RULES}</pre><button type="button" class="btn alt" id="rules">${T('Kopiér reglerne', 'Copy the rules')}</button>
   <input id="dburl" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${T('Databasens adresse', 'Database address')}" placeholder="https://….firebasedatabase.app"><p id="err" role="alert" hidden></p>
-  <button class="btn">${T('Opret familiens liste', 'Create the family list')}</button></form>`;
+  <button class="btn alt">${T('Opret familiens liste', 'Create the family list')}</button></form>`;
+  const join = () => { const f = read(document.getElementById('join').value), e = document.getElementById('jerr'); if (f) { ls.set('family', f.host + '~' + f.code); location.hash = f.host + '~' + f.code; location.reload(); } else { e.textContent = T('Linket mangler koden. Det skal have et # og en lang kode til sidst.', 'The link is missing its code. It needs a # and a long code at the end.'); e.hidden = false; } };
+  document.getElementById('joinb').onclick = join; document.getElementById('join').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); join(); } };
   document.getElementById('rules').onclick = e => copy(RULES, e.target);
   document.querySelector('.set').onsubmit = async e => {
     e.preventDefault(); const err = document.getElementById('err'), bad = s => { err.textContent = s; err.hidden = false; };
@@ -665,7 +697,7 @@ function draw() {
   $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'build' ? t('Byg billede', 'Build a picture') : view === 'store' ? t('Butikken', 'The store') : list()?.name || t('Indkøb', 'Shopping');
   $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
   $('sub').textContent = view === 'build' ? B.name : view === 'store' && sub === 'goods' ? t('Grupper og rækkefølge', 'Groups and order') : view === 'store' && sub === 'pics' ? t('Jeres egne billeder', 'Your own pictures') : view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${list()?.name || ''}: ${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : '', store()?.name].filter(Boolean).join(' · ');
-  const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
+  const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') .concat(window.syncWhy ? ` (${window.syncWhy})` : '') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
   $('note').hidden = !msg; if ($('note').textContent !== msg) $('note').textContent = msg;
   $('theme').setAttribute('aria-label', dark() ? t('Skift til lys', 'Switch to light') : t('Skift til mørk', 'Switch to dark'));
   $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 2v1M13 23v1M2 13h1M23 13h1M5 5l1 1M20 20l1 1M5 21l1-1M20 6l1-1' : 'M22 15.500A9.500 9.500 0 1 1 10.500 4a7.500 7.500 0 0 0 11.500 11.500z');
