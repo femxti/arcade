@@ -26,7 +26,7 @@ h1,h2,p{margin:0}h1{font-size:32px;line-height:1.05;font-weight:800}h2{font-size
 </style><script>try{document.documentElement.style.colorScheme=localStorage.getItem('indkob.theme')==='dark'?'dark':'light'}catch{}</script></head><body>
 <style>
 header{display:flex;align-items:center;gap:12px;padding:16px max(16px,calc(50vw - 560px)) 12px}
-header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;flex:none;align-self:start}#ttl{text-align:start;display:flex;gap:8px;align-items:center;min-height:44px;max-width:100%}#ttl h1{overflow-wrap:anywhere}#ttl svg{flex:none}
+header>div{flex:1}#back{width:48px;height:48px;margin-left:-14px;display:grid;place-items:center;flex:none;align-self:start}#theme{width:48px;height:48px;display:grid;place-items:center;flex:none;align-self:start}#ttl{text-align:start;display:flex;gap:8px;align-items:center;min-height:44px;max-width:100%}#ttl h1{overflow-wrap:anywhere}#ttl svg{flex:none}
 #sub{color:var(--soft)}
 #note{margin:0 max(16px,calc(50vw - 560px)) 12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff0c9,#4a3a10)}
 #find{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px max(16px,calc(50vw - 560px)) 10px;display:grid;gap:8px}
@@ -35,7 +35,7 @@ header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;
 #jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 #jump button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:var(--c);font-weight:600}
 </style>
-<header><div><button id="ttl"><h1 id="name">Indkøb</h1><svg id="chev" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 6l6 6 6-6"/></svg></button><p id="sub"></p></div><button id="theme"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button></header>
+<header><button id="back" hidden><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l-9 9 9 9"/></svg></button><div><button id="ttl"><h1 id="name">Indkøb</h1><svg id="chev" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 6l6 6 6-6"/></svg></button><p id="sub"></p></div><button id="theme"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button></header>
 <div id="note" role="status" hidden></div>
 <div id="find" hidden><input id="q" type="search" autocomplete="off" enterkeyhint="done"><div id="jump"></div></div>
 
@@ -71,7 +71,8 @@ header>div{flex:1}#theme{width:48px;height:48px;display:grid;place-items:center;
 .scrl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.scrl button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:var(--c,transparent);font-weight:600}.scrl [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}.scrl .nob{box-shadow:inset 0 0 0 2px var(--line)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.gal button{background:var(--c);border-radius:14px;padding:10px 6px;display:grid;justify-items:center;gap:6px;font-weight:600;font-size:15px;line-height:1.15;overflow-wrap:anywhere}.gal svg{width:76px;height:76px}
 #stage{position:sticky;top:0;z-index:3;background:linear-gradient(var(--c) 0 82%,color-mix(in srgb,var(--c),light-dark(#4a2c10,#000) 30%) 82%);display:grid;place-items:center}
-#cv{width:min(100%,250px);height:250px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cv.cut{cursor:crosshair}#cv.paint{cursor:cell}
+#cv{width:min(100%,290px);height:290px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#cv.cut{cursor:crosshair}#cv.paint{cursor:cell}
+#cv .hd1{fill:var(--bg);stroke:var(--ink);stroke-width:.8}#cv .edge{fill:none;stroke:var(--ink);stroke-width:.7}#cv .paper{fill:light-dark(#fff,#000);opacity:.22}
 .sl{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:10px;font-weight:600}.sl input{width:100%;height:44px;accent-color:var(--red);touch-action:pan-y}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.sw button{height:44px;border-radius:10px;border:2px solid var(--line)}.sw [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-2px}
 .bld{padding-top:14px}.bld input[type=text]{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.tx{display:flex;gap:8px}.tx .btn{flex:none}.tx input{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);width:100%}.strip{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.strip button{flex:none;width:72px;height:72px;background:var(--c,light-dark(#ece7de,#302b25));border-radius:12px;padding:6px}.strip svg{width:100%;height:100%}
@@ -309,7 +310,8 @@ const DEPS = {
   deli: ['Pålæg', 'Cold cuts', '#f8b9a0', '#5b2f22'],
   meat: ['Kød og fisk', 'Meat and fish', '#f39a96', '#5c2526'],
   dairy: ['Mejeri og æg', 'Dairy and eggs', '#9fccf4', '#1d4265'],
-  baking: ['Morgenmad og bagning', 'Breakfast and baking', '#e6c39b', '#4f3820'],
+  breakfast: ['Morgenmad', 'Breakfast', '#ffe46b', '#574a10'],
+  baking: ['Bagning', 'Baking', '#e6c39b', '#4f3820'],
   dry: ['Kolonial', 'Pantry', '#f5b867', '#5e3a0e'],
   frozen: ['Frost', 'Frozen', '#b4e9ee', '#174b52'],
   drinks: ['Drikkevarer', 'Drinks', '#f4aac6', '#5a2440'],
@@ -327,7 +329,8 @@ const GOODS = {
   deli: { leverpostej: ['Leverpostej', 'Liver pâté'], ham: ['Skinke', 'Ham'], salami: ['Spegepølse', 'Salami'], mackerel: ['Makrel i tomat', 'Mackerel in tomato'], smokedsalmon: ['Røget laks', 'Smoked salmon'], hummus: ['Hummus', 'Hummus'] },
   meat: { mince: ['Hakket oksekød', 'Minced beef', 'hakkekød fars'], chickenbreast: ['Kyllingebryst', 'Chicken breast', 'kyllingefilet'], chicken: ['Hel kylling', 'Whole chicken'], steak: ['Bøffer', 'Steaks'], porkchop: ['Koteletter', 'Pork chops', 'svinekød flæsk'], bacon: ['Bacon', 'Bacon'], sausages: ['Pølser', 'Sausages', 'medister'], fish: ['Fisk', 'Fish', 'torsk'], salmon: ['Laks', 'Salmon'], prawns: ['Rejer', 'Prawns', 'shrimp'] },
   dairy: { milk: ['Mælk', 'Milk', 'minimælk letmælk skummetmælk sødmælk'], oatmilk: ['Havredrik', 'Oat drink', 'havremælk'], eggs: ['Æg', 'Eggs'], butter: ['Smør', 'Butter', 'smørbar'], cheese: ['Ost', 'Cheese', 'skiveost'], yoghurt: ['Yoghurt', 'Yoghurt', 'yogurt'], skyr: ['Skyr', 'Skyr'], cream: ['Fløde', 'Cream', 'piskefløde madlavningsfløde'], cremefraiche: ['Creme fraiche', 'Crème fraîche'], feta: ['Feta', 'Feta', 'salatost'], mozzarella: ['Mozzarella', 'Mozzarella'], parmesan: ['Parmesan', 'Parmesan'] },
-  baking: { oats: ['Havregryn', 'Oats'], cereal: ['Morgenmadsprodukt', 'Cereal', 'cornflakes müsli'], coffee: ['Kaffe', 'Coffee'], tea: ['Te', 'Tea'], cocoa: ['Kakao', 'Cocoa'], jam: ['Marmelade', 'Jam', 'syltetøj'], honey: ['Honning', 'Honey'], peanutbutter: ['Peanutbutter', 'Peanut butter', 'jordnøddesmør'], flour: ['Hvedemel', 'Flour', 'mel'], sugar: ['Sukker', 'Sugar'], yeast: ['Gær', 'Yeast'], bakingpowder: ['Bagepulver', 'Baking powder', 'natron'] },
+  breakfast: { oats: ['Havregryn', 'Oats'], cereal: ['Morgenmadsprodukt', 'Cereal', 'cornflakes müsli'], coffee: ['Kaffe', 'Coffee'], tea: ['Te', 'Tea'], cocoa: ['Kakao', 'Cocoa'], jam: ['Marmelade', 'Jam', 'syltetøj'], honey: ['Honning', 'Honey'], peanutbutter: ['Peanutbutter', 'Peanut butter', 'jordnøddesmør'] },
+  baking: { flour: ['Hvedemel', 'Flour', 'mel'], sugar: ['Sukker', 'Sugar'], yeast: ['Gær', 'Yeast'], bakingpowder: ['Bagepulver', 'Baking powder', 'natron'] },
   dry: { pastabag: ['Pasta', 'Pasta', 'spaghetti penne'], rice: ['Ris', 'Rice'], tinnedtomatoes: ['Hakkede tomater', 'Tinned tomatoes', 'flåede dåse'], tinnedbeans: ['Bønner', 'Beans', 'kidneybønner kikærter chickpeas linser'], tinnedcorn: ['Majs på dåse', 'Tinned corn'], coconutmilk: ['Kokosmælk', 'Coconut milk'], tuna: ['Tun', 'Tuna'], oil: ['Olie', 'Oil', 'olivenolie rapsolie olive'], ketchup: ['Ketchup', 'Ketchup'], mustard: ['Sennep', 'Mustard'], mayo: ['Mayonnaise', 'Mayonnaise'], remoulade: ['Remoulade', 'Remoulade'], soy: ['Soja', 'Soy sauce'], pickles: ['Syltede agurker', 'Pickles', 'agurkesalat'], beetroot: ['Rødbeder', 'Pickled beetroot'], stock: ['Bouillon', 'Stock cubes'], salt: ['Salt', 'Salt'], spices: ['Krydderier', 'Spices', 'peber karry'] },
   frozen: { frozenpeas: ['Ærter', 'Frozen peas', 'frosne grøntsager'], frozenberries: ['Frosne bær', 'Frozen berries'], fishfingers: ['Fiskepinde', 'Fish fingers'], pizza: ['Pizza', 'Pizza'], fries: ['Pommes frites', 'Chips for the oven', 'fries'], icecream: ['Is', 'Ice cream'] },
   drinks: { water: ['Vand', 'Water', 'danskvand'], juice: ['Juice', 'Juice', 'appelsinjuice'], squash: ['Saft', 'Squash', 'saftevand'], soda: ['Sodavand', 'Soft drink', 'cola'], beer: ['Øl', 'Beer'], wine: ['Vin', 'Wine', 'rødvin hvidvin'] },
@@ -398,7 +401,7 @@ function makeDb(c) {
   }
   async function move() {
     if (synced || checked || !navigator.onLine) return false; checked = true; const h = await findHost(c); if (!h || h === c.host) return false;
-    c.host = h; ls.set('family', h + '~' + c.code); history.replaceState(null, '', linkOf(c)); listen(); return true;
+    c.host = h; ls.set('family', h + '~' + c.code); history.replaceState(history.state, '', linkOf(c)); listen(); return true;
   }
   function listen() {
     es?.close(); clearTimeout(retryT); live = false; const me = es = new EventSource(base(c) + '.json');
@@ -427,11 +430,12 @@ const RULES = `{
   }
 }`;
 async function copy(text, b) { try { await navigator.clipboard.writeText(text); } catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } const o = b.textContent; b.textContent = T('Kopieret', 'Copied'); setTimeout(() => b.textContent = o, 1800); }
+window.OWN_PAGE = true;
 window.shareFamily = async b => { const url = linkOf(cfg); if (navigator.share) { try { return await navigator.share({ title: T('Familiens indkøb', 'Family shopping'), url }); } catch (e) { if (e.name === 'AbortError') return; } } copy(url, b); };
 
 addEventListener('hashchange', () => { const n = read(location.hash); if (n && (n.host !== cfg?.host || n.code !== cfg?.code)) location.reload(); });
 if (cfg) {
-  ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(null, '', linkOf(cfg));
+  ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(history.state, '', linkOf(cfg));
   let db; window.claude = { use: async n => n === 'db' ? (db ||= makeDb(cfg)) : null };
 } else {
   window.SETUP = true;
@@ -489,11 +493,11 @@ function pieces(k) {
   const out = { pre, post, list: [...box.children].map(e => e.outerHTML) }; cuts.set(k, out); return out;
 }
 const shade = h => /^<(path|ellipse|rect|circle)[^>]*fill="(#1c1a17|#fff)" opacity=/i.test(h);
-const tidy = p => p && (p.k === 'txt' || source(p.k)) ? { k: p.k, x: num(p.x, -20, 84, 32), y: num(p.y, -20, 84, 34), s: num(p.s, .08, 2.5, 1), r: num(p.r, -180, 180, 0), f: p.f ? 1 : 0, t: String(p.t || '').slice(0, 8), off: Object.values(p.off || {}).map(Number).filter(Number.isInteger), col: Object.values(p.col || {}).filter(c => c && HEX.test(c.f) && HEX.test(c.t)).map(c => ({ f: c.f, t: c.t })) } : null;
+const tidy = p => p && (p.k === 'txt' || source(p.k)) ? { k: p.k, x: num(p.x, -20, 84, 32), y: num(p.y, -20, 84, 34), s: num(p.s, .08, 2.5, 1), w: num(p.w, .2, 5, 1), h: num(p.h, .2, 5, 1), r: num(p.r, -180, 180, 0), f: p.f ? 1 : 0, t: String(p.t || '').slice(0, 8), off: Object.values(p.off || {}).map(Number).filter(Number.isInteger), col: Object.values(p.col || {}).filter(c => c && HEX.test(c.f) && HEX.test(c.t)).map(c => ({ f: c.f, t: c.t })) } : null;
 function part(p, live) {
   const src = p.k === 'txt' ? { pre: '', post: '', list: [`<text x="32" y="42" font-size="24" font-weight="800" text-anchor="middle" font-family="Gabarito,Arial,sans-serif" fill="#1c1a17">${esc(p.t)}</text>`] } : pieces(p.k);
   const paint = h => p.col.length ? h.replace(/(fill|stroke)="(#[0-9a-f]+)"(?! opacity)/gi, (m, a, c) => { const to = p.col.find(x => x.f.toLowerCase() === c.toLowerCase()); return to ? `${a}="${to.t}"` : m; }) : h;
-  return `<g transform="translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.r}) scale(${p.f ? -p.s : p.s} ${p.s}) translate(-32 -34)">${src.pre}${src.list.map((h, n) => p.off.includes(n) ? '' : live ? `<g data-p="${n}"${shade(h) ? ' data-sh' : ''}>${paint(h)}</g>` : paint(h)).join('')}${src.post}</g>`;
+  return `<g transform="translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.r}) scale(${((p.f ? -1 : 1) * p.s * p.w).toFixed(4)} ${(p.s * p.h).toFixed(4)}) translate(-32 -34)">${src.pre}${src.list.map((h, n) => p.off.includes(n) ? '' : live ? `<g data-p="${n}"${shade(h) ? ' data-sh' : ''}>${paint(h)}</g>` : paint(h)).join('')}${src.post}</g>`;
 }
 const parts = o => Object.values(o?.parts || {}).map(tidy).filter(Boolean).slice(0, 16);
 function inner(k) { if (has(ART, k)) return ART[k]; if (!pics.has(k)) return source(k) || ART.basket; if (!drawn.has(k)) drawn.set(k, parts(pics.get(k)).map(p => part(p)).join('')); return drawn.get(k); }
@@ -501,12 +505,13 @@ const known = k => typeof k === 'string' && (has(ART, k) || pics.has(k)) ? k : n
 const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${inner(k)}</svg>`;
 
 // ---------- state
-let db = null, view = 'list', q = '', sheet = null, listId = mem.get('list'), lists = [], stores = [], listsIn = false, itemsIn = false, late = false, readOnly = false, noDb = false;
+let db = null, view = 'list', q = '', sheet = null, listId = null, shop = mem.get('store'), lists = [], stores = [], listsIn = false, itemsIn = false, late = false, readOnly = false, noDb = false;
 const shelves = new Map(); let sub = 'route', adm = 'produce', B = null;
 const goods = new Map(); let goodsIn = false;
 const server = new Map(), items = new Map(), pend = new Map(), mine = new Map(), fresh = new Set();
-const list = () => lists.find(l => l.id === listId), store = () => stores.find(s => s.id === list()?.store) || stores[0];
-const order = () => { const o = (Array.isArray(store()?.order) ? store().order : []).filter(d => has(DEPS, d)); return [...new Set([...o, ...DEFAULT])]; };
+const list = () => lists.find(l => l.id === listId), store = () => stores.find(s => s.id === shop) || stores.find(s => s.id === list()?.store) || stores[0];
+const pickStore = id => { shop = id; mem.set('store', id || ''); }; // each phone picks the store it is in
+const order = () => { const o = (Array.isArray(store()?.order) ? store().order : []).filter(d => has(DEPS, d)); if (o.includes('baking') && !o.includes('breakfast')) o.splice(o.indexOf('baking'), 0, 'breakfast'); return [...new Set([...o, ...DEFAULT])]; }; // routes made before breakfast had its own shelf
 const info = id => {
   const i = items.get(id), g = goods.get(id) || {}, c = has(CAT, id) ? CAT[id] : null, b = g.base && g.base !== id && !goods.get(g.base)?.base ? info(g.base) : null;
   const pic = known(g.pic) || b?.pic || (c ? id : known(i?.pic) || 'basket'), dep = [g.dep, i?.dep, b?.dep, c?.dep].find(d => typeof d === 'string' && has(DEPS, d)) || 'other';
@@ -552,13 +557,12 @@ const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slic
 let shopName = '';
 async function addStore() {
   const name = shopName.trim(); if (!name) return $('ns').focus(); if (!can()) return;
-  const id = newId('s-'), doc = { name, order: order(), at: Date.now() }, l = list(), was = l?.store || null;
-  stores.push({ id, ...doc }); if (l) l.store = id; shopName = ''; draw.last = null; draw();
+  const id = newId('s-'), doc = { name, order: order(), at: Date.now() }, was = shop;
+  stores.push({ id, ...doc }); pickStore(id); shopName = ''; draw.last = null; draw();
   try {
     try { await db.doc('stores/' + id).set(doc); } catch (e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 900)); await db.doc('stores/' + id).set(doc); }
-    say(name + t(' er tilføjet. Ret ruten herunder.', ' is added. Adjust its route below.'));
-    if (l) write(db.doc('lists/' + l.id).update({ store: id }));
-  } catch (e) { stores = stores.filter(s => s.id !== id); if (l && l.store === id) l.store = was; shopName = name; draw.last = null; draw(); say(t('Butikken blev ikke gemt. Genindlæs siden, og prøv igen.', 'The store was not saved. Reload the page and try again.') + why(e)); }
+    say(name + (view === 'store' ? t(' er tilføjet. Ret ruten herunder.', ' is added. Adjust its route below.') : t(' er tilføjet. Ret ruten under Butikken.', ' is added. Adjust its route under Store.')));
+  } catch (e) { stores = stores.filter(s => s.id !== id); if (shop === id) pickStore(was); shopName = name; draw.last = null; draw(); say(t('Butikken blev ikke gemt. Genindlæs siden, og prøv igen.', 'The store was not saved. Reload the page and try again.') + why(e)); }
 }
 function add(id, qty = 1, extra = {}) {
   const i = items.get(id), on = i?.state === 'need';
@@ -569,7 +573,7 @@ function add(id, qty = 1, extra = {}) {
 // ---------- live data
 let unsub = null;
 function openList(id) {
-  unsub?.(); unsub = null; listId = id; mem.set('list', id || ''); server.clear(); items.clear(); mine.clear(); itemsIn = false;
+  unsub?.(); unsub = null; listId = id; server.clear(); items.clear(); mine.clear(); itemsIn = false;
   if (!id) return draw();
   let first = true;
   unsub = db.collection(`lists/${id}/items`).onSnapshot(s => {
@@ -596,7 +600,7 @@ async function start() {
   db.collection('lists').onSnapshot(s => {
     lists = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.at || 0) - (b.at || 0));
     if (!s.metadata.fromCache) { clearTimeout(timer); late = false; listsIn = true; }
-    if (!list()) { if (lists.length) openList(lists[0].id); else if (listsIn) openList(null); } else if (!unsub) openList(listId);
+    const one = lists[0]?.id || (listsIn ? 'weekly' : null); if (one && one !== listId) openList(one);
     draw();
   }, dead);
   db.collection('goods').onSnapshot(s => { goods.clear(); s.docs.forEach(d => goods.set(d.id, d.data())); if (!s.metadata.fromCache || s.docs.length) goodsIn = true; draw(); }, dead);
@@ -620,7 +624,7 @@ const band = (d, arr, mode, extra = '') => arr.length ? `<section class="band d-
 // each shelf's own order; anything not placed yet follows its neighbour in the standard order
 let ranks = null;
 function shelfOrder(d) {
-  const std = [...catalogue(), ...catalogue(true)].filter(i => i.dep === d).map(i => i.id), set = shelves.get(d)?.order, out = (Array.isArray(set) ? set : []).filter(k => std.includes(k));
+  const std = [...catalogue(), ...catalogue(true)].filter(i => i.dep === d).map(i => i.id), set = (shelves.get(d) || (d === 'breakfast' && shelves.get('baking')))?.order, out = (Array.isArray(set) ? set : []).filter(k => std.includes(k));
   if (!out.length) return std;
   std.forEach((k, n) => { if (!out.includes(k)) out.splice(n ? out.indexOf(std[n - 1]) + 1 : 0, 0, k); }); return out;
 }
@@ -630,7 +634,6 @@ function setRank(d, ids) { if (!can()) return false; shelves.set(d, { order: ids
 const sortName = a => a.sort((x, y) => x.full.localeCompare(y.full, lang));
 
 function drawList() {
-  if (!listId && listsIn) return `<div class="empty d-produce">${art('basket')}<h2>${t('Lav jeres første liste', 'Make your first list')}</h2><button class="btn" data-a="lists">${t('Ny liste', 'New list')}</button></div>`;
   if (!itemsIn) return `<div class="empty d-produce">${art('basket')}<p>${late || noDb ? '' : t('Henter listen', 'Loading the list')}</p></div>`;
   const all = onShelf([...byState('need'), ...byState('got')]), left = byState('need').length, got = all.length - left;
   if (!all.length) return `<div class="empty d-produce">${art('basket')}<h2>${t('Listen er tom', 'The list is empty')}</h2><p>${t('Tryk på det, I mangler. Det dukker op hos hele familien med det samme.', 'Tap what you need. It shows up for the whole family right away.')}</p><button class="btn" data-a="view" data-id="add">${t('Tilføj varer', 'Add groceries')}</button></div>`;
@@ -662,7 +665,7 @@ function drawAdd() {
   const usual = [...items.keys()].map(info).filter(i => i.n > 1 && !i.hidden).sort((a, b) => b.n - a.n).slice(0, 9);
   return (usual.length ? `<section class="band d-other"><h2>${t('Køber I tit', 'You often buy')}</h2><div class="shelf add">${usual.map(i => tile(i, 'add')).join('')}</div></section>` : '') + order().map(d => band(d, all.filter(i => i.dep === d), 'add', plusTile(d))).join('') + removed(catalogue(true));
 }
-const face = { produce: 'apple', bakery: 'bread', deli: 'salami', meat: 'steak', dairy: 'cheese', baking: 'coffee', dry: 'pastabag', frozen: 'icecream', drinks: 'juice', snacks: 'candy', baby: 'nappies', household: 'toiletpaper', care: 'toothpaste', other: 'gift' };
+const face = { produce: 'apple', bakery: 'bread', deli: 'salami', meat: 'steak', dairy: 'cheese', breakfast: 'coffee', baking: 'flour', dry: 'pastabag', frozen: 'icecream', drinks: 'juice', snacks: 'candy', baby: 'nappies', household: 'toiletpaper', care: 'toothpaste', other: 'gift' };
 function drawGoods(arrow) {
   const all = catalogue(), mineHere = onShelf(all.filter(i => i.dep === adm)), off = catalogue(true).filter(i => i.dep === adm);
   return `<p>${t('Træk varerne i den rækkefølge, I vil se dem. Skift gruppe i menuen under navnet.', 'Drag items into the order you want to see them. Change the group in the menu under the name.')}</p>
@@ -694,11 +697,12 @@ function draw() {
   if (drag) return; ranks = null; if (view === 'build' && !B) view = 'store';
   document.documentElement.lang = lang;
   const need = byState('need').length, got = byState('got').length;
-  $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'build' ? t('Byg billede', 'Build a picture') : view === 'store' ? t('Butikken', 'The store') : list()?.name || t('Indkøb', 'Shopping');
-  $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
-  $('sub').textContent = view === 'build' ? B.name : view === 'store' && sub === 'goods' ? t('Grupper og rækkefølge', 'Groups and order') : view === 'store' && sub === 'pics' ? t('Jeres egne billeder', 'Your own pictures') : view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${list()?.name || ''}: ${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : '', store()?.name].filter(Boolean).join(' · ');
+  $('name').textContent = view === 'add' ? t('Tilføj varer', 'Add groceries') : view === 'build' ? t('Byg billede', 'Build a picture') : view === 'store' ? t('Butikken', 'The store') : store()?.name || t('Indkøb', 'Shopping');
+  $('ttl').setAttribute('aria-label', view === 'list' ? $('name').textContent + '. ' + t('Skift butik', 'Switch store') : $('name').textContent); $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
+  $('sub').textContent = view === 'build' ? B.name : view === 'store' && sub === 'goods' ? t('Grupper og rækkefølge', 'Groups and order') : view === 'store' && sub === 'pics' ? t('Jeres egne billeder', 'Your own pictures') : view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')} ${t('på listen', 'on the list')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : ''].filter(Boolean).join(' · ');
   const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') .concat(window.syncWhy ? ` (${window.syncWhy})` : '') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
   $('note').hidden = !msg; if ($('note').textContent !== msg) $('note').textContent = msg;
+  $('back').hidden = !trail.length; $('back').setAttribute('aria-label', t('Tilbage', 'Back'));
   $('theme').setAttribute('aria-label', dark() ? t('Skift til lys', 'Switch to light') : t('Skift til mørk', 'Switch to dark'));
   $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 2v1M13 23v1M2 13h1M23 13h1M5 5l1 1M20 20l1 1M5 21l1-1M20 6l1-1' : 'M22 15.500A9.500 9.500 0 1 1 10.500 4a7.500 7.500 0 0 0 11.500 11.500z');
   $('find').hidden = view !== 'add'; $('q').placeholder = t('Søg, fx 2 mælk', 'Search, e.g. 2 milk'); $('q').setAttribute('aria-label', t('Søg varer', 'Search groceries'));
@@ -711,37 +715,89 @@ function draw() {
   if (fresh.size) { clearTimeout(draw.t); draw.t = setTimeout(() => { fresh.clear(); document.querySelectorAll('.pop').forEach(e => e.classList.remove('pop')); draw.last = null; }, 600); }
   keep();
 }
-function go(v) { if (B) { const x = B; B = null; if (x.undo.length) say(t('Billedet blev ikke gemt', 'The picture was not saved'), () => { B = x; view = 'build'; draw.last = null; }); } view = v; q = ''; $('q').value = ''; draw(); scrollTo(0, 0); }
+// ---------- finding the way back: a trail of places, matched by the phone's own back button where the page has one
+let trail = []; const home = { view: 'list', sub: 'route', y: 0 }, place = () => ({ view, sub, y: scrollY }), OWN = !!window.OWN_PAGE;
+function move(to, p) {
+  const by = to.length - trail.length; trail = to;
+  if (OWN) { if (by < 0) history.go(by); for (let n = 0; n < by; n++) history.pushState({ d: to.length - by + n + 1 }, ''); }
+  view = p.view; sub = p.sub; draw.last = null;
+}
+function goTo(v, sb) {
+  const lost = B; B = null; const full = lost ? (trail.length ? trail : [home]) : [...trail, place()];
+  if (v !== 'add' || view !== 'add') { q = ''; $('q').value = ''; }
+  const n = full.findIndex(p => p.view === v && (!sb || p.sub === sb));
+  v === 'list' ? move([], home) : n >= 0 ? move(full.slice(0, n), full[n]) : move(full, { view: v, sub: sb || 'route' });
+  draw(); scrollTo(0, 0); unsaved(lost);
+}
+const go = v => goTo(v);
+function unsaved(x) { if (x?.undo.length) say(t('Billedet blev ikke gemt', 'The picture was not saved'), () => { B = x; move([...trail, place()], { view: 'build', sub }); }); }
+function goBack(byPhone) {
+  if (!trail.length) return; const p = trail.at(-1), lost = B; B = null; q = ''; $('q').value = '';
+  if (byPhone) { trail = trail.slice(0, -1); view = p.view; sub = p.sub; draw.last = null; } else move(trail.slice(0, -1), p);
+  draw(); scrollTo(0, p.y || 0); if (lost?.undo.length) unsaved(lost); else if (lost?.ret) open(lost.ret);
+}
+$('back').addEventListener('click', () => goBack());
+if (OWN) { history.scrollRestoration = 'manual'; history.replaceState({ d: 0 }, ''); addEventListener('popstate', e => {
+  const d = e.state?.d || 0; if (d > trail.length) return history.go(trail.length - d);
+  if (d < trail.length && $('dlg').open) { shut(); return history.pushState({ d: trail.length }, ''); }
+  while (d < trail.length) goBack(true);
+}); }
 
 // ---------- picture builder
 const INKS = ['#ffffff', '#f3e7cf', '#ffd23c', '#ff9220', '#e23b3b', '#b8203e', '#ff86ad', '#8a63c4', '#3f86d6', '#8fd0ea', '#2f8f7d', '#74b23c', '#3f8d3a', '#d79a4f', '#8a5429', '#4a2338', '#98a4aa', '#1c1a17'];
-const cvIn = () => B.parts.map((p, n) => `<g data-i="${n}">${part(p, true)}</g>`).join('') + (B.sel >= 0 && B.parts[B.sel] && B.tool === 'move' ? frame(B.parts[B.sel]) : '');
-const frame = p => { const h = 31 * p.s; return `<rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}" rx="2" transform="translate(${p.x} ${p.y}) rotate(${p.r})" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 1.500" pointer-events="none"/>`; };
-const redraw = () => { const c = $('cv'); if (c) c.innerHTML = cvIn(); };
+const cvIn = () => '<rect class="paper" width="64" height="64" rx="4"/>' + B.parts.map((p, n) => `<g data-i="${n}">${part(p, true)}</g>`).join('');
+// the selected part's frame: its own outline, turned with it, and the handles to grab
+const spin = (x, y, d) => { const a = d * Math.PI / 180; return { x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) }; };
+const onCv = (p, x, y) => { const v = spin((p.f ? -1 : 1) * p.s * p.w * (x - 32), p.s * p.h * (y - 34), p.r); return { x: p.x + v.x, y: p.y + v.y }; };
+function frame() {
+  const p = B.parts[B.sel], g = $('cv')?.querySelector(`[data-i="${B.sel}"] > g`); if (!p || !g || B.tool !== 'move') return null;
+  const b = g.getBBox(), W = b.width, H = b.height; if (!W || !H) return null;
+  const at = (i, j) => onCv(p, b.x + W * i, b.y + H * j), wide = W * p.s * p.w, high = H * p.s * p.h, hs = [];
+  for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]]) hs.push({ i, j, kind: 'c' });
+  if (high > 13) hs.push({ i: 0, j: .5, kind: 'w' }, { i: 1, j: .5, kind: 'w' }); if (wide > 13) hs.push({ i: .5, j: 0, kind: 'h' }, { i: .5, j: 1, kind: 'h' });
+  const inside = v => ({ x: num(v.x, -5, 69, 0), y: num(v.y, -5, 69, 0) });
+  for (const h of hs) { Object.assign(h, inside(at(h.i, h.j))); h.ax = b.x + W * (1 - h.i); h.ay = b.y + H * (1 - h.j); }
+  const mid = at(.5, .5), up = at(.5, 0), len = Math.hypot(up.x - mid.x, up.y - mid.y) || 1, out = k => ({ x: up.x + (up.x - mid.x) / len * k, y: up.y + (up.y - mid.y) / len * k });
+  let t1 = out(8); if (t1.x < -5 || t1.x > 69 || t1.y < -5 || t1.y > 69) { const lo = at(.5, 1); t1 = { x: lo.x - (up.x - mid.x) / len * 8, y: lo.y - (up.y - mid.y) / len * 8 }; }
+  hs.push({ ...inside(t1), kind: 'r' });
+  return { hs, mid, edge: [at(0, 0), at(1, 0), at(1, 1), at(0, 1)], reach: num(Math.min(wide, high) * .32, 3, 6.5, 5) };
+}
+const redraw = () => {
+  const c = $('cv'); if (!c) return; c.innerHTML = cvIn(); const f = frame(); if (!f) return; const n = v => v.toFixed(2);
+  c.insertAdjacentHTML('beforeend', `<g pointer-events="none"><path class="edge" d="M${f.edge.map(v => n(v.x) + ' ' + n(v.y)).join('L')}Z"/>${f.hs.map(h => h.kind === 'c' ? `<circle class="hd1" cx="${n(h.x)}" cy="${n(h.y)}" r="2.3"/>` : h.kind === 'r' ? `<circle class="hd1" cx="${n(h.x)}" cy="${n(h.y)}" r="3"/><path class="edge" d="M${n(h.x - 1.3)} ${n(h.y + .9)}a1.600 1.600 0 1 1 2.600 0m.1-1.300l-.1 1.400-1.300-.2"/>` : `<rect class="hd1" x="${n(h.x - (h.kind === 'w' ? 1.2 : 2.4))}" y="${n(h.y - (h.kind === 'w' ? 2.4 : 1.2))}" width="${h.kind === 'w' ? 2.4 : 4.8}" height="${h.kind === 'w' ? 4.8 : 2.4}" rx="1.200" transform="rotate(${B.parts[B.sel].r} ${n(h.x)} ${n(h.y)})"/>`).join('')}</g>`);
+};
+// pulls a handle: corners keep the proportions, sides stretch one way, the opposite side stays where it is
+function pull(q) {
+  const { h, o, q0, mid, anchor } = grab, p = B.parts[B.sel];
+  if (h.kind === 'r') { let a = o.r + (Math.atan2(q.y - mid.y, q.x - mid.x) - Math.atan2(q0.y - mid.y, q0.x - mid.x)) * 180 / Math.PI; a = ((a + 540) % 360) - 180; for (const k of [-180, -90, 0, 90, 180]) if (Math.abs(a - k) < 5) a = k; p.r = Math.round(a); const c = grab.c, v = spin((p.f ? -1 : 1) * p.s * p.w * (c.x - 32), p.s * p.h * (c.y - 34), p.r); p.x = mid.x - v.x; p.y = mid.y - v.y; return; }
+  const a = spin(q0.x - anchor.x, q0.y - anchor.y, -o.r), b = spin(q.x - anchor.x, q.y - anchor.y, -o.r);
+  if (h.kind === 'c') p.s = num(o.s * (a.x * b.x + a.y * b.y) / (a.x * a.x + a.y * a.y || 1), .08, 2.5, o.s);
+  else if (h.kind === 'w') p.w = num(o.w * b.x / (a.x || 1), .2, 5, o.w); else p.h = num(o.h * b.y / (a.y || 1), .2, 5, o.h);
+  const v = spin((p.f ? -1 : 1) * p.s * p.w * (h.ax - 32), p.s * p.h * (h.ay - 34), p.r); p.x = anchor.x - v.x; p.y = anchor.y - v.y;
+}
 const snap = () => { B.undo.push(JSON.stringify(B.parts)); if (B.undo.length > 60) B.undo.shift(); };
-function startB(o, ret) { if (!can()) return; B = { id: o?.id || null, name: o?.name || '', parts: parts(o), sel: -1, tool: 'move', ink: INKS[4], tab: 'pack', undo: [], ret: ret || null, from: view }; B.sel = B.parts.length - 1; view = 'build'; draw.last = null; draw(); scrollTo(0, 0); }
-function endB() { const x = B; B = null; view = x.from === 'build' ? 'store' : x.from; draw.last = null; draw(); return x; }
+function startB(o, ret) { if (!can()) return; B = { id: o?.id || null, name: o?.name || '', parts: parts(o), sel: -1, tool: 'move', ink: INKS[4], tab: 'pack', undo: [], ret: ret || null }; B.sel = B.parts.length - 1; move([...trail, place()], { view: 'build', sub }); draw(); scrollTo(0, 0); }
+function endB() { const x = B, p = trail.at(-1) || { view: 'store', sub: 'pics' }; B = null; move(trail.slice(0, -1), p); draw(); scrollTo(0, p.y || 0); return x; }
 function paintB() {
   const keepX = $('btabs')?.scrollLeft || 0, keepY = $('bpics')?.dataset.t === B.tab ? $('bpics').scrollLeft : 0, p = B.parts[B.sel], tabs = [['pack', t('Emballage', 'Packaging')], ['bits', t('Løsdele', 'Loose parts')], ['txt', t('Tekst', 'Text')], ...order().map(d => [d, L(DEPS[d])])];
   const thumb = (k, name) => `<button data-a="badd" data-id="${k}" aria-label="${name}" title="${name}">${art(k)}</button>`;
   const grid = B.tab === 'pack' ? Object.keys(PACK).map(k => thumb('pack-' + k, L(PACK[k]))) : B.tab === 'bits' ? Object.keys(BITS).map(k => thumb('bit-' + k, L(BITS[k]))) : B.tab === 'txt' ? null : Object.keys(GOODS[B.tab]).map(k => thumb(k, L(CAT[k].w)));
-  const help = !B.parts.length ? t('Vælg fx en karton og derefter et æble.', 'Pick a carton, for example, and then an apple.') : B.tool === 'cut' ? t('Tryk på en del af billedet for at klippe den væk.', 'Tap a piece of the picture to cut it away.') : B.tool === 'paint' ? t('Vælg en farve, og tryk på det, der skal males.', 'Choose a colour and tap what you want to paint.') : t('Træk delen på plads. Knib med to fingre for at ændre størrelse.', 'Drag the part into place. Pinch with two fingers to resize.');
-  $('main').innerHTML = `<div id="stage" class="d-${B.ret?.dep && has(DEPS, B.ret.dep) ? B.ret.dep : 'other'}"><svg id="cv" class="${B.tool}" viewBox="0 0 64 64" tabindex="0" role="img" aria-label="${t('Billedet. Flyt delen med piletasterne.', 'The picture. Move the part with the arrow keys.')}">${cvIn()}</svg></div>
+  const help = !B.parts.length ? t('Vælg fx en karton og derefter et æble.', 'Pick a carton, for example, and then an apple.') : B.tool === 'cut' ? t('Tryk på en del af billedet for at klippe den væk.', 'Tap a piece of the picture to cut it away.') : B.tool === 'paint' ? t('Vælg en farve, og tryk på det, der skal males.', 'Choose a colour and tap what you want to paint.') : t('Træk i hjørnerne for at ændre størrelse, i siderne for at strække og i cirklen for at dreje.', 'Pull a corner to resize, a side to stretch and the circle to turn.');
+  $('main').innerHTML = `<div id="stage" class="d-${B.ret?.dep && has(DEPS, B.ret.dep) ? B.ret.dep : 'other'}"><svg id="cv" class="${B.tool}" viewBox="-8 -8 80 80" tabindex="0" role="img" aria-label="${t('Billedet. Flyt delen med piletasterne, og ændr størrelse med plus og minus.', 'The picture. Move the part with the arrow keys and resize it with plus and minus.')}">${cvIn()}</svg></div>
   <div class="pad bld"><p>${help}</p><div class="seg">${[['move', t('Flyt', 'Move')], ['cut', t('Klip', 'Cut')], ['paint', t('Mal', 'Paint')]].map(([k, n]) => `<button data-a="btool" data-id="${k}" aria-pressed="${B.tool === k}">${n}</button>`).join('')}</div>
   ${B.tool === 'paint' ? `<div class="sw">${INKS.map((c, n) => `<button data-a="bink" data-id="${c}" style="background:${c}" aria-label="${t('Farve', 'Colour')} ${n + 1}" aria-pressed="${B.ink === c}"></button>`).join('')}</div>` : ''}
   <div class="scrl" id="btabs">${tabs.map(([k, n]) => `<button class="${has(DEPS, k) ? 'd-' + k : 'nob'}" data-a="btab" data-id="${k}" aria-pressed="${B.tab === k}">${n}</button>`).join('')}</div>
   ${grid ? `<div class="strip${has(DEPS, B.tab) ? ' d-' + B.tab : ''}" id="bpics">${grid.join('')}</div>` : `<div class="tx"><input type="text" id="b-t" maxlength="8" placeholder="${t('fx ØKO eller 00', 'e.g. ECO or 00')}" aria-label="${t('Tekst', 'Text')}"><button class="btn" data-a="btext">${t('Læg på', 'Add')}</button></div>`}
-  ${B.tool === 'move' && p ? `<div><label class="sl">${t('Størrelse', 'Size')}<input id="b-s" type="range" min="8" max="180" value="${Math.round(p.s * 100)}"></label><label class="sl">${t('Drej', 'Turn')}<input id="b-r" type="range" min="-180" max="180" value="${Math.round(p.r)}"></label></div>` : ''}
-  <div class="row">${B.undo.length ? `<button class="chip" data-a="bundo">${t('Fortryd', 'Undo')}</button>` : ''}${p ? [['bdel', t('Slet del', 'Delete part')], ['bup', t('Frem', 'Forward')], ['bdown', t('Tilbage', 'Back')], ['bflip', t('Spejlvend', 'Flip')], ['bcopy', t('Kopiér', 'Copy')]].map(([k, n]) => `<button class="chip" data-a="${k}">${n}</button>`).join('') : ''}</div>
+  <div class="row">${B.undo.length ? `<button class="chip" data-a="bundo">${t('Fortryd', 'Undo')}</button>` : ''}${p ? [['bdel', t('Slet del', 'Delete part')], ['bless', t('Mindre', 'Smaller')], ['bmore', t('Større', 'Bigger')], ['bturn', t('Drej', 'Turn')], ['bup', t('Frem', 'Forward')], ['bdown', t('Tilbage', 'Back')], ['bflip', t('Spejlvend', 'Flip')], ['bcopy', t('Kopiér', 'Copy')]].map(([k, n]) => `<button class="chip" data-a="${k}">${n}</button>`).join('') : ''}</div>
   <label style="display:grid;gap:6px;font-weight:600">${t('Navn', 'Name')}<input type="text" id="b-n" maxlength="40" value="${esc(B.name)}" placeholder="${t('fx Æblejuice', 'e.g. Apple juice')}"></label>
   <button class="btn" data-a="bsave" data-n="${B.ret ? 0 : 1}">${B.ret ? t('Gem og brug billedet', 'Save and use the picture') : t('Gem, og lav en vare med billedet', 'Save and make an item with it')}</button>${B.ret ? '' : `<button class="btn alt" data-a="bsave" data-n="0">${t('Gem kun billedet', 'Save the picture only')}</button>`}<button class="btn alt" data-a="bquit">${t('Luk uden at gemme', 'Close without saving')}</button>${B.id ? `<button class="btn bad" data-a="bwipe">${B.sure ? t('Tryk igen for at slette billedet', 'Tap again to delete the picture') : t('Slet billedet', 'Delete the picture')}</button>` : ''}</div>`;
-  $('btabs').scrollLeft = keepX; if ($('bpics')) { $('bpics').scrollLeft = keepY; $('bpics').dataset.t = B.tab; } keep();
+  redraw(); $('btabs').scrollLeft = keepX; if ($('bpics')) { $('bpics').scrollLeft = keepY; $('bpics').dataset.t = B.tab; } keep();
 }
 function addPart(k, text) {
   if (B.parts.length >= 16) return say(t('Der er plads til 16 dele i et billede.', 'A picture has room for 16 parts.'));
   snap(); const under = B.parts.findLast(p => p.k.startsWith('pack-')), sp = under && PACK[under.k.slice(5)][3], whole = k.startsWith('pack-');
   const p = tidy({ k, t: text, x: 32, y: 34, s: 1 }); let n = B.parts.length;
-  if (!whole && sp) { const a = under.r * Math.PI / 180, dx = (sp.x - 32) * (under.f ? -1 : 1) * under.s, dy = (sp.y - 34) * under.s; p.x = under.x + dx * Math.cos(a) - dy * Math.sin(a); p.y = under.y + dx * Math.sin(a) + dy * Math.cos(a); p.s = sp.s * under.s; p.r = under.r; if (sp.behind) n = B.parts.indexOf(under); }
+  if (!whole && sp) { const a = under.r * Math.PI / 180, dx = (sp.x - 32) * (under.f ? -1 : 1) * under.s * under.w, dy = (sp.y - 34) * under.s * under.h; p.x = under.x + dx * Math.cos(a) - dy * Math.sin(a); p.y = under.y + dx * Math.sin(a) + dy * Math.cos(a); p.s = sp.s * under.s; p.r = under.r; if (sp.behind) n = B.parts.indexOf(under); }
   else if (B.parts.length && !k.startsWith('bit-')) p.s = .5;
   B.parts.splice(n, 0, p); B.sel = n; B.tool = 'move'; paintB();
 }
@@ -753,6 +809,11 @@ $('main').addEventListener('pointerdown', e => {
   if (!B || !e.target.closest('#cv')) return; e.preventDefault(); $('cv').focus({ preventScroll: true });
   const hits = under(e), hit = hits.find(x => !x.closest('[data-sh]')) || hits[0];
   if (B.tool === 'move') {
+    const q = toCv(e), f = fingers.size ? null : frame(), h = f && f.hs.map(v => ({ v, d: Math.hypot(v.x - q.x, v.y - q.y) })).filter(v => v.d < f.reach).sort((a, b) => a.d - b.d)[0]?.v;
+    if (h) {
+      snap(); B.moved = false; fingers.set(e.pointerId, q); $('main').setPointerCapture(e.pointerId); const o = { ...B.parts[B.sel] }, bb = $('cv').querySelector(`[data-i="${B.sel}"] > g`).getBBox();
+      grab = { h, o, q0: q, mid: f.mid, c: { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }, anchor: h.kind === 'r' ? null : onCv(o, h.ax, h.ay) }; return;
+    }
     if (!fingers.size) { if (hit) B.sel = +hit.closest('[data-i]').dataset.i; snap(); B.moved = false; }
     fingers.set(e.pointerId, toCv(e)); $('main').setPointerCapture(e.pointerId); grabStart(); redraw(); return;
   }
@@ -769,6 +830,7 @@ $('main').addEventListener('pointerdown', e => {
 });
 $('main').addEventListener('pointermove', e => {
   if (!B || !fingers.has(e.pointerId) || !grab) return; fingers.set(e.pointerId, toCv(e)); B.moved = true;
+  if (grab.h) { pull(toCv(e)); return redraw(); }
   const p = B.parts[B.sel], a = grab.f, b = [...fingers.values()], o = grab.p; if (!p || a.length !== b.length) return;
   if (b.length === 1) { p.x = num(o.x + b[0].x - a[0].x, -10, 74, 32); p.y = num(o.y + b[0].y - a[0].y, -10, 74, 34); }
   else { const v = (u, w) => [w.x - u.x, w.y - u.y], A = v(a[0], a[1]), Z = v(b[0], b[1]); p.s = num(o.s * Math.hypot(...Z) / (Math.hypot(...A) || 1), .08, 2.5, o.s); let r = o.r + (Math.atan2(Z[1], Z[0]) - Math.atan2(A[1], A[0])) * 180 / Math.PI; p.r = Math.round(((r + 540) % 360) - 180); p.x = o.x + (b[0].x + b[1].x - a[0].x - a[1].x) / 2; p.y = o.y + (b[0].y + b[1].y - a[0].y - a[1].y) / 2; }
@@ -777,16 +839,15 @@ $('main').addEventListener('pointermove', e => {
 const lift = e => { if (!B || !fingers.delete(e.pointerId)) return; if (fingers.size) return grabStart(); grab = null; if (!B.moved) B.undo.pop(); paintB(); };
 $('main').addEventListener('pointerup', lift); $('main').addEventListener('pointercancel', lift);
 $('main').addEventListener('input', e => {
-  if (!B) return; const p = B.parts[B.sel], v = +e.target.value;
+  if (!B) return;
   if (e.target.id === 'b-n') { B.name = e.target.value; return keep(); }
-  if (!p || !/^b-[sr]$/.test(e.target.id)) return; if (!B.slide) { snap(); B.slide = true; }
-  if (e.target.id === 'b-s') p.s = v / 100; else p.r = Math.abs(v) < 4 ? 0 : v; redraw(); keep();
 });
 $('main').addEventListener('change', e => {
-  if (B) { if (B.slide) { B.slide = false; if (B.undo.length === 1) paintB(); } return; }
+  if (B) return;
   if (e.target.matches('.adm select')) { const i = info(e.target.dataset.id), was = i.dep, to = e.target.value; if (setGood(i.id, { dep: to })) say(`${i.full}${t(' er flyttet til ', ' moved to ')}${L(DEPS[to])}`, () => setGood(i.id, { dep: was })); draw.last = null; draw(); }
 });
 $('main').addEventListener('keydown', e => {
+  if (B && e.target.id === 'cv' && B.parts[B.sel] && /^[-+=]$/.test(e.key)) { e.preventDefault(); snap(); const p = B.parts[B.sel]; p.s = num(p.s * (e.key === '-' ? .92 : 1.08), .08, 2.5, p.s); return redraw(); }
   const go = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!go) { if (e.key === 'Enter' && e.target.id === 'b-t') ACT.btext(); return; }
   if (B && e.target.id === 'cv' && B.parts[B.sel]) { e.preventDefault(); snap(); B.parts[B.sel].x += go[0]; B.parts[B.sel].y += go[1]; return redraw(); }
   const g = e.target.closest('#shelf .grip'); if (g && go[1]) { e.preventDefault(); const ids = [...$('shelf').children].map(l => l.dataset.d), i = ids.indexOf(g.closest('li').dataset.d), j = i + go[1]; if (j < 0 || j >= ids.length) return; ids.splice(j, 0, ids.splice(i, 1)[0]); setRank(adm, ids); draw(); }
@@ -797,18 +858,19 @@ Object.assign(ACT_B = {}, {
   bundo() { B.parts = JSON.parse(B.undo.pop()); B.sel = Math.min(Math.max(B.sel, 0), B.parts.length - 1); paintB(); },
   bdel() { snap(); B.parts.splice(B.sel, 1); B.sel = B.parts.length - 1; paintB(); },
   bup() { if (B.sel < B.parts.length - 1) { snap(); B.parts.splice(B.sel + 1, 0, B.parts.splice(B.sel, 1)[0]); B.sel++; paintB(); } }, bdown() { if (B.sel > 0) { snap(); B.parts.splice(B.sel - 1, 0, B.parts.splice(B.sel, 1)[0]); B.sel--; paintB(); } },
+  bless() { snap(); const p = B.parts[B.sel]; p.s = num(p.s * .9, .08, 2.5, p.s); paintB(); }, bmore() { snap(); const p = B.parts[B.sel]; p.s = num(p.s * 1.1, .08, 2.5, p.s); paintB(); }, bturn() { snap(); const p = B.parts[B.sel]; p.r = ((p.r + 15 + 540) % 360) - 180; paintB(); },
   bflip() { snap(); B.parts[B.sel].f = B.parts[B.sel].f ? 0 : 1; paintB(); },
   bcopy() { if (B.parts.length >= 16) return; snap(); const p = JSON.parse(JSON.stringify(B.parts[B.sel])); p.x += 6; p.y += 4; B.parts.push(p); B.sel = B.parts.length - 1; paintB(); },
   bsave(d) {
     if (!B.parts.length) return say(t('Læg mindst én del på først.', 'Add at least one part first.')); if (!B.name.trim()) { say(t('Giv billedet et navn.', 'Give the picture a name.')); return $('b-n').focus(); } if (!can()) return;
-    const id = B.id || 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), doc = { name: B.name.trim(), parts: B.parts.map(p => ({ ...p, x: +p.x.toFixed(2), y: +p.y.toFixed(2), s: +p.s.toFixed(3) })) };
+    const id = B.id || 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), doc = { name: B.name.trim(), parts: B.parts.map(p => ({ ...p, w: +p.w.toFixed(3), h: +p.h.toFixed(3), x: +p.x.toFixed(2), y: +p.y.toFixed(2), s: +p.s.toFixed(3) })) };
     pics.set(id, doc); drawn.delete(id); write(db.doc('pics/' + id).set(doc)); const x = endB();
     if (x.ret) open({ ...x.ret, pic: id, more: 1, name: x.ret.name || doc.name }); else if (+d.n) open({ t: 'item', name: doc.name, qty: 1, pic: id, dep: 'other' }); else say(doc.name + t(' er gemt', ' is saved'));
   },
   bquit() { const x = endB(); if (x.ret) open(x.ret); },
   bwipe() { if (!B.sure) { B.sure = 1; return paintB(); } if (!can()) return; const id = B.id; pics.delete(id); drawn.delete(id); write(db.doc('pics/' + id).delete()); endB(); say(t('Billedet er slettet', 'The picture is deleted')); },
   build() { const x = sheet; if (x) { sheet = null; $('dlg').close(); } startB(x && pics.has(x.pic) ? { id: null, name: '', ...pics.get(x.pic) } : null, x ? { ...x } : null); }, rebuild: d => startB({ id: d.id, ...pics.get(d.id) }), example: d => startB({ name: L(START[d.n].name), parts: START[d.n].parts }),
-  sub(d) { sub = d.id; }, adm(d) { adm = d.id; }, first(d) { const ids = [...$('shelf').children].map(l => l.dataset.d); setRank(adm, [d.id, ...ids.filter(k => k !== d.id)]); },
+  sub(d) { goTo('store', d.id); }, adm(d) { adm = d.id; }, first(d) { const ids = [...$('shelf').children].map(l => l.dataset.d); setRank(adm, [d.id, ...ids.filter(k => k !== d.id)]); },
   az() { const old = shelfOrder(adm), d = adm; if (setRank(d, sortName(catalogue().filter(i => i.dep === d)).map(i => i.id))) say(t('Sorteret A-Å', 'Sorted A-Z'), () => setRank(d, old)); },
   most() { const old = shelfOrder(adm), d = adm; if (setRank(d, onShelf(catalogue().filter(i => i.dep === d)).sort((a, b) => b.n - a.n).map(i => i.id))) say(t('De mest købte står først', 'Most bought come first'), () => setRank(d, old)); },
 });
@@ -833,9 +895,9 @@ const SHEET = {
     ${s.more ? `${s.base ? '' : `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}"></label>`}${picPick(s)}${depPick(s)}` : `<button type="button" class="lnk" data-a="smore">${t('Ret navn, billede og hylde', 'Edit name, picture and shelf')}</button>`}
     <button type="button" class="btn bad" data-a="hide">${t('Fjern varen fra butikken', 'Remove this item from the store')}</button>`; },
   item: s => top(t('Ny vare', 'New item'), s.pic, s.dep) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label>${picPick(s)}<button type="button" class="btn alt" data-a="build">${t('Byg et nyt billede', 'Build a new picture')}</button>${depPick(s)}<button class="btn">${t('Sæt på listen', 'Put on the list')}</button><button type="button" class="btn alt" data-a="keeponly">${t('Gem uden at sætte på listen', 'Save without putting on the list')}</button>`,
-  lists: s => top(t('Jeres lister', 'Your lists')) + `<div class="pick">${lists.map(l => `<button type="button" data-a="uselist" data-id="${esc(l.id)}" aria-pressed="${l.id === listId}">${esc(l.name)}</button>`).join('')}</div>
-    <label>${t('Ny liste', 'New list')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}" placeholder="${t('fx Sommerhus', 'e.g. Holiday house')}"></label><button class="btn">${t('Opret liste', 'Create list')}</button>${list() ? `<button type="button" class="btn alt" data-a="editlist">${t('Omdøb eller slet', 'Rename or delete')} “${esc(list().name)}”</button>` : ''}`,
-  name: s => top(s.title) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label><button class="btn">${t('Gem', 'Save')}</button>${s.id && (s.col === 'lists' ? lists : stores).length > 1 ? `<button type="button" class="btn bad" data-a="del">${s.sure ? t('Tryk igen for at slette', 'Tap again to delete') : t('Slet', 'Delete')}</button>` : ''}`,
+  stores: s => top(t('Hvor handler du?', 'Where are you shopping?')) + `<div class="pick">${stores.map(x => `<button type="button" data-a="usestore" data-id="${esc(x.id)}" aria-pressed="${x.id === store()?.id}">${esc(x.name)}</button>`).join('')}</div>
+    <label>${t('Ny butik', 'New store')}<input id="f-name" data-k="name" maxlength="40" value="${esc(s.name)}" placeholder="${t('fx Føtex', 'e.g. Føtex')}"></label><button class="btn">${t('Tilføj butik', 'Add store')}</button>${store() ? `<button type="button" class="btn alt" data-a="editstore">${t('Omdøb eller slet', 'Rename or delete')} “${esc(store().name)}”</button>` : ''}`,
+  name: s => top(s.title) + `<label>${t('Navn', 'Name')}<input id="f-name" data-k="name" maxlength="40" required value="${esc(s.name)}"></label><button class="btn">${t('Gem', 'Save')}</button>${s.id && stores.length > 1 ? `<button type="button" class="btn bad" data-a="del">${s.sure ? t('Tryk igen for at slette', 'Tap again to delete') : t('Slet', 'Delete')}</button>` : ''}`,
 };
 function open(s) { sheet = s; paint(); if (!$('dlg').open) $('dlg').showModal(); keep(); }
 function paint() { const p = $('dlg').querySelector('.pics')?.scrollTop || 0, y = $('dlg').scrollTop; $('dlg').innerHTML = `<form method="dialog">${SHEET[sheet.t](sheet)}</form>`; const e = $('dlg').querySelector('.pics'); if (e) e.scrollTop = p; $('dlg').scrollTop = y; }
@@ -872,15 +934,9 @@ $('dlg').addEventListener('submit', e => {
   e.preventDefault(); const s = sheet, name = (s.name || '').trim();
   if (s.t === 'edit' || s.t === 'item') { if (s.t === 'item' && !name) return $('f-name').focus(); if (!keepItem(s, true)) return; return shut(), draw(); }
   if (!name) return $('f-name').focus();
-  {
-    if (readOnly || !db) return can();
-    const col = s.t === 'lists' ? 'lists' : s.col;
-    if (s.id) write(db.doc(`${col}/${s.id}`).update({ name }));
-    else {
-      const ref = db.doc(col + '/' + newId('l-'));
-      write(ref.set({ name, store: store()?.id || null, at: Date.now() })); lists.push({ id: ref.id, name, store: store()?.id, at: Date.now() }); openList(ref.id); view = 'list';
-    }
-  }
+  if (s.t === 'stores') { shut(); shopName = name; addStore(); return; }
+  if (readOnly || !db) return can();
+  write(db.doc('stores/' + s.id).update({ name }));
   shut(); draw();
 });
 
@@ -899,14 +955,12 @@ const ACT = {
   keeponly() { if (sheet.t === 'item' && !sheet.name.trim()) return $('f-name').focus(); if (keepItem(sheet, false)) shut(); },
   hide() { const { id, full, state } = sheet; if (!setGood(id, { hidden: true })) return; if (state !== 'off') save(id, { state: 'off' }); shut(); say(full + t(' er fjernet fra butikken', ' was removed from the store'), () => { setGood(id, { hidden: false }); if (state !== 'off') save(id, { state }); }); },
   off() { const s = sheet; if (save(s.id, { state: 'off' })) { shut(); say(s.full + t(' er fjernet', ' was removed'), () => save(s.id, { state: 'need' })); } },
-  lists: () => open({ t: 'lists', name: '' }), uselist(d) { shut(); if (d.id !== listId) openList(d.id); },
-  editlist: () => open({ t: 'name', col: 'lists', id: listId, name: list().name, title: t('Listens navn', 'List name') }),
+  stores: () => open({ t: 'stores', name: '' }),
   editstore: () => open({ t: 'name', col: 'stores', id: store().id, name: store().name, title: t('Butikkens navn', 'Store name') }),
-  usestore(d) { if (readOnly || !list()) return can(); list().store = d.id; write(db.doc('lists/' + listId).update({ store: d.id })); },
+  usestore(d) { pickStore(d.id); if (sheet) { shut(); scrollTo(0, 0); } },
   async del() {
     if (!sheet.sure) { sheet.sure = 1; return paint(); } if (readOnly) return can(); const { col, id } = sheet; shut();
-    if (col === 'lists') { const ids = [...items.keys()]; lists = lists.filter(l => l.id !== id); openList(lists[0]?.id || null); await write(db.doc('lists/' + id).delete()); for (const k of ids) await write(db.doc(`lists/${id}/items/${k}`).delete()); }
-    else { stores = stores.filter(s => s.id !== id); write(db.doc('stores/' + id).delete()); draw(); }
+    { stores = stores.filter(s => s.id !== id); write(db.doc('stores/' + id).delete()); draw(); }
   },
   mv(d) { const o = order(), i = o.indexOf(d.id), j = i + +d.n; if (j < 0 || j >= o.length) return; o.splice(j, 0, o.splice(i, 1)[0]); setOrder(o); },
   share: () => window.shareFamily(document.querySelector('[data-a=share]')),
@@ -916,7 +970,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
 const dark = () => document.documentElement.style.colorScheme === 'dark';
 $('theme').addEventListener('click', () => { const to = dark() ? 'light' : 'dark'; document.documentElement.style.colorScheme = to; mem.set('theme', to); draw(); });
-$('ttl').addEventListener('click', () => { if (db) ACT.lists(); });
+$('ttl').addEventListener('click', () => { if (db) ACT.stores(); });
 $('q').addEventListener('input', () => { const was = q.trim(); q = $('q').value; draw(); if (!was !== !q.trim()) scrollTo(0, 0); });
 $('q').addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !q.trim()) return; e.preventDefault();
@@ -938,7 +992,7 @@ $('main').addEventListener('pointerup', drop); $('main').addEventListener('point
 
 // ---------- keep place and drafts when a new version loads
 function keep() { window.claude?.hot?.snapshot?.(() => ({ view, q, sheet, sub, adm, B })); }
-const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) view = d.view; if (['route', 'goods', 'pics'].includes(d.sub)) sub = d.sub; if (has(DEPS, d.adm || '')) adm = d.adm; if (d.B?.undo) { B = { ...d.B, parts: parts(d.B) }; view = 'build'; } q = String(d.q || ''); $('q').value = q; draw(); if (d.sheet && has(SHEET, d.sheet.t)) open(d.sheet); if (window.claude?.use) start(); else { noDb = true; draw(); } };
+const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) view = d.view; if (['route', 'goods', 'pics'].includes(d.sub)) sub = d.sub; if (has(DEPS, d.adm || '')) adm = d.adm; if (d.B?.undo) { B = { ...d.B, parts: parts(d.B) }; view = 'build'; } if (view !== 'list') trail = view === 'build' ? [home, { view: 'store', sub: 'pics' }] : [home]; q = String(d.q || ''); $('q').value = q; draw(); if (d.sheet && has(SHEET, d.sheet.t)) open(d.sheet); if (window.claude?.use) start(); else { noDb = true; draw(); } };
 addEventListener('conn', e => { late = !e.detail; draw(); });
 addEventListener('unsaved', () => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
 if (!window.SETUP) boot();
