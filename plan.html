@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161412);--ink:light-dark(#1f1a15,#f6f0e6);--soft:light-dark(#655c51,#b9afa1);--line:light-dark(#e5ded3,#39332c);--red:light-dark(#c9301f,#e8543f);--tag:light-dark(#fff,#26211c);--side:max(12px,calc(50vw - 380px))}
 /* the weekday colours children learn at school */
-.d1{--c:light-dark(#c3e2a9,#33502a)}.d2{--c:light-dark(#d9c7f0,#46365f)}.d3{--c:light-dark(#ffcb96,#69421c)}.d4{--c:light-dark(#b3d8f2,#234a66)}.d5{--c:light-dark(#ffe684,#5a4a12)}.d6{--c:light-dark(#ffb9ae,#6b2d27)}.d0{--c:light-dark(#f1ede6,#37322c)}.dx{--c:light-dark(#c2e4dd,#23504a)}
+.d1{--c:light-dark(#e7efe1,#2a3227)}.d2{--c:light-dark(#ece8f2,#2f2c36)}.d3{--c:light-dark(#f6eadf,#372f28)}.d4{--c:light-dark(#e4edf3,#272f36)}.d5{--c:light-dark(#f6f1dd,#343123)}.d6{--c:light-dark(#f4e5e2,#372c2a)}.d0{--c:light-dark(#f4f2ee,#2b2926)}.dx{--c:light-dark(#e4eeec,#27302e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Gabarito,"Trebuchet MS",sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -27,7 +27,7 @@ header{display:flex;align-items:start;gap:12px;padding:16px var(--side) 10px}hea
 /* today: big shelf */
 .band{background:var(--c);padding-top:12px}.band>h2{padding:0 var(--side) 2px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.band>h2 small{font-weight:600;font-size:16px}.band>h2 span{flex:1}
 .today>h2{font-size:26px}
-.shelf{--s:color-mix(in srgb,var(--c),light-dark(#4a2c10,#000) 30%);--h:146px;--a:92px;--p:48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));grid-auto-rows:var(--h);padding:0 calc(var(--side) - 8px);background:repeating-linear-gradient(transparent 0 var(--a),var(--s) var(--a) calc(var(--h) - 6px),color-mix(in srgb,var(--s),#000 22%) calc(var(--h) - 6px) var(--h))}
+.shelf{--s:color-mix(in srgb,var(--c),light-dark(#6e6258,#000) 14%);--h:146px;--a:92px;--p:48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));grid-auto-rows:var(--h);padding:0 calc(var(--side) - 8px);background:repeating-linear-gradient(transparent 0 var(--a),var(--s) var(--a) calc(var(--h) - 6px),color-mix(in srgb,var(--s),#000 7%) calc(var(--h) - 6px) var(--h))}
 .it{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .go{width:100%;height:100%;display:grid;grid-template-rows:var(--a) var(--p);justify-items:center}
 .go svg.a{width:calc(var(--a) - 16px);height:calc(var(--a) - 16px);align-self:end;transition:transform .15s}.go:active svg.a{transform:scale(.92)}
@@ -47,9 +47,9 @@ header{display:flex;align-items:start;gap:12px;padding:16px var(--side) 10px}hea
 .day .free{width:100%;min-height:56px;text-align:start;color:color-mix(in srgb,var(--ink) 65%,transparent);font-weight:600;padding-left:8px}
 .wk{display:flex;justify-content:space-between;gap:12px;padding:16px var(--side) 8px;font-weight:800}
 /* a trip runs down the edge of all its days */
-.trip::before{content:"";position:absolute;left:0;top:-2px;bottom:0;width:9px;background:#2f8f7d;z-index:1}.trip{position:relative}
-.tb{display:flex;align-items:center;gap:12px;width:100%;padding:8px var(--side);min-height:64px;border-top:2px solid var(--bg);background:#2f8f7d;color:#fff;text-align:start;font-weight:800;font-size:18px;line-height:1.2}.tb svg{width:48px;flex:none}.tb span{flex:1}.tb small{display:block;font-weight:400;font-size:15px}
-.late{background:light-dark(#fff0c9,#4a3a10);--c:light-dark(#fff0c9,#4a3a10)}.late .btn{min-height:44px;padding:0 14px}
+.trip::before{content:"";position:absolute;left:0;top:-2px;bottom:0;width:9px;background:light-dark(#a9c8c1,#4f746c);z-index:1}.trip{position:relative}
+.tb{display:flex;align-items:center;gap:12px;width:100%;padding:8px var(--side);min-height:64px;border-top:2px solid var(--bg);background:light-dark(#d3e4e0,#2d423d);color:var(--ink);text-align:start;font-weight:800;font-size:18px;line-height:1.2}.tb svg{width:48px;flex:none}.tb span{flex:1}.tb small{display:block;font-weight:400;font-size:15px}
+.late{background:light-dark(#f8f1df,#383222);--c:light-dark(#f8f1df,#383222)}.late .btn{min-height:44px;padding:0 14px}
 .foot{padding:16px var(--side);display:flex;gap:10px;flex-wrap:wrap}
 .empty{display:grid;justify-items:center;text-align:center;gap:12px;padding:32px 24px 36px;background:var(--c)}.empty .trio{display:flex}.empty svg{width:88px}.empty p{max-width:34ch}
 /* add */
@@ -74,7 +74,7 @@ dialog .days,dialog .ppl{margin-inline:-16px;padding-block:0}
 .tg{display:flex!important;align-items:center;gap:12px;min-height:44px;cursor:pointer}.tg input{width:26px;height:26px;accent-color:var(--red);flex:none}.tg small{display:block;font-weight:400;color:var(--soft);line-height:1.2}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}.sw button{height:44px;border-radius:10px}.sw.fc button{height:auto;border-radius:50%;padding:0}.sw.fc .f{width:100%;height:auto}
 .pk{list-style:none;margin:0;padding:0}.pk li{display:flex;align-items:center;border-top:1px solid var(--line)}.pk .tg{flex:1}.pk input:checked+span{text-decoration:line-through;color:var(--soft)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.act{display:flex;gap:8px;justify-content:space-between}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{min-height:44px;padding:0 14px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--line);font-weight:600}.act{flex-wrap:wrap;display:flex;gap:8px;justify-content:space-between}
 .tag b{font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tag:has(small) b{-webkit-line-clamp:1}
 .hd>button{flex:none}.ppl button span:empty{display:none}.ppl button:has(span:empty){padding-right:5px}
 .day{min-height:46px;padding-right:max(4px,calc(var(--side) - 12px))}.none0 .dh{font-size:14px;padding-left:4px!important;grid-template-columns:auto auto;align-items:baseline;gap:4px;min-height:46px;padding:0}.none0 .dh b{font-size:18px}.none0 .dh small{display:none}.day .free{min-height:46px}
@@ -322,12 +322,21 @@ const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${ART[ha
 const face = p => /^[a-z]+-\d-\d$/.test(p.face || '') && has(FACES, p.face.split('-')[0]) ? `<svg class="f" viewBox="0 0 64 64" aria-hidden="true">${portrait(p.face, colOf(p))}</svg>` : `<svg class="f" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${colOf(p)}"/><text x="32" y="44" text-anchor="middle">${esc((p.name || '?')[0].toUpperCase())}</text></svg>`;
 const colOf = p => COLS.includes(p.col) ? p.col : COLS[0];
 
-// what is on a day, with weekly repeats laid out
+const REPS = { d: ['Hver dag', 'Every day'], w: ['Hver uge', 'Every week'], f: ['Hver 2. uge', 'Every 2 weeks'], m: ['Hver måned', 'Every month'], y: ['Hvert år', 'Every year'] };
+const repOf = a => !a.rep ? '' : has(REPS, a.rep) ? a.rep : 'w'; // older entries say 1 for weekly
+// does a series that began on `from` land on `s`? The 31st and 29 February fall back to the month's last day
+const hits = (from, s, r) => {
+  if (r === 'd') return true;
+  if (r === 'w' || r === 'f') return gap(from, s) % (r === 'w' ? 7 : 14) === 0;
+  const a = dt(from), b = dt(s), last = new Date(b.getFullYear(), b.getMonth() + 1, 0).getDate();
+  return b.getDate() === Math.min(a.getDate(), last) && (r === 'm' || a.getMonth() === b.getMonth());
+};
+// what is on a day, with repeats laid out
 const on = s => {
   const o = [];
   for (const [id, a] of acts) {
     if (!okDay(a.day) || a.day > s) continue;
-    if (a.day === s ? a.skip?.[s] : !(a.rep && gap(a.day, s) % 7 === 0 && !(a.until && s > a.until) && !a.skip?.[s])) continue;
+    if (a.day === s ? a.skip?.[s] : !(a.rep && hits(a.day, s, repOf(a)) && !(a.until && s > a.until) && !a.skip?.[s])) continue;
     o.push({ id, a, day: s, done: !!a.did?.[s] });
   }
   return o.sort(byTime);
@@ -349,7 +358,7 @@ function move(id, from, to) {
 }
 function add(o) {
   const id = newId(), k = o.pic || 'star';
-  put('acts/' + id, clean({ name: o.name || L(CAT[k].n), pic: k, day: o.day || null, who: o.who?.length ? o.who : null, todo: o.todo ?? CAT[k].todo, rep: o.rep ? 1 : null, part: o.part || null, time: o.time || null, at: Date.now() })); fresh.add(id); return id;
+  put('acts/' + id, clean({ name: o.name || L(CAT[k].n), pic: k, day: o.day || null, who: o.who?.length ? o.who : null, todo: o.todo ?? CAT[k].todo, rep: o.rep || null, part: o.part || null, time: o.time || null, at: Date.now() })); fresh.add(id); return id;
 }
 const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== false));
 function needPeople(names, into) {
@@ -367,9 +376,9 @@ function toDay(d, m, y) {
   if (y) return mk(+y < 100 ? 2000 + +y : +y); const s = mk(now); return s && gap(s, today) > 60 ? mk(now + 1) : s;
 }
 function takeDay(s) {
-  let day, rep = false, m;
+  let day, rep = '', m;
   const cut = r => { m = r.exec(s); if (m) s = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)); return m; };
-  if (cut(rx('hver uge|ugentligt?|every week|weekly'))) rep = true;
+  for (const [k, w] of [['f', 'hver anden uge|hver 2\\. uge|hver 14\\. dag|every other week|every (?:2|two) weeks|fortnightly'], ['d', 'hver dag|dagligt?|every day|daily'], ['w', 'hver uge|ugentligt?|every week|weekly'], ['m', 'hver måned|månedligt?|every month|monthly'], ['y', 'hvert år|hver år|årligt?|every year|yearly|annually']]) if (!rep && cut(rx(w))) rep = k;
   if (cut(rx('en dag|someday'))) day = '';
   else if (cut(rx('i overmorgen|overmorgen|day after tomorrow'))) day = plus(today, 2);
   else if (cut(rx('i morgen|imorgen|tomorrow'))) day = plus(today, 1);
@@ -378,7 +387,7 @@ function takeDay(s) {
   else {
     const r = new RegExp(B + DATE + Z, 'u'), x = r.exec(s), v = x && toDay(x[1], x[2], x[3]);
     if (v) { day = v; cut(r); cut(rx('(?:på |on )?(?:' + WD.flat().join('|') + ')')); }
-    else for (let i = 0; i < 7; i++) { if (cut(rx(`(hver |every )?(?:på |on )?(?:${WD[i][0]}|${WD[i][1]})(?:e|s)?`))) { if (m[1]) rep = true; day = plus(today, (i - dt(today).getDay() + 7) % 7); break; } }
+    else for (let i = 0; i < 7; i++) { if (cut(rx(`(hver anden |every other |hver |every )?(?:på |on )?(?:${WD[i][0]}|${WD[i][1]})(?:e|s)?`))) { if (m[1]) rep = /anden|other/i.test(m[1]) ? 'f' : rep || 'w'; day = plus(today, (i - dt(today).getDay() + 7) % 7); break; } }
   }
   return { s, day, rep };
 }
@@ -419,7 +428,7 @@ function readNote(text) {
 const TICK = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.500l4 4 8-9"/></svg>';
 const faces = a => { const w = whoOf(a); return w.length ? `<span class="who">${w.map(i => face(person(i))).join('')}</span>` : a.todo ? `<span class="who"><span class="none">?</span></span>` : ''; };
 const when = a => a.time || (a.part && PARTS[a.part] ? L(PARTS[a.part]) : '');
-const label = o => [o.a.name, o.day !== undefined && near(o.day), when(o.a), whoOf(o.a).map(i => person(i).name).join(', ') || (o.a.todo ? t('ingen har den endnu', 'nobody has it yet') : ''), o.done && t('færdig', 'done')].filter(Boolean).join(', ');
+const label = o => [o.a.name, o.day !== undefined && near(o.day), when(o.a), whoOf(o.a).map(i => person(i).name).join(', ') || (o.a.todo ? t('ingen har den endnu', 'nobody has it yet') : ''), o.done && t('færdig', 'done'), o.a.rep && L(REPS[repOf(o.a)]).toLowerCase()].filter(Boolean).join(', ');
 const tile = (o, big) => `<div class="it${o.done ? ' gone' : ''}${fresh.has(o.id) ? ' pop' : ''}${only && !whoOf(o.a).includes(only) ? ' off' : ''}" data-id="${esc(o.id)}" data-day="${o.day}"><button class="go" data-a="act" data-id="${esc(o.id)}" data-day="${o.day}" aria-label="${esc(label(o))}">${art(o.a.pic)}<span class="tag${big && o.a.name.length > 24 ? ' lng' : ''}"><b>${esc(big ? o.a.name : o.a.name.replace(/\s*\([^)]*\)\s*$/, '') || o.a.name)}</b>${when(o.a) ? `<small>${esc(when(o.a))}</small>` : ''}</span></button>${big ? `<button class="ck" data-a="tick" data-id="${esc(o.id)}" data-day="${o.day}" aria-pressed="${o.done}" aria-label="${esc(o.a.name)}, ${t('færdig', 'done')}"><i>${TICK}</i></button>` : ''}${faces(o.a)}</div>`;
 const plusTile = d => `<div class="it plus"><button class="go" data-a="to" data-day="${d}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22v24M20 34h24"/></svg><span class="tag">${t('Tilføj', 'Add')}</span></button></div>`;
 const pill = (p, sel, a, extra = '') => `<button type="button" data-a="${a}" data-id="${p.id}" aria-pressed="${sel}" aria-label="${esc(p.name)}${extra.replace(/<[^>]+>/g, '')}">${face(p)}<span>${p.name.length > 1 ? esc(p.name) : ''}${extra}</span></button>`;
@@ -445,7 +454,7 @@ function drawAdd() {
   const s = q.trim().toLowerCase(); let h = '';
   if (s) {
     const p = parse(q), d = p.day ?? aDay;
-    if (p.name) h += `<button class="new" data-a="typed">${art(p.pic)}<span>${esc(p.name)}<small>${esc([near(d), p.rep && t('hver uge', 'every week'), p.time || p.part && L(PARTS[p.part]), p.who.join(', ') || aWho.map(i => person(i)?.name).join(', ')].filter(Boolean).join(', '))}</small></span>${t('Tilføj', 'Add')}</button>`;
+    if (p.name) h += `<button class="new" data-a="typed">${art(p.pic)}<span>${esc(p.name)}<small>${esc([near(d), p.rep && L(REPS[p.rep]).toLowerCase(), p.time || p.part && L(PARTS[p.part]), p.who.join(', ') || aWho.map(i => person(i)?.name).join(', ')].filter(Boolean).join(', '))}</small></span>${t('Tilføj', 'Add')}</button>`;
     const hit = Object.keys(CAT).filter(k => k === p.pic || [...CAT[k].n, ...CAT[k].w].some(w => w.toLowerCase().startsWith((p.name || s).toLowerCase()))); if (hit.length) h += `<section class="band ${dc(aDay)}"><h2>${t('Billeder', 'Pictures')}</h2><div class="shelf">${hit.map(k => pickTile({ pic: k, name: L(CAT[k].n) })).join('')}</div></section>`;
     return h;
   }
@@ -506,8 +515,8 @@ const SHEET = {
     <div class="fld">${t('Hvornår', 'When')}${dayChips(day, 'sday')}</div>
     <div class="seg">${press(!a.part && !a.time, 'spart', '', t('Når som helst', 'Any time'))}${Object.keys(PARTS).map(k => press(a.part === k && !a.time, 'spart', k, L(PARTS[k]))).join('')}</div>
     <div class="two"><label>${t('Klokkeslæt', 'Exact time')}<input type="time" data-k="time" value="${esc(a.time || '')}"></label><label>${t('Anden dato', 'Other date')}<input type="date" data-k="day" value="${day}"></label></div>
-    ${day ? tg('rep', a.rep, t('Hver uge', 'Every week')) : ''}${tg('todo', a.todo, t('Skal gøres', 'Has to get done'), t('Så dukker den op igen, hvis I ikke når det.', 'It comes back if you do not get to it.'))}
-    <div class="act"><button type="button" class="btn bad" data-a="del">${t('Slet', 'Delete')}</button>${a.rep ? `<button type="button" class="btn bad" data-a="skip">${t('Kun denne gang', 'Just this one')}</button>` : ''}<button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
+    ${day ? `<div class="fld">${t('Gentages', 'Repeats')}<div class="row">${['', ...Object.keys(REPS)].map(k => press(repOf(a) === k, 'srep', k, k ? L(REPS[k]) : t('Aldrig', 'Never'), ' class="chip"')).join('')}</div></div>` : ''}${day && a.rep ? `<label>${t('Sidste gang (valgfrit)', 'Last time (optional)')}<input type="date" data-k="until" min="${day}" value="${esc(a.until || '')}"></label>` : ''}${tg('todo', a.todo, t('Skal gøres', 'Has to get done'), t('Så dukker den op igen, hvis I ikke når det.', 'It comes back if you do not get to it.'))}
+    <div class="act"><button type="button" class="btn bad" data-a="del">${a.rep ? t('Slet alle', 'Delete all') : t('Slet', 'Delete')}</button>${a.rep ? `<button type="button" class="btn bad" data-a="skip">${t('Slet kun denne', 'Delete this one')}</button>` : ''}<button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
   trip({ id }) {
     const x = trips.find(x => x.id === id); if (!x) return ''; const p = packs(x), ideas = t('Pas,Tandbørster,Opladere,Nattøj,Bleer,Regntøj,Medicin,Snacks', 'Passports,Toothbrushes,Chargers,Pyjamas,Nappies,Rainwear,Medicine,Snacks').split(',').filter(n => !p.some(i => i.name === n));
@@ -538,7 +547,7 @@ $('dlg').addEventListener('change', e => {
   else if (sheet.t === 'trip') { const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
   else if (k === 'name') { if (!v) return; const a = acts.get(sheet.id), p = a.pic === 'star' && pictureFor(v); patch(sheet.id, { name: v, ...(p ? { pic: p } : {}) }); }
   else if (k === 'day') { if (okDay(v)) setDay(v); } else if (k === 'time') patch(sheet.id, { time: v || null, part: null });
-  else if (k === 'rep') { patch(sheet.id, v ? { rep: 1, day: sheet.day, until: null } : { rep: null, skip: null, day: sheet.day }); } else patch(sheet.id, { [k]: v || null });
+  else patch(sheet.id, { [k]: v || null });
   if (k !== 'name') paint(); // repainting on a name change would swallow the tap that ended the typing
 });
 $('dlg').addEventListener('close', () => { sheet = null; later(); });
@@ -571,6 +580,7 @@ const ACT = {
   phair: d => { const [k, , s] = person(sheet.id).face.split('-'); setP({ face: `${k}-${d.id}-${s}` }); paint(); }, pskin: d => { const [k, h] = person(sheet.id).face.split('-'); setP({ face: `${k}-${h}-${d.id}` }); paint(); },
   spics: () => { sheet.pics = !sheet.pics; paint(); }, spic: d => { patch(sheet.id, { pic: d.id }); sheet.pics = false; paint(); },
   swho: d => { const w = whoOf(acts.get(sheet.id)); patch(sheet.id, { who: w.includes(d.id) ? w.filter(x => x !== d.id) : [...w, d.id] }); paint(); },
+  srep: d => { const a = acts.get(sheet.id); if (d.id === repOf(a)) return; patch(sheet.id, d.id ? { rep: d.id, day: sheet.day, skip: null, until: a.until >= sheet.day ? a.until : null } : { rep: null, skip: null, until: null, day: sheet.day }); paint(); },
   sday: d => { setDay(d.day); paint(); }, spart: d => { patch(sheet.id, { part: d.id || null, time: null }); paint(); },
   del: () => { const id = sheet.id, a = acts.get(id); $('dlg').close(); db.doc('acts/' + id).delete(); say(t(`${a.name} er slettet`, `${a.name} deleted`), () => put('acts/' + id, a)); },
   skip: () => { const { id, day } = sheet, n = acts.get(id).name; $('dlg').close(); db.doc(`acts/${id}/skip`).update({ [day]: true }); say(t(`${n} er fjernet ${near(day).toLowerCase()}`, `${n} removed from ${near(day)}`), () => db.doc(`acts/${id}/skip`).update({ [day]: null })); },
@@ -578,7 +588,7 @@ const ACT = {
   join: () => { const f = readLink($('join').value), e = $('jerr'); if (!f) { e.textContent = t('Linket mangler koden. Det skal have et # og en lang kode til sidst.', 'The link is missing its code. It needs a # and a long code at the end.'); e.hidden = false; e.scrollIntoView({ block: 'center' }); return 'keep'; } ls.set('family', f.host + '~' + f.code); location.hash = f.host + '~' + f.code; location.reload(); },
   import: () => {
     const { out, tr, ppl } = readNote(pasted), ids = {}, tids = tr.map(x => [newId(), x]); savePeople(ppl);
-    out.forEach((o, i) => { const k = o.pic || 'star'; ids[newId() + i] = clean({ name: o.name, pic: k, day: o.day || null, who: o.who.length ? o.who : null, todo: CAT[k].todo || !o.pic, rep: o.rep ? 1 : null, part: o.part, time: o.time, at: Date.now() + i }); });
+    out.forEach((o, i) => { const k = o.pic || 'star'; ids[newId() + i] = clean({ name: o.name, pic: k, day: o.day || null, who: o.who.length ? o.who : null, todo: CAT[k].todo || !o.pic, rep: o.rep || null, part: o.part, time: o.time, at: Date.now() + i }); });
     if (out.length) db.doc('acts').update(ids); tids.forEach(([id, x]) => put('trips/' + id, { ...x, at: Date.now() }));
     pasted = ''; go('days'); say(t('Planen er lagt ind', 'The plan is in'), () => { Object.keys(ids).forEach(i => db.doc('acts/' + i).delete()); tids.forEach(([i]) => db.doc('trips/' + i).delete()); });
   },
