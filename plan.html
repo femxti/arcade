@@ -83,7 +83,18 @@ dialog .days,dialog .ppl{margin-inline:-16px;padding-block:0}
 /* packing lists */
 .sum{color:var(--soft)}.sum b{color:var(--ink)}.count{font-weight:800;margin-bottom:6px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:light-dark(#5f9486,#8cc7b9)}
 .grp{border-top:1px solid var(--line)}.gh{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:start;font-weight:800;font-size:17px;line-height:1.2}.gh>.a,.gh>.f{width:46px;height:46px;flex:none}.gh>.a{border-radius:12px;background:light-dark(#e4eeec,#27302e);padding:3px}.gh span{flex:1}.gh small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.gh strong{color:light-dark(#2f6f60,#8cc7b9)}.gh .chev{flex:none;transition:transform .15s}.gh[aria-expanded=true] .chev{transform:rotate(180deg)}
-.grp .pk li{min-height:48px;gap:8px}.grp .pk .tg>span{flex:1;line-height:1.25}.grp .pk .tg small,.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.grp .pk .f{width:28px;height:28px}.grp .pk .x{align-self:center;color:var(--soft);font-size:24px}.pk .nm{flex:1;padding:4px 0;line-height:1.25}.day1{font-size:13px;padding:0 12px}.day1[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.grp .pk li{min-height:48px;gap:8px}.grp .pk .tg>span{flex:1;line-height:1.25}.grp .pk .tg small,.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.grp .pk .f{width:28px;height:28px}.pk .nm{flex:1;padding:4px 0;line-height:1.25}.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.grp .pk li.many{flex-wrap:wrap;column-gap:8px}.grp .pk li.many .ps{order:1;width:100%;padding:0 0 8px 36px;gap:6px}
+.ps{display:flex;gap:2px;flex:none}.pt{width:46px;min-height:46px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;line-height:1}
+.pt i{position:relative;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--p);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}.pt[aria-pressed=true] i{background:var(--p);color:#1c1a17}.pt[aria-pressed=true] i::after{content:"✓";position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;line-height:18px;text-align:center}
+.grp .pk li.done .tg>span{text-decoration:line-through;color:var(--soft)}
+.more{width:40px;height:46px;flex:none;display:grid;place-items:center;color:var(--soft)}.more svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.li{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:start}.fs{display:flex;flex:none}.grp .pk .fs .f,.fs .f{width:26px;height:26px;margin-left:-5px;box-shadow:0 0 0 2px var(--bg)}.shr{flex:none;font-size:12.500px;font-weight:600;color:var(--soft);padding:3px 9px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--line)}
+#plist>.pk li{border-top:1px solid var(--line)}
+.ppl.wrap,dialog .ppl.wrap{flex-wrap:wrap;overflow:visible;padding:0;margin:0}.ppl .all{padding:0 18px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.only{padding:10px 14px;border-radius:12px;background:light-dark(#d3e4e0,#2d423d);font-weight:600;line-height:1.3}
+.imp summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline}.imp>*+*{margin-top:8px}.imp>label{display:grid;gap:6px}.imp .btn{width:100%}
 .addrow{display:flex;gap:8px;padding:6px 0 14px}.addrow input{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 dialog textarea{width:100%;min-height:130px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-weight:400}.hd h2{flex:1}.fld small{font-weight:400;color:var(--soft)}
 .day.trip .dh{padding-left:11px!important}
@@ -356,9 +367,11 @@ const someday = () => [...acts].filter(([, a]) => !okDay(a.day)).map(([id, a]) =
 const left = () => [...acts].filter(([, a]) => okDay(a.day) && a.day < today && a.todo && !a.rep && !a.did?.[a.day]).map(([id, a]) => ({ id, a, day: a.day, done: false }));
 const tripOn = s => trips.find(x => x.from <= s && x.to >= s);
 
-// ---------- packing: one standing list for the family, turned into a list for each trip.
+// ---------- packing: one master list for the family; every trip makes its own list from it.
 // Names and the family's own things live in the database, never in this file.
-// room: base, kit, bath, bed, own (the person's room) or any text. for: '' one for all, each, nobaby, grown, child, baby or a person's id
+// A thing: { name, cat, room (where it is kept), who: 'shared' or { person: true }, day (one for each day), w: 'w' | 'c' | '' }
+// A shared thing is packed once. A named thing is packed once by every person named.
+// The suggested list and older lists say `for` instead of who: '' shared, each, nobaby, grown, child, baby or a person's id.
 const START = [
   ['bags', 'base', '', 'Kufferter og tasker', 'Suitcases and bags'], ['rain', 'base', 'each', 'Regntøj', 'Rainwear'], ['boots', 'base', 'nobaby', 'Vinterstøvler', 'Winter boots', 0, 'c'], ['snow', 'base', 'child', 'Flyverdragt', 'Snowsuit', 0, 'c'], ['pram', 'base', 'baby', 'Barnevogn', 'Pram'], ['seat', 'base', 'child', 'Autostol', 'Car seat'], ['sandal', 'base', 'nobaby', 'Sandaler', 'Sandals', 0, 'w'],
   ['snack', 'kit', '', 'Snacks', 'Snacks'], ['water', 'kit', '', 'Drikkedunke', 'Water bottles'], ['feed', 'kit', 'baby', 'Sutteflasker', 'Baby bottles'], ['food', 'kit', 'baby', 'Babymad', 'Baby food'],
@@ -373,20 +386,28 @@ const kidOf = p => p.kid === 1 || p.kid === 2 ? p.kid : 0;
 const nights = x => gap(x.from, x.to) + 1; // both the first and the last day count
 const going = x => { const w = Object.values(x.who || {}); const g = people.filter(p => w.includes(p.id)); return g.length ? g : people; };
 const clim = x => x.clim === 'c' || x.clim === 'w' ? x.clim : (m => m >= 4 && m <= 8 ? 'w' : 'c')(dt(x.from).getMonth());
-// the list for one trip
+// the people a thing is for, or null when it is shared
+const forWho = i => {
+  if (i.who && typeof i.who === 'object') return people.filter(p => i.who[p.id]);
+  if (i.who === 'shared' || !i.for) return null;
+  return people.filter(p => FITS[i.for] ? FITS[i.for](kidOf(p)) : p.id === i.for);
+};
+// one a day; clothes also get the children's spares
+const amount = (i, p, n) => !i.day ? 0 : n + (p && (!i.cat || /cloth|tøj/i.test(i.cat)) ? kidOf(p) : 0);
+const placeOf = (i, p) => i.room === 'own' ? p && (kidOf(p) || i.for === p.id) ? 'p:' + p.id : 'bed' : !i.room || /^(other|andet)$/i.test(i.room) ? 'other' : i.room;
+// the list for one trip: a row for each thing and person. Changes made on the trip (edit, pack, not, got) never touch the master list
 function rows(x) {
   const g = going(x), w = clim(x), n = nights(x), out = [];
-  for (const i of stock()) {
-    if (i.w && i.w !== w) continue;
-    for (const p of !i.for ? [null] : g.filter(p => FITS[i.for] ? FITS[i.for](kidOf(p)) : p.id === i.for)) {
-      const key = p ? `${i.id}_${p.id}` : i.id; if (x.not?.[key]) continue;
-      out.push({ key, name: i.name, p, room: i.room !== 'own' ? i.room : p && (kidOf(p) || i.for === p.id) ? 'p:' + p.id : 'bed', n: i.day && p ? n + kidOf(p) : 0, done: !!x.got?.[key] });
+  const lay = (id, i, was) => {
+    if (x.not?.[id] || (i.w && i.w !== w)) return;
+    const l = forWho(i);
+    for (const p of l ? l.filter(p => g.includes(p)) : [null]) {
+      const key = p ? `${id}_${p.id}` : id; if (x.not?.[key]) continue;
+      out.push({ key, id, name: i.name, p, room: placeOf(i, p), cat: i.cat || '', n: amount(i, p, n), done: !!(x.got?.[key] ?? was) });
     }
-  }
-  for (const [id, v] of Object.entries(x.pack || {}).sort((a, b) => a[1].at - b[1].at)) {
-    const p = person(v.for) || null; if (p && !g.includes(p)) continue;
-    out.push({ key: id, own: true, name: v.name, p, room: v.room || 'other', n: p && guess(v.name).day ? n + kidOf(p) : 0, done: !!v.done });
-  }
+  };
+  for (const i of stock()) lay(i.id, x.edit?.[i.id] ? { ...i, ...x.edit[i.id] } : i);
+  for (const [id, v] of Object.entries(x.pack || {}).sort((a, b) => (a[1].at || 0) - (b[1].at || 0))) if (v.name) lay(id, { day: !!v.for && guess(v.name).day, ...v }, v.done);
   return out;
 }
 const packed = x => typeof x.packed === 'boolean' ? x.packed : (r => r.length > 0 && r.every(i => i.done))(rows(x));
@@ -430,57 +451,124 @@ function readList(text) {
   }
   return { items, mk, kids };
 }
+// cells copied from a spreadsheet: the first line names the columns
+function readTable(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n').filter(l => l.trim()); if (lines.length < 2) return null;
+  const sep = lines[0].includes('\t') ? '\t' : ',';
+  const cells = l => { if (sep === '\t') return l.split(sep).map(v => v.trim()); const o = ['']; let q = false; for (let i = 0; i < l.length; i++) { const c = l[i]; if (c === '"') { if (q && l[i + 1] === '"') { o[o.length - 1] += '"'; i++; } else q = !q; } else if (c === sep && !q) o.push(''); else o[o.length - 1] += c; } return o.map(v => v.trim()); };
+  const head = cells(lines[0]).map(v => v.toLowerCase()), col = r => head.findIndex(h => r.test(h));
+  const c = { name: col(/^(what|item|thing|hvad|ting|navn)/), who: col(/^(who|hvem)/), room: col(/^(where|hvor)/), cat: col(/categor|kategori/), day: col(/per day|pr\.? dag|hver dag|daily/), w: col(/warm|cold|weather|varm|kold|vejr/) };
+  if (c.name < 0 || c.who < 0) return null;
+  const items = [], mk = [];
+  // "Benji" finds Benjamin: the same name, or the only one that starts the same way
+  const find = n => { const all = [...people, ...mk], low = n.toLowerCase(), like = all.filter(p => p.name.length > 2 && low.length > 2 && p.name.slice(0, 3).toLowerCase() === low.slice(0, 3)); return all.find(p => p.name.toLowerCase() === low) || (like.length === 1 ? like[0] : null) || all.find(p => p.name.length === 1 && p.name.toLowerCase() === low[0]); };
+  for (const l of lines.slice(1)) {
+    const v = cells(l), name = v[c.name]; if (!name) continue;
+    const names = (v[c.who] || '').split(/\s*(?:,|&|\+|\/|\bog\b|\band\b)\s*/i).filter(Boolean);
+    const who = !names.length || names.some(n => /^(shared|fælles)$/i.test(n)) ? 'shared' : Object.fromEntries(names.map(n => { let p = find(n); if (!p) { p = { id: 'p' + newId() + mk.length, name: cap(n), col: COLS[(people.length + mk.length) % COLS.length], at: Date.now() + mk.length }; mk.push(p); } return [p.id, true]; }));
+    const w = v[c.w] || '';
+    items.push({ id: newId() + items.length, name, cat: cap(v[c.cat] || ' ').trim(), room: cap(v[c.room] || ' ').trim(), who, day: /^(yes|ja|y|x|true|1|✓)$/i.test(v[c.day] || ''), w: /warm|varm/i.test(w) ? 'w' : /cold|kold/i.test(w) ? 'c' : '', at: items.length });
+  }
+  return { items, mk, kids: {} };
+}
+const readAny = text => readTable(text) || readList(text);
 const saveLib = l => db.doc('base').set(Object.fromEntries(l.map(({ id, ...v }) => [id, clean(v)])));
 
 // ---------- drawing the lists
 const ROOMS = { base: ['Kælder', 'Basement', 'tools'], kit: ['Køkken', 'Kitchen', 'oven'], bath: ['Badeværelse', 'Bathroom', 'bath'], bed: ['Soveværelse', 'Bedroom', 'bed'], other: ['Andet', 'Other', 'pack'], own: ['Tøj, i hvert sit værelse', 'Clothes, in each room', 'bed'] };
 const theirs = n => t(/[sxz]$/i.test(n) ? `${n}' værelse` : `${n}s værelse`, `${n}'s room`);
 const roomName = k => k.startsWith('p:') ? (p => p ? theirs(p.name) : t('Andet', 'Other'))(person(k.slice(2))) : has(ROOMS, k) ? L(ROOMS[k]) : k;
-const roomPic = k => k.startsWith('p:') && person(k.slice(2)) ? face(person(k.slice(2))) : art(has(ROOMS, k) ? ROOMS[k][2] : 'pack');
+const PPIC = [[/entr|hall|gang/i, 'visit'], [/upstairs|ovenpå|loft|bed|sove/i, 'bed'], [/basement|cellar|kælder/i, 'tools'], [/kitchen|køkken/i, 'oven'], [/living|stue/i, 'sofa'], [/bath|bad/i, 'bath'], [/garage|\bcar\b|\bbil/i, 'car'], [/room|værelse/i, 'bed']];
+const CPIC = [[/stroller|pram|vogn/i, 'pram'], [/outer|overtøj/i, 'walk'], [/shoe|sko/i, 'run'], [/medic/i, 'doctor'], [/food|mad/i, 'dinner'], [/chang|skift|ble/i, 'nursery'], [/electr|elektr/i, 'film'], [/cosmet|toilet|pleje/i, 'bath'], [/cloth|tøj/i, 'wash'], [/entertain|underhold|leg/i, 'board'], [/important|vigtig|papir/i, 'bill']];
+const picFor = (map, s) => (map.find(([r]) => r.test(s || '')) || [0, 'pack'])[1];
+const roomPic = k => k.startsWith('p:') && person(k.slice(2)) ? face(person(k.slice(2))) : art(has(ROOMS, k) ? ROOMS[k][2] : picFor(PPIC, k));
+const catName = k => k || t('Andet', 'Other'), catPic = k => art(picFor(CPIC, k));
 const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5 5-5"/></svg>';
-const byWho = () => ls.get('by') === 'who';
+const byWho = () => ['who', 'cat'].includes(ls.get('by')) ? ls.get('by') : 'room';
+const bySeg = () => `<div class="seg">${[['room', t('Efter sted', 'By place')], ['cat', t('Kategori', 'Category')], ['who', t('Person', 'Person')]].map(([k, n]) => press(byWho() === k, 'by', k, n)).join('')}</div>`;
+const uniq = a => [...new Set(a)];
 function group(k, pic, name, note, body) {
   const open = !!sheet.open?.[k], id = esc(k);
   return `<div class="grp"><button type="button" class="gh" data-a="grp" data-id="${id}" aria-expanded="${open}">${pic}<span>${esc(name)}<small>${note}</small></span>${CHEV}</button>${open ? body : ''}</div>`;
 }
+const SHARED = () => `<span class="shr">${t('Fælles', 'Shared')}</span>`;
+// one line on a trip: tick it all at the left, or one person at a time on their letter
+function tripLine(l, mode) {
+  const i = l[0], all = l.every(r => r.done), some = l.some(r => r.done), ps = l.filter(r => r.p), same = l.every(r => r.n === i.n);
+  const meta = mode === 'who' ? (i.room === 'other' ? '' : roomName(i.room)) : i.p ? '' : t('Fælles', 'Shared');
+  const who = mode === 'who' || !ps.length ? '' : ps.length === 1 ? `${face(i.p)}<em class="sr">${esc(i.p.name)}</em>` : `<span class="ps">${ps.map(r => `<button type="button" class="pt" data-a="one" data-id="${esc(r.key)}" aria-pressed="${r.done}" aria-label="${esc(r.name)}, ${esc(r.p.name)}" style="--p:${colOf(r.p)}"><i>${esc(r.p.name[0].toUpperCase())}</i>${same ? '' : `× ${r.n}`}</button>`).join('')}</span>`;
+  return `<li class="${all ? 'done' : ''}${mode !== 'who' && ps.length > 2 ? ' many' : ''}"><label class="tg"><input type="checkbox" data-keys="${esc(l.map(r => r.key).join(','))}"${all ? ' checked' : some ? ' data-some="1"' : ''}><span>${esc(i.name)}${same && i.n ? ` <b>× ${i.n}</b>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span></label>${who}<button type="button" class="more" data-a="iopen" data-id="${esc(i.id)}" aria-label="${t('Ret', 'Edit')} ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></li>`;
+}
+const oneLine = l => [...l.reduce((m, r) => m.set(r.id, [...(m.get(r.id) || []), r]), new Map()).values()];
 function tripList(x) {
-  const r = rows(x), k = r.filter(i => i.done).length, who = byWho(), g = going(x);
-  const keys = who ? [...g.map(p => p.id), ''] : [...new Set(['base', 'kit', 'bath', 'bed', ...g.filter(kidOf).map(p => 'p:' + p.id), ...r.map(i => i.room).filter(k => k !== 'other'), 'other'])];
-  const li = i => `<li><label class="tg"><input type="checkbox" data-row="${i.key}"${i.own ? ' data-own="1"' : ''}${i.done ? ' checked' : ''}><span>${esc(i.name)}${i.n ? ` <b>× ${i.n}</b>` : ''}${who ? `<small>${esc(roomName(i.room))}</small>` : ''}</span>${!who && i.p ? face(i.p) : ''}<em class="sr">${!who && i.p ? esc(i.p.name) : ''}</em></label><button type="button" class="x" data-a="prm" data-id="${i.key}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}${i.p ? ', ' + esc(i.p.name) : ''}">×</button></li>`;
+  const r = rows(x), k = r.filter(i => i.done).length, mode = byWho(), g = going(x);
+  const keyOf = i => mode === 'who' ? i.p?.id || '' : mode === 'cat' ? i.cat : i.room;
+  let keys = mode === 'who' ? [...g.map(p => p.id), ''] : uniq(r.map(keyOf));
+  if (mode !== 'who') keys.sort((a, b) => (a === 'other' || a === '') - (b === 'other' || b === ''));
   const gone = Object.keys(x.not || {}).length;
   return `<p class="count">${t(`${k} af ${r.length} pakket`, `${k} of ${r.length} packed`)}</p><div class="bar"><i style="width:${r.length ? 100 * k / r.length : 0}%"></i></div>` + keys.map(key => {
-    const l = r.filter(i => (who ? i.p?.id || '' : i.room) === key); if (!l.length && (key === 'other' || who)) return '';
-    const d = l.filter(i => i.done).length, p = who && person(key), name = who ? p ? p.name : t('Fælles', 'Shared') : roomName(key);
-    return group(key, who ? p ? face(p) : art('pack') : roomPic(key), name, l.length ? d === l.length ? `<strong>${t('Alt er pakket', 'All packed')}</strong>` : `${d}/${l.length}` : t('Intet endnu', 'Nothing yet'),
-      `${l.length ? `<ul class="pk">${l.map(li).join('')}</ul>` : ''}<div class="addrow"><input data-add="${esc(key)}" enterkeyhint="done" autocomplete="off" placeholder="${t('Ny ting', 'New item')}" aria-label="${esc(t(`Ny ting til ${name}`, `New item for ${name}`))}"><button type="button" class="btn alt" data-a="padd" data-id="${esc(key)}">${t('Tilføj', 'Add')}</button></div>`);
-  }).join('') + (gone ? `<button type="button" class="chip" data-a="pback">${t(`Hent ${gone} fjernede tilbage`, `Bring back ${gone} removed`)}</button>` : '');
+    const l = r.filter(i => keyOf(i) === key); if (!l.length) return '';
+    const d = l.filter(i => i.done).length, p = mode === 'who' && person(key), name = mode === 'who' ? p ? p.name : t('Fælles', 'Shared') : mode === 'cat' ? catName(key) : roomName(key);
+    return group(mode + ':' + key, mode === 'who' ? p ? face(p) : art('pack') : mode === 'cat' ? catPic(key) : roomPic(key), name, d === l.length ? `<strong>${t('Alt er pakket', 'All packed')}</strong>` : `${d}/${l.length}`,
+      `<ul class="pk">${oneLine(l).map(o => tripLine(o, mode)).join('')}</ul><div class="addrow"><input data-add="${esc(key)}" enterkeyhint="done" autocomplete="off" placeholder="${t('Ny ting', 'New item')}" aria-label="${esc(t(`Ny ting til ${name}`, `New item for ${name}`))}"><button type="button" class="btn alt" data-a="padd" data-id="${esc(key)}">${t('Tilføj', 'Add')}</button></div>`);
+  }).join('') + `<div class="row"><button type="button" class="chip" data-a="inew">${t('+ Tilføj til turen', '+ Add to this trip')}</button>${gone ? `<button type="button" class="chip" data-a="pback">${t(`Hent ${gone} fjernede tilbage`, `Bring back ${gone} removed`)}</button>` : ''}</div>`;
 }
+// a thing as it is saved today, whatever age the list is
+const plain = i => { const l = forWho(i); return { name: i.name, cat: i.cat || '', room: i.room === 'own' ? person(i.for) ? 'p:' + i.for : 'bed' : i.room || '', who: l && l.length ? Object.fromEntries(l.map(p => [p.id, true])) : 'shared', day: !!i.day, w: i.w || '', at: i.at || 0 }; };
+const theWeather = w => w === 'w' ? t('kun i varmt vejr', 'warm only') : w === 'c' ? t('kun i koldt vejr', 'cold only') : '';
 function libList() {
-  const all = stock(), keys = [...new Set(['base', 'kit', 'bath', 'bed', 'own', ...all.map(i => i.room === 'own' && person(i.for) ? 'p:' + i.for : i.room)])];
-  const note = i => [person(i.for)?.name || ({ '': t('fælles', 'shared'), each: t('alle', 'everyone'), nobaby: t('alle undtagen baby', 'all but baby'), grown: t('voksne', 'adults'), child: t('børn', 'children'), baby: 'baby' })[i.for], i.w && (i.w === 'w' ? t('varmt vejr', 'warm weather') : t('koldt vejr', 'cold weather'))].filter(Boolean).join(', ');
+  const all = stock().map(i => ({ ...plain(i), id: i.id })), find = (sheet.q || '').trim().toLowerCase(), mode = byWho();
+  const line = i => { const l = forWho(i), where = i.room && placeOf(i) !== 'other' ? roomName(i.room) : '';
+    const meta = [mode === 'room' && !find ? i.cat : where, i.day && t('pr. dag', 'per day'), theWeather(i.w)].filter(Boolean).join(', ');
+    return `<li><button type="button" class="li" data-a="ledit" data-id="${esc(i.id)}"><span class="nm">${esc(i.name)}${meta ? `<small>${esc(meta)}</small>` : ''}</span>${l ? `<span class="fs">${l.map(p => `${face(p)}<em class="sr">${esc(p.name)}</em>`).join('')}</span>` : SHARED()}</button></li>`; };
+  const ul = l => `<ul class="pk">${l.map(line).join('')}</ul>`;
+  if (find) { const l = all.filter(i => [i.name, i.cat, i.room && roomName(i.room), ...(forWho(i) || []).map(p => p.name)].join(' ').toLowerCase().includes(find)); return l.length ? ul(l) : `<p class="sum">${t('Intet hedder sådan endnu.', 'Nothing is called that yet.')}</p>`; }
+  const keys = mode === 'who' ? [...people.map(p => p.id), ''] : uniq(all.map(i => mode === 'cat' ? i.cat : placeOf(i)));
   return keys.map(key => {
-    const l = all.filter(i => (i.room === 'own' && person(i.for) ? 'p:' + i.for : i.room) === key); if (!l.length) return '';
-    return group(key, roomPic(key), roomName(key), t(`${l.length} ting`, l.length === 1 ? '1 thing' : `${l.length} things`), `<ul class="pk">${l.map(i => `<li><span class="nm">${esc(i.name)}<small>${esc(note(i) || '')}</small></span><button type="button" class="chip day1" data-a="lday" data-id="${esc(i.id)}" aria-pressed="${!!i.day}" aria-label="${esc(i.name)}: ${t('en for hver dag', 'one for each day')}">${t('pr. dag', 'per day')}</button><button type="button" class="x" data-a="ldel" data-id="${esc(i.id)}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}">×</button></li>`).join('')}</ul>`);
+    const l = all.filter(i => mode === 'who' ? (w => key ? w?.some(p => p.id === key) : !w)(forWho(i)) : (mode === 'cat' ? i.cat : placeOf(i)) === key); if (!l.length) return '';
+    const p = mode === 'who' && person(key);
+    return group(mode + ':' + key, mode === 'who' ? p ? face(p) : art('pack') : mode === 'cat' ? catPic(key) : roomPic(key), mode === 'who' ? p ? p.name : t('Fælles', 'Shared') : mode === 'cat' ? catName(key) : roomName(key), t(`${l.length} ting`, l.length === 1 ? '1 thing' : `${l.length} things`), ul(l));
   }).join('');
 }
 const useText = n => t(`Brug disse ${n.items.length} ting i stedet`, `Use these ${n.items.length} things instead`) + (n.mk.length ? t(`, og tilføj ${n.mk.map(p => p.name).join(' og ')}`, `, and add ${n.mk.map(p => p.name).join(' and ')}`) : '');
 let shown = '';
-const listHtml = () => { if (sheet.t === 'base') return libList(); const x = trips.find(x => x.id === sheet.id); return x ? tripList(x) : ''; };
+const listHtml = () => { if (sheet.t === 'base') return libList(); const x = sheet.t === 'trip' && trips.find(x => x.id === sheet.id); return x ? tripList(x) : ''; };
+const mixed = () => $('dlg').querySelectorAll('[data-some]').forEach(i => i.indeterminate = true);
 // only the list is redrawn when something changes, also from the other phone, and only if it looks different
 function relist() {
   const e = $('plist'); if (!e || !sheet) return; const h = listHtml(); if (h === shown) return;
-  const f = document.activeElement, in_ = e.contains(f), sel = in_ && (f.dataset.add !== undefined ? `[data-add="${f.dataset.add}"]` : f.dataset.row ? `[data-row="${f.dataset.row}"]` : f.dataset.a ? `[data-a="${f.dataset.a}"][data-id="${f.dataset.id}"]` : null), typed = in_ && f.dataset.add !== undefined ? f.value : null;
-  e.innerHTML = shown = h; const n = sel && e.querySelector(sel); if (n) { if (typed !== null) n.value = typed; n.focus({ preventScroll: true }); }
+  const f = document.activeElement, in_ = e.contains(f), sel = in_ && (f.dataset.add !== undefined ? `[data-add="${f.dataset.add}"]` : f.dataset.keys ? `[data-keys="${f.dataset.keys}"]` : f.dataset.a ? `[data-a="${f.dataset.a}"][data-id="${f.dataset.id}"]` : null), typed = in_ && f.dataset.add !== undefined ? f.value : null;
+  e.innerHTML = shown = h; mixed(); const n = sel && e.querySelector(sel); if (n) { if (typed !== null) n.value = typed; n.focus({ preventScroll: true }); }
 }
+// ticking: true and false are both saved, so an old tick can be undone too
+function mark(keys, v) { db.doc(`trips/${sheet.id}/got`).update(Object.fromEntries(keys.map(k => [k, v]))); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); }
+// the quick box under a group on a trip: this trip only
 function addItem(key, name) {
   name = cap(name.trim() || ' ').trim(); const x = trips.find(x => x.id === sheet.id); if (!name || !x) return;
-  const who = byWho(), p = person(who ? key : key.slice(0, 2) === 'p:' ? key.slice(2) : ''), own = !who && !!p;
-  const room = own ? 'own' : who ? p ? kidOf(p) ? 'own' : 'bed' : 'other' : key, to = p ? p.id : whoFor(name, room), g = guess(name), id = newId();
-  if (ls.get('keep') === false) put(`trips/${x.id}/pack/${id}`, { name, room: room === 'own' ? 'p:' + p.id : room, for: p?.id || '', at: Date.now() });
-  else { if (!lib.length) saveLib(starter()); put('base/' + id, clean({ name, room, for: to, day: g.day, w: g.w === clim(x) ? g.w : '', at: Date.now() })); }
+  const mode = byWho(), p = person(mode === 'who' ? key : key.slice(0, 2) === 'p:' ? key.slice(2) : '');
+  put(`trips/${x.id}/pack/${newId()}`, { name, room: mode === 'room' && key !== 'other' ? key : '', cat: mode === 'cat' ? key : '', who: p ? { [p.id]: true } : 'shared', day: false, w: '', at: Date.now() });
   db.doc('trips/' + x.id).update({ packed: null }); relist();
   const i = $('plist').querySelector(`[data-add="${key}"]`); if (i) { i.value = ''; i.focus(); }
 }
+
+// ---------- one thing, all its details. From the family list it changes the list; from a trip only that trip
+function openItem(id, tid, name) {
+  const back = sheet, x = tid && trips.find(x => x.id === tid); back.y = $('dlg').scrollTop;
+  const src = !id ? { name: name || '', who: 'shared' } : x?.pack?.[id] || { ...stock().find(i => i.id === id), ...x?.edit?.[id] };
+  if (!src.name && id) return;
+  open({ t: 'item', id, tid, draft: plain(src), isNew: !id, back, focus: !id });
+}
+function goBack() { const b = sheet.back; sheet = b; wipe(); paint(); $('dlg').scrollTop = b.y || 0; document.activeElement?.blur(); }
+// the master list is saved in the database from the first change to it
+const ownList = () => { if (!lib.length) saveLib(starter().map(i => ({ ...plain(i), id: i.id }))); };
+function keep() {
+  const { id, tid, draft: d, isNew } = sheet; if (isNew || !d.name) return;
+  if (!tid) { ownList(); put('base/' + id, clean(d)); return; }
+  const x = trips.find(x => x.id === tid); if (!x) return;
+  if (x.pack?.[id]) put(`trips/${tid}/pack/${id}`, clean({ ...d, day: d.day, done: x.pack[id].done }) ); else put(`trips/${tid}/edit/${id}`, d);
+  db.doc('trips/' + tid).update({ packed: null });
+}
+const change = v => { Object.assign(sheet.draft, v); keep(); paint(); };
 
 // ---------- changes
 const put = (p, v) => db.doc(p).set(v), patch = (id, v) => db.doc('acts/' + id).update(v);
@@ -606,7 +694,7 @@ function drawFamily() {
   const n = pasted.trim() ? readNote(pasted) : null, days = n && new Set(n.out.map(o => o.day));
   return `<div class="pad"><h2>${t('Hvem er med?', 'Who is in it?')}</h2><div class="fam">${people.map(p => `<button data-a="who" data-id="${p.id}">${face(p)}${esc(p.name)}</button>`).join('')}<button data-a="newwho"><span class="none">+</span>${t('Tilføj', 'Add')}</button></div></div>
   <div class="pad"><h2>${t('Del med familien', 'Share with the family')}</h2>${cfg ? `<p>${t('Alle med linket ser den samme plan og kan ændre i den. Ingen konto, intet login.', 'Everyone with the link sees the same plan and can change it. No account, no login.')}</p><button class="btn" id="share">${t('Send linket', 'Send the link')}</button>` : `<p>${t('Planen ligger kun på denne enhed lige nu. Indsæt linket til Familiens indkøb, så deles planen med de samme telefoner.', 'The plan is only on this device for now. Paste the link to your family shopping list, and the plan is shared with the same phones.')}</p><input id="join" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${t('Familiens link', 'Family link')}" placeholder="https://…#…"><p id="jerr" role="alert" hidden style="color:var(--red);font-weight:600"></p><button class="btn" data-a="join">${t('Forbind', 'Connect')}</button>`}</div>
-  <div class="pad"><h2>${t('Vores pakkeliste', 'Our packing list')}</h2><p>${lib.length ? t(`${lib.length} ting, som hver tur får sin egen liste fra.`, `${lib.length} things. Every trip gets its own list from these.`) : t('Hver tur får en liste efter, hvem der skal med, hvor længe og årstiden. Sæt jeres egen liste ind, eller ret i forslaget.', 'Every trip gets a list that fits who is going, for how long and the time of year. Paste your own list, or change the suggested one.')}</p><button class="btn alt" data-a="lib">${t('Se og ret listen', 'See and change the list')}</button></div>
+  <div class="pad"><h2>${t('Vores pakkeliste', 'Our packing list')}</h2><p>${lib.length ? t(`${lib.length} ting. Hver tur får sin egen liste fra dem.`, `${lib.length} things. Every trip gets its own list from these.`) : t('Hver tur får en liste efter, hvem der skal med, hvor længe og årstiden. Sæt jeres egen liste ind, eller ret i forslaget.', 'Every trip gets a list that fits who is going, for how long and the time of year. Paste your own list, or change the suggested one.')}</p><button class="btn alt" data-a="lib">${t('Ret listen', 'Edit the list')}</button></div>
   <div class="pad" id="paste"><h2>${t('Indsæt en note', 'Paste a note')}</h2><p>${t('En dag på sin egen linje og tingene under den. "H spin" bliver til spin for H.', 'A day on its own line, with the things under it. "H spin" becomes spin for H.')}</p><textarea id="ptext" aria-label="${t('Note', 'Note')}" placeholder="${t('I dag\nH spin\n29.12\nSkøjter\n30.12-1.1 Sommerhus', 'Today\nH spin\n29.12\nIce skating\n30.12-1.1 Cottage')}">${esc(pasted)}</textarea><button class="btn" data-a="import" id="imp"${n?.out.length || n?.tr.length ? '' : ' disabled hidden'}>${n ? impText(n, days) : ''}</button></div>
   <div class="pad"><h2>${t('Sprog', 'Language')}</h2><div class="seg" style="width:220px"><button data-a="lang" data-id="da" aria-pressed="${lang === 'da'}">Dansk</button><button data-a="lang" data-id="en" aria-pressed="${lang === 'en'}">English</button></div></div>`;
 }
@@ -634,10 +722,14 @@ function draw() {
   $('theme').setAttribute('aria-label', dark() ? t('Lyst', 'Light mode') : t('Mørkt', 'Dark mode')); $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2M18 13a5 5 0 1 1-10 0 5 5 0 0 1 10 0z' : 'M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z');
 }
 let toastT;
+// an open sheet shuts out everything outside it, so the message moves in there or its Undo cannot be tapped
+const TOAST = $('toast'), showToast = () => { if (!TOAST.hidden) try { TOAST.hidePopover(); TOAST.showPopover(); } catch { try { TOAST.showPopover(); } catch {} } };
+const toToast = home => { if (TOAST.parentNode !== home) { home.append(TOAST); showToast(); } };
+const wipe = () => { [...$('dlg').children].forEach(c => c !== TOAST && c.remove()); };
 function say(text, undo) {
-  const b = $('toast'); b.textContent = ''; b.append(Object.assign(document.createElement('span'), { textContent: text })); b.style.paddingRight = undo ? '' : '16px';
+  const b = TOAST; toToast($('dlg').open ? $('dlg') : document.body); b.textContent = ''; b.append(Object.assign(document.createElement('span'), { textContent: text })); b.style.paddingRight = undo ? '' : '16px';
   if (undo) { const u = Object.assign(document.createElement('button'), { textContent: t('Fortryd', 'Undo') }); u.onclick = () => { b.hidden = true; undo(); }; b.append(u); }
-  b.hidden = false; try { b.hidePopover(); b.showPopover(); } catch {} clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, undo ? 6000 : 3500);
+  b.hidden = false; showToast(); clearTimeout(toastT); toastT = setTimeout(() => b.hidden = true, undo ? 6000 : 3500);
 }
 
 // ---------- sheets. Every change is saved at once.
@@ -649,7 +741,7 @@ const SHEET = {
     const a = acts.get(id); if (!a) return ''; const w = whoOf(a);
     return `<div class="hd ${dc(day)}"><button type="button" data-a="spics" aria-label="${t('Skift billede', 'Change picture')}">${art(a.pic)}</button><input data-k="name" value="${esc(a.name)}" aria-label="${t('Navn', 'Name')}" autocomplete="off">${X}</div>
     ${pics ? `<div class="pics">${Object.keys(CAT).map(k => press(a.pic === k, 'spic', k, art(k), ` aria-label="${esc(L(CAT[k].n))}"`)).join('')}</div>` : ''}
-    <div class="fld">${t('Hvem', 'Who')}${people.length ? `<div class="ppl">${people.map(p => pill(p, w.includes(p.id), 'swho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
+    <div class="fld">${t('Hvem', 'Who')}${people.length ? `<div class="ppl wrap">${people.map(p => pill(p, w.includes(p.id), 'swho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
     <div class="fld">${t('Hvornår', 'When')}${dayChips(day, 'sday')}</div>
     <div class="seg">${press(!a.part && !a.time, 'spart', '', t('Når som helst', 'Any time'))}${Object.keys(PARTS).map(k => press(a.part === k && !a.time, 'spart', k, L(PARTS[k]))).join('')}</div>
     <div class="two"><label>${t('Klokkeslæt', 'Exact time')}<input type="time" data-k="time" value="${esc(a.time || '')}"></label><label>${t('Anden dato', 'Other date')}<input type="date" data-k="day" value="${day}"></label></div>
@@ -657,24 +749,43 @@ const SHEET = {
     <div class="act"><button type="button" class="btn bad" data-a="del">${a.rep ? t('Slet alle', 'Delete all') : t('Slet', 'Delete')}</button>${a.rep ? `<button type="button" class="btn bad" data-a="skip">${t('Slet kun denne', 'Delete this one')}</button>` : ''}<button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
   trip({ id }) {
-    const x = trips.find(x => x.id === id); if (!x) return ''; const g = going(x), w = clim(x), n = nights(x), who = byWho();
+    const x = trips.find(x => x.id === id); if (!x) return ''; const g = going(x), w = clim(x), n = nights(x);
     return `<div class="hd dx">${art('pack')}<input data-k="name" value="${esc(x.name)}" aria-label="${t('Navn', 'Name')}" autocomplete="off">${X}</div>
     <div class="two"><label>${t('Fra', 'From')}<input type="date" data-k="from" value="${x.from}"></label><label>${t('Til', 'To')}<input type="date" data-k="to" min="${x.from}" value="${x.to}"></label></div>
-    <div class="fld">${t('Hvem skal med?', 'Who is going?')}${people.length ? `<div class="ppl">${people.map(p => pill(p, g.includes(p), 'twho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
+    <div class="fld">${t('Hvem skal med?', 'Who is going?')}${people.length ? `<div class="ppl wrap">${people.map(p => pill(p, g.includes(p), 'twho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
     <div class="fld">${t('Vejret der', 'Weather there')}<div class="seg">${press(w === 'c', 'tclim', 'c', t('Koldt', 'Cold'))}${press(w === 'w', 'tclim', 'w', t('Varmt', 'Warm'))}</div></div>
     ${people.length ? `<p class="sum">${t(`${n} ${n === 1 ? 'dag' : 'dage'}. Sæt tøj:`, `${n} ${n === 1 ? 'day' : 'days'}. Sets of clothes:`)} ${g.map(p => `${esc(p.name)} <b>${n + kidOf(p)}</b>`).join(', ')}</p>` : `<p class="sum">${t('Tilføj familien, så får hver sit tøj og sin tandbørste.', 'Add the family, and everyone gets their own clothes and toothbrush.')}</p>`}
-    <div class="seg">${press(!who, 'by', 'room', t('Efter rum', 'By room'))}${press(who, 'by', 'who', t('Efter person', 'By person'))}</div>
+    ${bySeg()}
     <div id="plist">${shown = tripList(x)}</div>
-    ${tg('keep', ls.get('keep') !== false, t('Husk nye ting til næste tur', 'Keep new things for next time'))}
+    <p class="sum">${t('Det, I ændrer her, gælder kun denne tur.', 'What you change here is for this trip only.')}</p>
     <div class="act"><button type="button" class="btn bad" data-a="deltrip">${t('Slet turen', 'Delete the trip')}</button><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
-  base({ text, old }) {
-    const n = readList(text);
+  base({ text, old, q }) {
+    const n = readAny(text), count = stock().length;
     return `<div class="hd dx">${art('pack')}<h2>${t('Vores pakkeliste', 'Our packing list')}</h2>${X}</div>
-    <label>${t('Sæt jeres egen liste ind', 'Paste your own list')}<textarea data-list placeholder="${t('Kælder\nKufferter\nKøkken\nDrikkedunke\nAlmas værelse\nStrømper', 'Basement\nSuitcases\nKitchen\nWater bottles\nAlma\'s room\nSocks')}">${esc(text || '')}</textarea></label>
-    <button type="button" class="btn" data-a="luse" id="luse"${n.items.length ? '' : ' hidden'}>${n.items.length ? esc(useText(n)) : ''}</button>${old ? `<button type="button" class="btn alt" data-a="lundo">${t('Fortryd: hent den gamle liste', 'Undo: bring back the old list')}</button>` : ''}
+    <button type="button" class="btn" data-a="inew">${t('+ Tilføj en ting', '+ Add an item')}</button>
+    <input type="search" data-find autocomplete="off" enterkeyhint="search" placeholder="${t(`Find blandt ${count} ting`, `Search ${count} items`)}" aria-label="${t('Find en ting', 'Find an item')}" value="${esc(q || '')}">
+    ${bySeg()}
     <div id="plist">${shown = libList()}</div>
+    ${old ? `<button type="button" class="btn alt" data-a="lundo">${t('Fortryd: hent den gamle liste', 'Undo: bring back the old list')}</button>` : ''}
+    <details class="imp"${text ? ' open' : ''}><summary>${t('Skift hele listen ud fra et regneark', 'Replace the whole list from a spreadsheet')}</summary>
+    <label>${t('Kopiér cellerne med øverste række, og sæt dem ind her', 'Copy the cells, top row included, and paste them here')}<textarea data-list placeholder="what\twho\twhere\nStroller\tBenji\tEntrance">${esc(text || '')}</textarea></label>
+    <button type="button" class="btn" data-a="luse" id="luse"${n.items.length ? '' : ' hidden'}>${n.items.length ? esc(useText(n)) : ''}</button></details>
     <div class="act"><span></span><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
+  },
+  item({ id, tid, draft: d, isNew, newRoom, newCat }) {
+    const x = tid && trips.find(x => x.id === tid), all = stock(), shared = d.who === 'shared';
+    const rooms = uniq([...all.map(i => plain(i).room), d.room, ...(all.some(i => i.room) ? [] : ['base', 'kit', 'bath', 'bed'])].filter(Boolean)), cats = uniq([...all.map(i => i.cat), d.cat].filter(Boolean));
+    const chips = (l, sel, a, name) => l.map(k => `<button type="button" class="chip" data-a="${a}" data-id="${esc(k)}" aria-pressed="${sel === k}">${esc(name(k))}</button>`).join('');
+    const own = (k, ph) => `<input data-k="${k}" autocomplete="off" enterkeyhint="done" placeholder="${ph}" aria-label="${ph}">`;
+    return `<div class="hd dx">${catPic(d.cat)}<input data-k="name" value="${esc(d.name)}" placeholder="${t('Hvad er det?', 'What is it?')}" aria-label="${t('Navn', 'Name')}" autocomplete="off"><button type="button" class="x" data-a="iback" aria-label="${t('Tilbage', 'Back')}">×</button></div>
+    ${x ? `<p class="only">${esc(t(`Kun for turen ${x.name}. Familiens liste ændres ikke.`, `Only for the trip ${x.name}. The family list stays as it is.`))}</p>` : ''}
+    <div class="fld">${t('Hvem skal bruge den?', 'Who needs it?')}<div class="ppl wrap"><button type="button" class="all" data-a="ishared" aria-pressed="${shared}">${t('Fælles', 'Shared')}</button>${people.map(p => pill(p, !shared && !!d.who[p.id], 'iwho')).join('')}</div><small>${shared ? t('Der pakkes én. Lige meget hvem der krydser af.', 'One is packed. It does not matter who ticks it.') : t('Der pakkes en til hver.', 'One is packed for each of them.')}</small></div>
+    <div class="fld">${t('Hvor ligger den?', 'Where is it?')}<div class="row">${chips(rooms, d.room, 'iroom', roomName)}<button type="button" class="chip" data-a="inewroom">${t('+ Nyt sted', '+ New place')}</button></div>${newRoom ? own('newroom', t('Fx Garagen', 'E.g. Garage')) : ''}</div>
+    <div class="fld">${t('Kategori', 'Category')}<div class="row">${chips(cats, d.cat, 'icat', k => k)}<button type="button" class="chip" data-a="inewcat">${t('+ Ny kategori', '+ New category')}</button></div>${newCat ? own('newcat', t('Fx Sko', 'E.g. Shoes')) : ''}</div>
+    ${tg('iday', d.day, t('En for hver dag', 'One for each day'), t('Tøj får også børnenes ekstra sæt.', 'Clothes also get the children’s spares.'))}
+    <div class="fld">${t('Vejr', 'Weather')}<div class="seg">${press(!d.w, 'iw', '', t('Altid', 'Always'))}${press(d.w === 'w', 'iw', 'w', t('Kun varmt', 'Warm only'))}${press(d.w === 'c', 'iw', 'c', t('Kun koldt', 'Cold only'))}</div></div>
+    <div class="act">${isNew ? `<button type="button" class="btn alt" data-a="iback">${t('Annullér', 'Cancel')}</button><button type="button" class="btn" data-a="iadd">${x ? t('Tilføj til turen', 'Add to this trip') : t('Tilføj til listen', 'Add to the list')}</button>` : `<button type="button" class="btn bad" data-a="idel">${x ? t('Fjern fra turen', 'Remove from this trip') : t('Slet fra listen', 'Delete from the list')}</button><button type="button" class="btn" data-a="iback">${t('Færdig', 'Done')}</button>`}</div>`;
   },
   who({ id }) {
     const p = person(id); if (!p) return ''; const [k, h, s] = (p.face || '-1-0').split('-');
@@ -686,16 +797,21 @@ const SHEET = {
     <div class="act"><button type="button" class="btn bad" data-a="delwho">${t('Fjern', 'Remove')}</button><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
 };
-function paint() { const d = $('dlg'), y = d.scrollTop, sc = ['.days', '.ppl', '.pics'].map(s => [s, d.querySelector(s)]).map(([s, e]) => [s, e?.scrollLeft, e?.scrollTop]); const h = SHEET[sheet.t](sheet); if (!h) return d.close(); d.innerHTML = `<form method="dialog">${h}</form>`; sc.forEach(([s, x, z]) => { const e = d.querySelector(s); if (e && x !== undefined) { e.scrollLeft = x; e.scrollTop = z; } }); d.scrollTop = y; }
-function open(s) { sheet = s; $('dlg').innerHTML = ''; paint(); if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; const c = $('dlg').querySelector('.days [aria-pressed=true]'); if (c) c.parentElement.scrollLeft = c.offsetLeft - 90; if (!s.focus) document.activeElement?.blur(); else { const i = $('dlg').querySelector('[data-k=name]'); i.focus(); i.select(); } }
+function paint() { const d = $('dlg'), y = d.scrollTop, sc = ['.days', '.ppl', '.pics'].map(s => [s, d.querySelector(s)]).map(([s, e]) => [s, e?.scrollLeft, e?.scrollTop]); const h = SHEET[sheet.t](sheet); if (!h) return d.close(); const had = TOAST.parentNode === d; d.innerHTML = `<form method="dialog">${h}</form>`; if (had) { d.append(TOAST); showToast(); } sc.forEach(([s, x, z]) => { const e = d.querySelector(s); if (e && x !== undefined) { e.scrollLeft = x; e.scrollTop = z; } }); d.scrollTop = y; mixed(); }
+function open(s) { sheet = s; wipe(); paint(); if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; const c = $('dlg').querySelector('.days [aria-pressed=true]'); if (c) c.parentElement.scrollLeft = c.offsetLeft - 90; if (!s.focus) document.activeElement?.blur(); else { const i = $('dlg').querySelector('[data-k=name]'); i.focus(); i.select(); } }
 const setP = v => db.doc('people/' + sheet.id).update(v), setT = v => db.doc('trips/' + sheet.id).update(v);
 function setDay(to) { const a = acts.get(sheet.id); if (to === sheet.day) return; if (a.rep) { patch(sheet.id, { day: to || null, did: null, skip: null, ...(to ? {} : { rep: null }) }); } else patch(sheet.id, { day: to || null, did: null }); sheet.day = to; }
 $('dlg').addEventListener('change', e => {
   const k = e.target.dataset.k, v = e.target.type === 'checkbox' ? e.target.checked : e.target.value.trim(); if (!sheet) return;
-  const row = e.target.dataset.row;
-  if (row) { if (e.target.dataset.own) db.doc(`trips/${sheet.id}/pack/${row}`).update({ done: v || null }); else db.doc(`trips/${sheet.id}/got`).update({ [row]: v || null }); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); return; }
+  if (e.target.dataset.keys) return mark(e.target.dataset.keys.split(','), v);
   if (!k) return;
-  if (k === 'keep') { ls.set('keep', v); return; }
+  if (sheet.t === 'item') {
+    if (k === 'iday') return change({ day: v });
+    if (!v) return;
+    // no repaint while typing ends, or the tap that ended it would be lost
+    sheet.draft[k === 'newroom' ? 'room' : k === 'newcat' ? 'cat' : 'name'] = k === 'name' ? v : cap(v); keep();
+    return;
+  }
   if (sheet.t === 'who') { if (k === 'name' && v) setP({ name: v }); }
   else if (sheet.t === 'trip') { const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
   else if (k === 'name') { if (!v) return; const a = acts.get(sheet.id), p = a.pic === 'star' && pictureFor(v); patch(sheet.id, { name: v, ...(p ? { pic: p } : {}) }); }
@@ -703,10 +819,10 @@ $('dlg').addEventListener('change', e => {
   else patch(sheet.id, { [k]: v || null });
   if (k !== 'name') paint(); // repainting on a name change would swallow the tap that ended the typing
 });
-$('dlg').addEventListener('close', () => { sheet = null; later(); });
+$('dlg').addEventListener('close', () => { sheet = null; toToast(document.body); later(); });
 let downOn = null; $('dlg').addEventListener('pointerdown', e => downOn = e.target); $('dlg').addEventListener('click', e => { if (e.target === $('dlg') && downOn === e.target) $('dlg').close(); });
-$('dlg').addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.dataset.add !== undefined) { e.preventDefault(); addItem(e.target.dataset.add, e.target.value); } else if (e.target.dataset.k === 'name') { e.preventDefault(); e.target.blur(); } });
-$('dlg').addEventListener('input', e => { if (e.target.dataset.list === undefined) return; sheet.text = e.target.value; const n = readList(sheet.text), b = $('luse'); b.hidden = !n.items.length; b.textContent = n.items.length ? useText(n) : ''; });
+$('dlg').addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.dataset.add !== undefined) { e.preventDefault(); addItem(e.target.dataset.add, e.target.value); } else if (e.target.dataset.k || e.target.dataset.find !== undefined) { e.preventDefault(); const k = e.target.dataset.k; e.target.blur(); if (k === 'newroom' || k === 'newcat') { sheet.newRoom = sheet.newCat = false; paint(); } } });
+$('dlg').addEventListener('input', e => { if (e.target.dataset.find !== undefined) { sheet.q = e.target.value; relist(); return; } if (sheet?.t === 'item' && e.target.dataset.k === 'name') { sheet.draft.name = e.target.value.trim() || sheet.draft.name; if (sheet.isNew) sheet.draft.name = e.target.value.trim(); return; } if (e.target.dataset.list === undefined) return; sheet.text = e.target.value; const n = readAny(sheet.text), b = $('luse'); b.hidden = !n.items.length; b.textContent = n.items.length ? useText(n) : ''; });
 
 // ---------- actions
 const go = v => { if (v !== view) history.pushState({ v }, ''); show(v); }, show = v => { view = v; q = $('q').value = ''; draw(); scrollTo(0, 0); };
@@ -730,13 +846,33 @@ const ACT = {
   twho: d => { const x = trips.find(x => x.id === sheet.id), g = going(x).map(p => p.id), n = g.includes(d.id) ? g.filter(i => i !== d.id) : [...g, d.id]; if (!n.length) return; setT({ who: n.length === people.length ? null : n, packed: null }); paint(); },
   tclim: d => { setT({ clim: d.id, packed: null }); paint(); },
   padd: d => { const i = $('plist').querySelector(`[data-add="${d.id}"]`); addItem(d.id, i.value); },
-  prm: d => { const x = trips.find(x => x.id === sheet.id); if (x.pack?.[d.id]) db.doc(`trips/${x.id}/pack/${d.id}`).delete(); else db.doc(`trips/${x.id}/not`).update({ [d.id]: true }); relist(); },
   pback: () => { db.doc(`trips/${sheet.id}/not`).delete(); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); },
+  one: d => { const x = trips.find(x => x.id === sheet.id), r = rows(x).find(r => r.key === d.id); if (r) mark([d.id], !r.done); },
+  iopen: d => openItem(d.id, sheet.id),
+  ledit: d => openItem(d.id),
+  inew: () => openItem(null, sheet.t === 'trip' ? sheet.id : null, sheet.t === 'base' ? cap(sheet.q?.trim() || ' ').trim() : ''),
+  iback: () => { goBack(); },
+  iadd: () => {
+    const { tid, draft: d } = sheet; if (!d.name) { $('dlg').querySelector('[data-k=name]').focus(); return 'keep'; }
+    const id = newId(), one = clean({ ...d, name: cap(d.name), at: Date.now() });
+    if (tid) { put(`trips/${tid}/pack/${id}`, one); db.doc('trips/' + tid).update({ packed: null }); } else { ownList(); put('base/' + id, one); }
+    goBack(); say(t(`${one.name} er tilføjet`, `${one.name} added`));
+  },
+  idel: () => {
+    const { id, tid, draft: d } = sheet;
+    if (tid) { const x = trips.find(x => x.id === tid), mine = x.pack?.[id]; if (mine) db.doc(`trips/${tid}/pack/${id}`).delete(); else db.doc(`trips/${tid}/not`).update({ [id]: true }); db.doc('trips/' + tid).update({ packed: null }); goBack(); say(t(`${d.name} er fjernet fra turen`, `${d.name} removed from this trip`), () => { if (mine) put(`trips/${tid}/pack/${id}`, mine); else db.doc(`trips/${tid}/not`).update({ [id]: null }); }); return; }
+    ownList(); const old = clean(d); if (stock().length > 1) db.doc('base/' + id).delete(); goBack(); say(t(`${d.name} er slettet`, `${d.name} deleted`), () => put('base/' + id, old));
+  },
+  ishared: () => change({ who: 'shared' }),
+  iwho: d => { const w = sheet.draft.who === 'shared' ? {} : { ...sheet.draft.who }; if (w[d.id]) delete w[d.id]; else w[d.id] = true; change({ who: Object.keys(w).length ? w : 'shared' }); },
+  iroom: d => { sheet.newRoom = false; change({ room: sheet.draft.room === d.id ? '' : d.id }); },
+  icat: d => { sheet.newCat = false; change({ cat: sheet.draft.cat === d.id ? '' : d.id }); },
+  inewroom: () => { sheet.newRoom = true; paint(); $('dlg').querySelector('[data-k=newroom]').focus(); },
+  inewcat: () => { sheet.newCat = true; paint(); $('dlg').querySelector('[data-k=newcat]').focus(); },
+  iw: d => change({ w: d.id }),
   lib: () => open({ t: 'base' }),
-  luse: () => { const n = readList(sheet.text); if (!n.items.length) return; savePeople(n.mk); Object.entries(n.kids).forEach(([id, kid]) => db.doc('people/' + id).update({ kid })); sheet.old = stock(); saveLib(n.items); sheet.text = ''; sheet.open = {}; paint(); },
+  luse: () => { const n = readAny(sheet.text); if (!n.items.length) return; savePeople(n.mk); Object.entries(n.kids).forEach(([id, kid]) => db.doc('people/' + id).update({ kid })); sheet.old = stock(); saveLib(n.items); sheet.text = ''; sheet.q = ''; sheet.open = {}; paint(); },
   lundo: () => { saveLib(sheet.old); sheet.old = null; paint(); },
-  ldel: d => { if (lib.length > 1) db.doc('base/' + d.id).delete(); else saveLib(stock().filter(i => i.id !== d.id)); relist(); },
-  lday: d => { saveLib(stock().map(i => i.id === d.id ? { ...i, day: !i.day } : i)); relist(); },
   pkid: d => { setP({ kid: +d.id || null }); paint(); },
   newwho: () => { const id = 'p' + newId(); put('people/' + id, { name: t('Navn', 'Name'), col: COLS[people.length % COLS.length], at: Date.now() }); open({ t: 'who', id, focus: true }); },
   delwho: () => { const { id, ...p } = person(sheet.id); $('dlg').close(); db.doc('people/' + id).delete(); say(t(`${p.name} er fjernet`, `${p.name} removed`), () => put('people/' + id, p)); },
