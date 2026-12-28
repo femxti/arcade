@@ -79,6 +79,14 @@ dialog .days,dialog .ppl{margin-inline:-16px;padding-block:0}
 .hd>button{flex:none}.ppl button span:empty{display:none}.ppl button:has(span:empty){padding-right:5px}
 .day{min-height:46px;padding-right:max(4px,calc(var(--side) - 12px))}.none0 .dh{font-size:14px;padding-left:4px!important;grid-template-columns:auto auto;align-items:baseline;gap:4px;min-height:46px;padding:0}.none0 .dh b{font-size:18px}.none0 .dh small{display:none}.day .free{min-height:46px}
 .tag.lng{font-size:12.500px;padding-block:1px;max-height:46px}.tag.lng b{-webkit-line-clamp:3}
+
+/* packing lists */
+.sum{color:var(--soft)}.sum b{color:var(--ink)}.count{font-weight:800;margin-bottom:6px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:light-dark(#5f9486,#8cc7b9)}
+.grp{border-top:1px solid var(--line)}.gh{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:start;font-weight:800;font-size:17px;line-height:1.2}.gh>.a,.gh>.f{width:46px;height:46px;flex:none}.gh>.a{border-radius:12px;background:light-dark(#e4eeec,#27302e);padding:3px}.gh span{flex:1}.gh small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.gh strong{color:light-dark(#2f6f60,#8cc7b9)}.gh .chev{flex:none;transition:transform .15s}.gh[aria-expanded=true] .chev{transform:rotate(180deg)}
+.grp .pk li{min-height:48px;gap:8px}.grp .pk .tg>span{flex:1;line-height:1.25}.grp .pk .tg small,.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.grp .pk .f{width:28px;height:28px}.grp .pk .x{align-self:center;color:var(--soft);font-size:24px}.pk .nm{flex:1;padding:4px 0;line-height:1.25}.day1{font-size:13px;padding:0 12px}.day1[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.addrow{display:flex;gap:8px;padding:6px 0 14px}.addrow input{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog textarea{width:100%;min-height:130px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-weight:400}.hd h2{flex:1}.fld small{font-weight:400;color:var(--soft)}
+.day.trip .dh{padding-left:11px!important}
 </style>
 <script>try{document.documentElement.style.colorScheme=JSON.parse(localStorage.getItem('plan.theme'))==='dark'?'dark':'light'}catch{document.documentElement.style.colorScheme='light'}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="round"><circle cx="32" cy="32" r="32"/></clipPath></svg>
@@ -243,7 +251,7 @@ function makeDb(c) {
   async function change(m, p, v) { const w = { m, p: real(p), v }; out.push(w); apply(w); store(); fire(); flush(); }
   const take = (path, data, merge) => { put(path, data, merge); out.forEach(apply); synced = true; store(); conn(true); adopt(); fire(); flush(); };
   // a plan made before the phone was connected moves along, if the family has none yet
-  function adopt() { const l = ls.get('tree.local'); if (!l) return; if (!tree?.acts) for (const k of ['people', 'trips', 'acts']) if (l[k]) { const w = { m: 'PATCH', p: k, v: l[k] }; out.push(w); apply(w); } ls.set('tree.local', null); store(); }
+  function adopt() { const l = ls.get('tree.local'); if (!l) return; if (!tree?.acts) for (const k of ['people', 'trips', 'acts', 'base']) if (l[k]) { const w = { m: 'PATCH', p: k, v: l[k] }; out.push(w); apply(w); } ls.set('tree.local', null); store(); }
   let live = false, pollT, retryT, checked = false;
   // plain asking every few seconds, for networks and browsers that block the live stream
   async function poll() {
@@ -314,7 +322,7 @@ const dc = s => s ? 'd' + dt(s).getDay() : 'dx';
 
 // ---------- state
 let db, view = 'days', q = '', sheet = null, only = null, span = 14, aDay = today, aWho = [], pasted = '', fresh = new Set(), ready = false, bad = false;
-let acts = new Map(), people = [], trips = [];
+let acts = new Map(), people = [], trips = [], lib = [];
 const PARTS = { m: ['Morgen', 'Morning'], a: ['Eftermiddag', 'Afternoon'], e: ['Aften', 'Evening'] };
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const person = id => people.find(p => p.id === id), whoOf = a => (Array.isArray(a.who) ? a.who : Object.values(a.who || {})).filter(person);
@@ -339,6 +347,7 @@ const on = s => {
     if (a.day === s ? a.skip?.[s] : !(a.rep && hits(a.day, s, repOf(a)) && !(a.until && s > a.until) && !a.skip?.[s])) continue;
     o.push({ id, a, day: s, done: !!a.did?.[s] });
   }
+  for (const x of trips) if (prepDay(x) === s) o.push(prep(x, s));
   return o.sort(byTime);
 };
 const slot = a => a.time || { m: '08:59', a: '14:59', e: '18:59' }[a.part] || '12:00';
@@ -346,12 +355,139 @@ const byTime = (x, y) => slot(x.a).localeCompare(slot(y.a)) || (x.a.at || 0) - (
 const someday = () => [...acts].filter(([, a]) => !okDay(a.day)).map(([id, a]) => ({ id, a, day: '', done: !!a.did?.x })).sort((x, y) => x.done - y.done || (x.a.at || 0) - (y.a.at || 0));
 const left = () => [...acts].filter(([, a]) => okDay(a.day) && a.day < today && a.todo && !a.rep && !a.did?.[a.day]).map(([id, a]) => ({ id, a, day: a.day, done: false }));
 const tripOn = s => trips.find(x => x.from <= s && x.to >= s);
-const packs = x => Object.entries(x.pack || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => a.at - b.at);
+
+// ---------- packing: one standing list for the family, turned into a list for each trip.
+// Names and the family's own things live in the database, never in this file.
+// room: base, kit, bath, bed, own (the person's room) or any text. for: '' one for all, each, nobaby, grown, child, baby or a person's id
+const START = [
+  ['bags', 'base', '', 'Kufferter og tasker', 'Suitcases and bags'], ['rain', 'base', 'each', 'Regntøj', 'Rainwear'], ['boots', 'base', 'nobaby', 'Vinterstøvler', 'Winter boots', 0, 'c'], ['snow', 'base', 'child', 'Flyverdragt', 'Snowsuit', 0, 'c'], ['pram', 'base', 'baby', 'Barnevogn', 'Pram'], ['seat', 'base', 'child', 'Autostol', 'Car seat'], ['sandal', 'base', 'nobaby', 'Sandaler', 'Sandals', 0, 'w'],
+  ['snack', 'kit', '', 'Snacks', 'Snacks'], ['water', 'kit', '', 'Drikkedunke', 'Water bottles'], ['feed', 'kit', 'baby', 'Sutteflasker', 'Baby bottles'], ['food', 'kit', 'baby', 'Babymad', 'Baby food'],
+  ['brush', 'bath', 'nobaby', 'Tandbørste', 'Toothbrush'], ['paste', 'bath', '', 'Tandpasta', 'Toothpaste'], ['soap', 'bath', '', 'Sæbe og shampoo', 'Soap and shampoo'], ['meds', 'bath', '', 'Medicin', 'Medicine'], ['nappy', 'bath', 'baby', 'Bleer', 'Nappies'], ['wipes', 'bath', 'baby', 'Vådservietter', 'Wet wipes'], ['cream', 'bath', '', 'Solcreme', 'Sun cream', 0, 'w'],
+  ['under', 'own', 'nobaby', 'Underbukser', 'Underwear', 1], ['body', 'own', 'baby', 'Bodystockings', 'Bodysuits', 1], ['socks', 'own', 'each', 'Strømper', 'Socks', 1], ['tops', 'own', 'each', 'Bluser', 'Tops', 1], ['legs', 'own', 'each', 'Bukser', 'Trousers', 1], ['pyj', 'own', 'each', 'Nattøj', 'Pyjamas'], ['warm', 'own', 'each', 'Varm trøje', 'Jumper'], ['beanie', 'own', 'each', 'Hue', 'Beanie', 0, 'c'], ['gloves', 'own', 'each', 'Vanter', 'Gloves', 0, 'c'], ['shades', 'own', 'nobaby', 'Solbriller', 'Sunglasses', 0, 'w'], ['sunhat', 'own', 'each', 'Solhat', 'Sun hat', 0, 'w'], ['swim', 'own', 'each', 'Badetøj', 'Swimwear', 0, 'w'], ['teddy', 'own', 'child', 'Sovedyr', 'Cuddly toy'], ['dummy', 'own', 'baby', 'Sutter', 'Dummies'],
+  ['charge', 'bed', '', 'Opladere', 'Chargers'],
+];
+const starter = () => START.map(([id, room, to, da, en, day, w], at) => ({ id, room, for: to, name: t(da, en), day: !!day, w: w || '', at }));
+const stock = () => lib.length ? lib : starter();
+const FITS = { each: () => true, nobaby: k => k < 2, grown: k => !k, child: k => k > 0, baby: k => k === 2 };
+const kidOf = p => p.kid === 1 || p.kid === 2 ? p.kid : 0;
+const nights = x => gap(x.from, x.to) + 1; // both the first and the last day count
+const going = x => { const w = Object.values(x.who || {}); const g = people.filter(p => w.includes(p.id)); return g.length ? g : people; };
+const clim = x => x.clim === 'c' || x.clim === 'w' ? x.clim : (m => m >= 4 && m <= 8 ? 'w' : 'c')(dt(x.from).getMonth());
+// the list for one trip
+function rows(x) {
+  const g = going(x), w = clim(x), n = nights(x), out = [];
+  for (const i of stock()) {
+    if (i.w && i.w !== w) continue;
+    for (const p of !i.for ? [null] : g.filter(p => FITS[i.for] ? FITS[i.for](kidOf(p)) : p.id === i.for)) {
+      const key = p ? `${i.id}_${p.id}` : i.id; if (x.not?.[key]) continue;
+      out.push({ key, name: i.name, p, room: i.room !== 'own' ? i.room : p && (kidOf(p) || i.for === p.id) ? 'p:' + p.id : 'bed', n: i.day && p ? n + kidOf(p) : 0, done: !!x.got?.[key] });
+    }
+  }
+  for (const [id, v] of Object.entries(x.pack || {}).sort((a, b) => a[1].at - b[1].at)) {
+    const p = person(v.for) || null; if (p && !g.includes(p)) continue;
+    out.push({ key: id, own: true, name: v.name, p, room: v.room || 'other', n: p && guess(v.name).day ? n + kidOf(p) : 0, done: !!v.done });
+  }
+  return out;
+}
+const packed = x => typeof x.packed === 'boolean' ? x.packed : (r => r.length > 0 && r.every(i => i.done))(rows(x));
+// the packing day follows its trip: the day before, unless someone has dragged it elsewhere
+const prepDay = x => { const d = okDay(x.prep) ? x.prep : plus(x.from, -1); return d < today && x.from >= today && !packed(x) ? today : d; };
+const prepTrip = id => String(id).startsWith('pk_') ? trips.find(x => x.id === id.slice(3)) : null;
+function prep(x, day) {
+  const r = rows(x);
+  return { id: 'pk_' + x.id, day, done: packed(x), a: { name: t(`Pak til ${x.name}`, `Pack for ${x.name}`), short: t('Pak', 'Pack'), pic: 'pack', who: going(x).map(p => p.id), todo: true, at: x.at, sub: r.length ? `${r.filter(i => i.done).length}/${r.length}` : '' } };
+}
+
+// reading what the names on a list mean
+const CLOTHES = /underbuks|trusser|undertøj|undertrøje|strømp|sokk|t-?shirt|trøje|bluse|buks|body|bodies|onesie|sparkdragt|underwear|pants|sock|shirt|\btops?\b|trousers|leggings|jeans/i;
+const NOTDAY = /regn|rain|ski|vinter|winter|sne|snow|bade|swim|nat|pyjama|sove|fleece|varm|jakke|jacket|termo|sweatpants|hoodie|^\d|\bmore\b|extra|ekstra|flere/i;
+const COLD = /(^|\s)hue|beanie|vante|luffe|handske|glove|mitten|halstørklæde|scarf|flyverdragt|snowsuit|vinter|winter|termo|thermal/i;
+const WARM = /solbrille|sunglass|solhat|sun ?hat|solcreme|sun ?(cream|screen)|beach|strand|\buv\b|\bcaps?\b|shorts|sandal/i;
+const BABY = /(^|\s)(ble|bleer|sut|sutter)($|\s)|nappy|nappies|diaper|sutteflaske|baby|dummy|pacifier/i, EACH = /tandbørste|toothbrush/i;
+const guess = n => ({ day: CLOTHES.test(n) && !NOTDAY.test(n), w: WARM.test(n) ? 'w' : COLD.test(n) ? 'c' : '' });
+const whoFor = (n, room) => BABY.test(n) ? 'baby' : EACH.test(n) ? 'nobaby' : guess(n).day ? (room === 'bed' ? 'grown' : 'each') : '';
+const STD = [['base', /^(kælder(en)?|i kælderen|basement|cellar)$/i], ['kit', /^(køkken(et)?|kitchen)$/i], ['bath', /^(bad|badet|badeværelse(t)?|toilet(tet)?|bathroom)$/i], ['bed', /^(soveværelse(t)?|bedroom|vores værelse|our room|voksne|adults)$/i]];
+const NOTNAME = /^(living|play|dining|laundry|storage|utility|guest|work|boot|mud|our|the|kids?|child|children|parents?|spare|baby)$/i;
+// a whole pasted list: a line with a room on its own starts that room
+function readList(text) {
+  const items = [], mk = [], kids = {}; let room = 'other', who = '';
+  const find = n => [...people, ...mk].find(p => p.name.toLowerCase() === n.toLowerCase() || p.name.length === 1 && p.name.toLowerCase() === n[0].toLowerCase());
+  const make = (n, more) => { const p = { id: 'p' + newId() + mk.length, name: cap(n), col: COLS[(people.length + mk.length) % COLS.length], at: Date.now() + mk.length, ...more }; mk.push(p); return p; };
+  for (let l of String(text || '').split(/\r?\n/)) {
+    l = l.replace(/^[\s\-–*•○●▪☐☑✓✔]*(\[[ xX]?\])?\s*/, '').replace(/^\d+[.)]\s+/, '').trim(); if (!l) continue;
+    const spare = /\s*\+\s*([12])\s*:?$/.exec(l), h = l.slice(0, spare ? spare.index : l.length).replace(/[:\s]+$/, '');
+    const std = STD.find(([, r]) => r.test(h)), kid = /^(\p{L}+?)(?:['’]s|s['’]?)?\s+(?:room|værelset?)$/iu.exec(h);
+    if (/^(pakkeliste|packing list|huskeliste|pak|packing)$/i.test(h)) continue;
+    if (std) { room = std[0]; who = ''; continue; }
+    if (kid && !NOTNAME.test(kid[1])) {
+      const p = find(h.split(/\s/)[0]) || find(kid[1]) || make(kid[1], { kid: 1 });
+      if (spare) { if (mk.includes(p)) p.kid = +spare[1]; else kids[p.id] = +spare[1]; }
+      who = p.id; room = 'own'; continue;
+    }
+    if (/:$/.test(l)) { room = cap(h); who = ''; continue; }
+    const at = /\s*@\s*(\p{L}+)$/u.exec(l), one = at ? (find(at[1]) || make(at[1])).id : who, name = at ? l.slice(0, at.index).trim() : l; if (!name) continue;
+    const g = guess(name); items.push({ id: newId() + items.length, name: cap(name), room, for: one || whoFor(name, room), day: g.day, w: g.w, at: items.length });
+  }
+  return { items, mk, kids };
+}
+const saveLib = l => db.doc('base').set(Object.fromEntries(l.map(({ id, ...v }) => [id, clean(v)])));
+
+// ---------- drawing the lists
+const ROOMS = { base: ['Kælder', 'Basement', 'tools'], kit: ['Køkken', 'Kitchen', 'oven'], bath: ['Badeværelse', 'Bathroom', 'bath'], bed: ['Soveværelse', 'Bedroom', 'bed'], other: ['Andet', 'Other', 'pack'], own: ['Tøj, i hvert sit værelse', 'Clothes, in each room', 'bed'] };
+const theirs = n => t(/[sxz]$/i.test(n) ? `${n}' værelse` : `${n}s værelse`, `${n}'s room`);
+const roomName = k => k.startsWith('p:') ? (p => p ? theirs(p.name) : t('Andet', 'Other'))(person(k.slice(2))) : has(ROOMS, k) ? L(ROOMS[k]) : k;
+const roomPic = k => k.startsWith('p:') && person(k.slice(2)) ? face(person(k.slice(2))) : art(has(ROOMS, k) ? ROOMS[k][2] : 'pack');
+const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l5 5 5-5"/></svg>';
+const byWho = () => ls.get('by') === 'who';
+function group(k, pic, name, note, body) {
+  const open = !!sheet.open?.[k], id = esc(k);
+  return `<div class="grp"><button type="button" class="gh" data-a="grp" data-id="${id}" aria-expanded="${open}">${pic}<span>${esc(name)}<small>${note}</small></span>${CHEV}</button>${open ? body : ''}</div>`;
+}
+function tripList(x) {
+  const r = rows(x), k = r.filter(i => i.done).length, who = byWho(), g = going(x);
+  const keys = who ? [...g.map(p => p.id), ''] : [...new Set(['base', 'kit', 'bath', 'bed', ...g.filter(kidOf).map(p => 'p:' + p.id), ...r.map(i => i.room).filter(k => k !== 'other'), 'other'])];
+  const li = i => `<li><label class="tg"><input type="checkbox" data-row="${i.key}"${i.own ? ' data-own="1"' : ''}${i.done ? ' checked' : ''}><span>${esc(i.name)}${i.n ? ` <b>× ${i.n}</b>` : ''}${who ? `<small>${esc(roomName(i.room))}</small>` : ''}</span>${!who && i.p ? face(i.p) : ''}<em class="sr">${!who && i.p ? esc(i.p.name) : ''}</em></label><button type="button" class="x" data-a="prm" data-id="${i.key}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}${i.p ? ', ' + esc(i.p.name) : ''}">×</button></li>`;
+  const gone = Object.keys(x.not || {}).length;
+  return `<p class="count">${t(`${k} af ${r.length} pakket`, `${k} of ${r.length} packed`)}</p><div class="bar"><i style="width:${r.length ? 100 * k / r.length : 0}%"></i></div>` + keys.map(key => {
+    const l = r.filter(i => (who ? i.p?.id || '' : i.room) === key); if (!l.length && (key === 'other' || who)) return '';
+    const d = l.filter(i => i.done).length, p = who && person(key), name = who ? p ? p.name : t('Fælles', 'Shared') : roomName(key);
+    return group(key, who ? p ? face(p) : art('pack') : roomPic(key), name, l.length ? d === l.length ? `<strong>${t('Alt er pakket', 'All packed')}</strong>` : `${d}/${l.length}` : t('Intet endnu', 'Nothing yet'),
+      `${l.length ? `<ul class="pk">${l.map(li).join('')}</ul>` : ''}<div class="addrow"><input data-add="${esc(key)}" enterkeyhint="done" autocomplete="off" placeholder="${t('Ny ting', 'New item')}" aria-label="${esc(t(`Ny ting til ${name}`, `New item for ${name}`))}"><button type="button" class="btn alt" data-a="padd" data-id="${esc(key)}">${t('Tilføj', 'Add')}</button></div>`);
+  }).join('') + (gone ? `<button type="button" class="chip" data-a="pback">${t(`Hent ${gone} fjernede tilbage`, `Bring back ${gone} removed`)}</button>` : '');
+}
+function libList() {
+  const all = stock(), keys = [...new Set(['base', 'kit', 'bath', 'bed', 'own', ...all.map(i => i.room === 'own' && person(i.for) ? 'p:' + i.for : i.room)])];
+  const note = i => [person(i.for)?.name || ({ '': t('fælles', 'shared'), each: t('alle', 'everyone'), nobaby: t('alle undtagen baby', 'all but baby'), grown: t('voksne', 'adults'), child: t('børn', 'children'), baby: 'baby' })[i.for], i.w && (i.w === 'w' ? t('varmt vejr', 'warm weather') : t('koldt vejr', 'cold weather'))].filter(Boolean).join(', ');
+  return keys.map(key => {
+    const l = all.filter(i => (i.room === 'own' && person(i.for) ? 'p:' + i.for : i.room) === key); if (!l.length) return '';
+    return group(key, roomPic(key), roomName(key), t(`${l.length} ting`, l.length === 1 ? '1 thing' : `${l.length} things`), `<ul class="pk">${l.map(i => `<li><span class="nm">${esc(i.name)}<small>${esc(note(i) || '')}</small></span><button type="button" class="chip day1" data-a="lday" data-id="${esc(i.id)}" aria-pressed="${!!i.day}" aria-label="${esc(i.name)}: ${t('en for hver dag', 'one for each day')}">${t('pr. dag', 'per day')}</button><button type="button" class="x" data-a="ldel" data-id="${esc(i.id)}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}">×</button></li>`).join('')}</ul>`);
+  }).join('');
+}
+const useText = n => t(`Brug disse ${n.items.length} ting i stedet`, `Use these ${n.items.length} things instead`) + (n.mk.length ? t(`, og tilføj ${n.mk.map(p => p.name).join(' og ')}`, `, and add ${n.mk.map(p => p.name).join(' and ')}`) : '');
+let shown = '';
+const listHtml = () => { if (sheet.t === 'base') return libList(); const x = trips.find(x => x.id === sheet.id); return x ? tripList(x) : ''; };
+// only the list is redrawn when something changes, also from the other phone, and only if it looks different
+function relist() {
+  const e = $('plist'); if (!e || !sheet) return; const h = listHtml(); if (h === shown) return;
+  const f = document.activeElement, in_ = e.contains(f), sel = in_ && (f.dataset.add !== undefined ? `[data-add="${f.dataset.add}"]` : f.dataset.row ? `[data-row="${f.dataset.row}"]` : f.dataset.a ? `[data-a="${f.dataset.a}"][data-id="${f.dataset.id}"]` : null), typed = in_ && f.dataset.add !== undefined ? f.value : null;
+  e.innerHTML = shown = h; const n = sel && e.querySelector(sel); if (n) { if (typed !== null) n.value = typed; n.focus({ preventScroll: true }); }
+}
+function addItem(key, name) {
+  name = cap(name.trim() || ' ').trim(); const x = trips.find(x => x.id === sheet.id); if (!name || !x) return;
+  const who = byWho(), p = person(who ? key : key.slice(0, 2) === 'p:' ? key.slice(2) : ''), own = !who && !!p;
+  const room = own ? 'own' : who ? p ? kidOf(p) ? 'own' : 'bed' : 'other' : key, to = p ? p.id : whoFor(name, room), g = guess(name), id = newId();
+  if (ls.get('keep') === false) put(`trips/${x.id}/pack/${id}`, { name, room: room === 'own' ? 'p:' + p.id : room, for: p?.id || '', at: Date.now() });
+  else { if (!lib.length) saveLib(starter()); put('base/' + id, clean({ name, room, for: to, day: g.day, w: g.w === clim(x) ? g.w : '', at: Date.now() })); }
+  db.doc('trips/' + x.id).update({ packed: null }); relist();
+  const i = $('plist').querySelector(`[data-add="${key}"]`); if (i) { i.value = ''; i.focus(); }
+}
 
 // ---------- changes
 const put = (p, v) => db.doc(p).set(v), patch = (id, v) => db.doc('acts/' + id).update(v);
-const tick = o => db.doc(`acts/${o.id}/did`).update({ [o.day || 'x']: o.done ? null : true });
+const tick = o => { const x = prepTrip(o.id); if (x) db.doc('trips/' + x.id).update({ packed: !o.done }); else db.doc(`acts/${o.id}/did`).update({ [o.day || 'x']: o.done ? null : true }); };
 function move(id, from, to) {
+  const x = prepTrip(id);
+  if (x) { if (from === to) return; const old = x.prep || null; db.doc('trips/' + x.id).update({ prep: to || null }); say(to ? `${t('Pakning', 'Packing')}: ${near(to)}` : t('Pakning ligger igen dagen før turen', 'Packing is back on the day before the trip'), () => db.doc('trips/' + x.id).update({ prep: old })); return; }
   const a = acts.get(id); if (!a || from === to) return; const old = { ...a };
   if (a.rep) { const n = newId(), { rep, until, skip, did, ...one } = a; put('acts/' + n, { ...one, day: to || null }); db.doc(`acts/${id}/skip`).update({ [from]: true }); fresh.add(n); say(`${a.name}: ${near(to)}`, () => { db.doc('acts/' + n).delete(); db.doc(`acts/${id}/skip`).update({ [from]: null }); }); }
   else { patch(id, { day: to || null, did: null }); fresh.add(id); say(`${a.name}: ${near(to)}`, () => put('acts/' + id, old)); }
@@ -427,18 +563,18 @@ function readNote(text) {
 // ---------- drawing
 const TICK = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.500l4 4 8-9"/></svg>';
 const faces = a => { const w = whoOf(a); return w.length ? `<span class="who">${w.map(i => face(person(i))).join('')}</span>` : a.todo ? `<span class="who"><span class="none">?</span></span>` : ''; };
-const when = a => a.time || (a.part && PARTS[a.part] ? L(PARTS[a.part]) : '');
+const when = a => a.sub || a.time || (a.part && PARTS[a.part] ? L(PARTS[a.part]) : '');
 const label = o => [o.a.name, o.day !== undefined && near(o.day), when(o.a), whoOf(o.a).map(i => person(i).name).join(', ') || (o.a.todo ? t('ingen har den endnu', 'nobody has it yet') : ''), o.done && t('færdig', 'done'), o.a.rep && L(REPS[repOf(o.a)]).toLowerCase()].filter(Boolean).join(', ');
-const tile = (o, big) => `<div class="it${o.done ? ' gone' : ''}${fresh.has(o.id) ? ' pop' : ''}${only && !whoOf(o.a).includes(only) ? ' off' : ''}" data-id="${esc(o.id)}" data-day="${o.day}"><button class="go" data-a="act" data-id="${esc(o.id)}" data-day="${o.day}" aria-label="${esc(label(o))}">${art(o.a.pic)}<span class="tag${big && o.a.name.length > 24 ? ' lng' : ''}"><b>${esc(big ? o.a.name : o.a.name.replace(/\s*\([^)]*\)\s*$/, '') || o.a.name)}</b>${when(o.a) ? `<small>${esc(when(o.a))}</small>` : ''}</span></button>${big ? `<button class="ck" data-a="tick" data-id="${esc(o.id)}" data-day="${o.day}" aria-pressed="${o.done}" aria-label="${esc(o.a.name)}, ${t('færdig', 'done')}"><i>${TICK}</i></button>` : ''}${faces(o.a)}</div>`;
+const tile = (o, big) => `<div class="it${o.done ? ' gone' : ''}${fresh.has(o.id) ? ' pop' : ''}${only && !whoOf(o.a).includes(only) ? ' off' : ''}" data-id="${esc(o.id)}" data-day="${o.day}"><button class="go" data-a="act" data-id="${esc(o.id)}" data-day="${o.day}" aria-label="${esc(label(o))}">${art(o.a.pic)}<span class="tag${big && o.a.name.length > 24 ? ' lng' : ''}"><b>${esc(o.a.short || (big ? o.a.name : o.a.name.replace(/\s*\([^)]*\)\s*$/, '') || o.a.name))}</b>${when(o.a) ? `<small>${esc(when(o.a))}</small>` : ''}</span></button>${big ? `<button class="ck" data-a="tick" data-id="${esc(o.id)}" data-day="${o.day}" aria-pressed="${o.done}" aria-label="${esc(o.a.name)}, ${t('færdig', 'done')}"><i>${TICK}</i></button>` : ''}${o.a.short ? '' : faces(o.a)}</div>`;
 const plusTile = d => `<div class="it plus"><button class="go" data-a="to" data-day="${d}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22v24M20 34h24"/></svg><span class="tag">${t('Tilføj', 'Add')}</span></button></div>`;
 const pill = (p, sel, a, extra = '') => `<button type="button" data-a="${a}" data-id="${p.id}" aria-pressed="${sel}" aria-label="${esc(p.name)}${extra.replace(/<[^>]+>/g, '')}">${face(p)}<span>${p.name.length > 1 ? esc(p.name) : ''}${extra}</span></button>`;
-const tripBar = (x, s) => { const n = packs(x), k = n.filter(i => i.done).length; return `<button class="tb" data-a="trip" data-id="${x.id}">${art('pack')}<span>${esc(x.name)}<small>${near(x.from)} – ${near(x.to)}${n.length ? `, ${t('pakket', 'packed')} ${k}/${n.length}` : ''}</small></span></button>`; };
+const tripBar = x => { const n = rows(x), k = n.filter(i => i.done).length; return `<button class="tb" data-a="trip" data-id="${x.id}">${art('pack')}<span>${esc(x.name)}<small>${near(x.from)} – ${near(x.to)}${n.length ? `, ${t('pakket', 'packed')} ${k}/${n.length}` : ''}</small></span></button>`; };
 const dayChips = (sel, a) => { const l = Array.from({ length: 21 }, (_, i) => plus(today, i)); if (sel && !l.includes(sel)) l.unshift(sel); return `<div class="days"><button type="button" class="dx" data-a="${a}" data-day="" aria-pressed="${!sel}"><b>?</b>${t('En dag', 'Someday')}</button>${l.map(s => `<button type="button" class="${dc(s)}" data-a="${a}" data-day="${s}" aria-pressed="${sel === s}">${s === today ? t('I dag', 'Today') : wd(s, 'short')}<b>${dm(s)}</b></button>`).join('')}</div>`; };
 
 function drawDays() {
   const late = left(), now = on(today), tr = tripOn(today); let h = '';
   if (people.length) { const cnt = {}; for (let i = 0; i < 7; i++) on(plus(today, i)).forEach(o => { if (!o.done) whoOf(o.a).forEach(w => cnt[w] = (cnt[w] || 0) + 1); }); h += `<div class="ppl" role="group" aria-label="${t('Vis kun én person. Tallet er de næste 7 dage.', 'Show one person. The number is the next 7 days.')}">${people.map(p => pill(p, only === p.id, 'only', ` <b>${cnt[p.id] || 0}</b>`)).join('')}</div>`; }
-  if (!acts.size && !trips.length) return h + `<div class="empty dx"><div class="trio">${art('skate')}${art('birds')}${art('iron')}</div><h2>${t('Ingen planer endnu', 'No plans yet')}</h2><p>${t('Har I allerede en plan i en note? Så indsæt den, og se den blive til billeder.', 'Already have a plan in a note? Paste it and see it turn into pictures.')}</p><button class="btn" data-a="paste">${t('Indsæt en note', 'Paste a note')}</button><button class="btn alt" data-a="to" data-day="${today}">${t('Tilføj det første', 'Add the first thing')}</button></div>`;
+  if (!acts.size && !trips.length) return h + `<div class="empty dx"><div class="trio">${art('skate')}${art('birds')}${art('iron')}</div><h2>${t('Ingen planer endnu', 'No plans yet')}</h2><p>${t('Har I allerede en plan i en note? Så indsæt den, og se den blive til billeder.', 'Already have a plan in a note? Paste it and see it turn into pictures.')}</p><button class="btn" data-a="paste">${t('Indsæt en note', 'Paste a note')}</button><button class="btn alt" data-a="to" data-day="${today}">${t('Tilføj det første', 'Add the first thing')}</button><button class="btn alt" data-a="newtrip">${t('Tilføj en tur', 'Add a trip')}</button></div>`;
   if (late.length) h += `<section class="band late"><h2><span>${t('Ikke nået', 'Left over')}</span><button class="btn alt" data-a="carry">${t('Flyt til i dag', 'Move to today')}</button></h2><div class="shelf">${late.map(o => tile(o)).join('')}</div></section>`;
   h += `<section class="band today ${dc(today)}${tr ? ' trip' : ''}" data-drop="${today}"><h2><span>${t('I dag', 'Today')}</span><small>${wd(today)} ${dm(today)}</small></h2>${tr ? tripBar(tr) : ''}<div class="shelf">${now.map(o => tile(o, true)).join('')}${plusTile(today)}</div></section>`;
   for (let i = 1; i < span; i++) {
@@ -470,6 +606,7 @@ function drawFamily() {
   const n = pasted.trim() ? readNote(pasted) : null, days = n && new Set(n.out.map(o => o.day));
   return `<div class="pad"><h2>${t('Hvem er med?', 'Who is in it?')}</h2><div class="fam">${people.map(p => `<button data-a="who" data-id="${p.id}">${face(p)}${esc(p.name)}</button>`).join('')}<button data-a="newwho"><span class="none">+</span>${t('Tilføj', 'Add')}</button></div></div>
   <div class="pad"><h2>${t('Del med familien', 'Share with the family')}</h2>${cfg ? `<p>${t('Alle med linket ser den samme plan og kan ændre i den. Ingen konto, intet login.', 'Everyone with the link sees the same plan and can change it. No account, no login.')}</p><button class="btn" id="share">${t('Send linket', 'Send the link')}</button>` : `<p>${t('Planen ligger kun på denne enhed lige nu. Indsæt linket til Familiens indkøb, så deles planen med de samme telefoner.', 'The plan is only on this device for now. Paste the link to your family shopping list, and the plan is shared with the same phones.')}</p><input id="join" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${t('Familiens link', 'Family link')}" placeholder="https://…#…"><p id="jerr" role="alert" hidden style="color:var(--red);font-weight:600"></p><button class="btn" data-a="join">${t('Forbind', 'Connect')}</button>`}</div>
+  <div class="pad"><h2>${t('Vores pakkeliste', 'Our packing list')}</h2><p>${lib.length ? t(`${lib.length} ting, som hver tur får sin egen liste fra.`, `${lib.length} things. Every trip gets its own list from these.`) : t('Hver tur får en liste efter, hvem der skal med, hvor længe og årstiden. Sæt jeres egen liste ind, eller ret i forslaget.', 'Every trip gets a list that fits who is going, for how long and the time of year. Paste your own list, or change the suggested one.')}</p><button class="btn alt" data-a="lib">${t('Se og ret listen', 'See and change the list')}</button></div>
   <div class="pad" id="paste"><h2>${t('Indsæt en note', 'Paste a note')}</h2><p>${t('En dag på sin egen linje og tingene under den. "H spin" bliver til spin for H.', 'A day on its own line, with the things under it. "H spin" becomes spin for H.')}</p><textarea id="ptext" aria-label="${t('Note', 'Note')}" placeholder="${t('I dag\nH spin\n29.12\nSkøjter\n30.12-1.1 Sommerhus', 'Today\nH spin\n29.12\nIce skating\n30.12-1.1 Cottage')}">${esc(pasted)}</textarea><button class="btn" data-a="import" id="imp"${n?.out.length || n?.tr.length ? '' : ' disabled hidden'}>${n ? impText(n, days) : ''}</button></div>
   <div class="pad"><h2>${t('Sprog', 'Language')}</h2><div class="seg" style="width:220px"><button data-a="lang" data-id="da" aria-pressed="${lang === 'da'}">Dansk</button><button data-a="lang" data-id="en" aria-pressed="${lang === 'en'}">English</button></div></div>`;
 }
@@ -492,6 +629,7 @@ function draw() {
   const f = document.activeElement, key = f?.dataset?.a && $('main').contains(f) ? `[data-a="${f.dataset.a}"][data-id="${f.dataset.id || ''}"][data-day="${f.dataset.day || ''}"]` : null, typing = view === 'fam' && ['ptext', 'join'].includes(f?.id);
   if (!typing) { const x = $('main').querySelector('.ppl')?.scrollLeft || 0; $('main').innerHTML = !ready ? `<div class="pad"><p>${t('Henter planen …', 'Loading the plan …')}</p></div>` : { days: drawDays, add: drawAdd, some: drawSome, fam: drawFamily }[view](); const p = $('main').querySelector('.ppl'); if (p) p.scrollLeft = x; if (key) try { $('main').querySelector(key)?.focus({ preventScroll: true }); } catch {} }
   fresh.clear();
+  if ($('dlg').open) relist();
   [...$('nav').children].forEach(b => { b.querySelector('span').textContent = { days: t('Dagene', 'Days'), add: t('Tilføj', 'Add'), some: t('En dag', 'Someday'), fam: t('Familien', 'Family') }[b.dataset.v]; b.dataset.v === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   $('theme').setAttribute('aria-label', dark() ? t('Lyst', 'Light mode') : t('Mørkt', 'Dark mode')); $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2M18 13a5 5 0 1 1-10 0 5 5 0 0 1 10 0z' : 'M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z');
 }
@@ -519,16 +657,29 @@ const SHEET = {
     <div class="act"><button type="button" class="btn bad" data-a="del">${a.rep ? t('Slet alle', 'Delete all') : t('Slet', 'Delete')}</button>${a.rep ? `<button type="button" class="btn bad" data-a="skip">${t('Slet kun denne', 'Delete this one')}</button>` : ''}<button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
   trip({ id }) {
-    const x = trips.find(x => x.id === id); if (!x) return ''; const p = packs(x), ideas = t('Pas,Tandbørster,Opladere,Nattøj,Bleer,Regntøj,Medicin,Snacks', 'Passports,Toothbrushes,Chargers,Pyjamas,Nappies,Rainwear,Medicine,Snacks').split(',').filter(n => !p.some(i => i.name === n));
+    const x = trips.find(x => x.id === id); if (!x) return ''; const g = going(x), w = clim(x), n = nights(x), who = byWho();
     return `<div class="hd dx">${art('pack')}<input data-k="name" value="${esc(x.name)}" aria-label="${t('Navn', 'Name')}" autocomplete="off">${X}</div>
     <div class="two"><label>${t('Fra', 'From')}<input type="date" data-k="from" value="${x.from}"></label><label>${t('Til', 'To')}<input type="date" data-k="to" min="${x.from}" value="${x.to}"></label></div>
-    <h3>${t('Pakkeliste', 'Packing list')}</h3>${p.length ? `<ul class="pk">${p.map(i => `<li><label class="tg"><input type="checkbox" data-pk="${i.id}"${i.done ? ' checked' : ''}><span>${esc(i.name)}</span></label><button type="button" class="x" data-a="unpk" data-id="${i.id}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}">×</button></li>`).join('')}</ul>` : ''}
-    <input id="pkn" enterkeyhint="done" autocomplete="off" placeholder="${t('Tilføj til listen', 'Add to the list')}" aria-label="${t('Tilføj til listen', 'Add to the list')}"><div class="row">${ideas.map(n => `<button type="button" class="chip" data-a="pk" data-id="${n}">+ ${n}</button>`).join('')}</div>
+    <div class="fld">${t('Hvem skal med?', 'Who is going?')}${people.length ? `<div class="ppl">${people.map(p => pill(p, g.includes(p), 'twho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
+    <div class="fld">${t('Vejret der', 'Weather there')}<div class="seg">${press(w === 'c', 'tclim', 'c', t('Koldt', 'Cold'))}${press(w === 'w', 'tclim', 'w', t('Varmt', 'Warm'))}</div></div>
+    ${people.length ? `<p class="sum">${t(`${n} ${n === 1 ? 'dag' : 'dage'}. Sæt tøj:`, `${n} ${n === 1 ? 'day' : 'days'}. Sets of clothes:`)} ${g.map(p => `${esc(p.name)} <b>${n + kidOf(p)}</b>`).join(', ')}</p>` : `<p class="sum">${t('Tilføj familien, så får hver sit tøj og sin tandbørste.', 'Add the family, and everyone gets their own clothes and toothbrush.')}</p>`}
+    <div class="seg">${press(!who, 'by', 'room', t('Efter rum', 'By room'))}${press(who, 'by', 'who', t('Efter person', 'By person'))}</div>
+    <div id="plist">${shown = tripList(x)}</div>
+    ${tg('keep', ls.get('keep') !== false, t('Husk nye ting til næste tur', 'Keep new things for next time'))}
     <div class="act"><button type="button" class="btn bad" data-a="deltrip">${t('Slet turen', 'Delete the trip')}</button><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
+  },
+  base({ text, old }) {
+    const n = readList(text);
+    return `<div class="hd dx">${art('pack')}<h2>${t('Vores pakkeliste', 'Our packing list')}</h2>${X}</div>
+    <label>${t('Sæt jeres egen liste ind', 'Paste your own list')}<textarea data-list placeholder="${t('Kælder\nKufferter\nKøkken\nDrikkedunke\nAlmas værelse\nStrømper', 'Basement\nSuitcases\nKitchen\nWater bottles\nAlma\'s room\nSocks')}">${esc(text || '')}</textarea></label>
+    <button type="button" class="btn" data-a="luse" id="luse"${n.items.length ? '' : ' hidden'}>${n.items.length ? esc(useText(n)) : ''}</button>${old ? `<button type="button" class="btn alt" data-a="lundo">${t('Fortryd: hent den gamle liste', 'Undo: bring back the old list')}</button>` : ''}
+    <div id="plist">${shown = libList()}</div>
+    <div class="act"><span></span><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
   who({ id }) {
     const p = person(id); if (!p) return ''; const [k, h, s] = (p.face || '-1-0').split('-');
     return `<div class="hd">${face(p)}<input data-k="name" value="${esc(p.name)}" aria-label="${t('Navn', 'Name')}" autocomplete="off">${X}</div>
+    <div class="fld">${t('Tøj på ture', 'Clothes on trips')}<div class="seg">${press(!kidOf(p), 'pkid', 0, t('Voksen', 'Adult'))}${press(kidOf(p) === 1, 'pkid', 1, t('Barn +1', 'Child +1'))}${press(kidOf(p) === 2, 'pkid', 2, 'Baby +2')}</div><small>${t('Et sæt om dagen, plus de ekstra.', 'One set a day, plus the spares.')}</small></div>
     <div class="fld">${t('Farve', 'Colour')}<div class="sw">${COLS.map((c, i) => press(p.col === c, 'pcol', i, '', ` style="background:${c}" aria-label="${t('Farve', 'Colour')} ${i + 1}"`)).join('')}</div></div>
     <div class="fld">${t('Ansigt', 'Face')}<div class="sw fc" style="grid-template-columns:repeat(5,1fr)">${press(!k, 'pface', '', face({ ...p, face: '' }), ` aria-label="${t('Bogstav', 'Letter')}"`)}${Object.keys(FACES).map((f, i) => press(k === f, 'pface', f, face({ ...p, face: `${f}-${h}-${s}` }), ` aria-label="${t('Ansigt', 'Face')} ${i + 1}"`)).join('')}</div></div>
     ${k ? `<div class="fld">${t('Hår og hud', 'Hair and skin')}<div class="sw">${HAIR.map((c, i) => press(+h === i, 'phair', i, '', ` style="background:${c}" aria-label="${t('Hår', 'Hair')} ${i + 1}"`)).join('')}${SKIN.map((c, i) => press(+s === i, 'pskin', i, '', ` style="background:${c}" aria-label="${t('Hud', 'Skin')} ${i + 1}"`)).join('')}</div></div>` : ''}
@@ -541,8 +692,10 @@ const setP = v => db.doc('people/' + sheet.id).update(v), setT = v => db.doc('tr
 function setDay(to) { const a = acts.get(sheet.id); if (to === sheet.day) return; if (a.rep) { patch(sheet.id, { day: to || null, did: null, skip: null, ...(to ? {} : { rep: null }) }); } else patch(sheet.id, { day: to || null, did: null }); sheet.day = to; }
 $('dlg').addEventListener('change', e => {
   const k = e.target.dataset.k, v = e.target.type === 'checkbox' ? e.target.checked : e.target.value.trim(); if (!sheet) return;
-  if (e.target.dataset.pk) { db.doc(`trips/${sheet.id}/pack/${e.target.dataset.pk}`).update({ done: v || null }); return; }
+  const row = e.target.dataset.row;
+  if (row) { if (e.target.dataset.own) db.doc(`trips/${sheet.id}/pack/${row}`).update({ done: v || null }); else db.doc(`trips/${sheet.id}/got`).update({ [row]: v || null }); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); return; }
   if (!k) return;
+  if (k === 'keep') { ls.set('keep', v); return; }
   if (sheet.t === 'who') { if (k === 'name' && v) setP({ name: v }); }
   else if (sheet.t === 'trip') { const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
   else if (k === 'name') { if (!v) return; const a = acts.get(sheet.id), p = a.pic === 'star' && pictureFor(v); patch(sheet.id, { name: v, ...(p ? { pic: p } : {}) }); }
@@ -552,8 +705,8 @@ $('dlg').addEventListener('change', e => {
 });
 $('dlg').addEventListener('close', () => { sheet = null; later(); });
 let downOn = null; $('dlg').addEventListener('pointerdown', e => downOn = e.target); $('dlg').addEventListener('click', e => { if (e.target === $('dlg') && downOn === e.target) $('dlg').close(); });
-function addPack(n) { n = n.trim(); if (n) put(`trips/${sheet.id}/pack/${newId()}`, { name: n, at: Date.now() }); paint(); }
-$('dlg').addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.id === 'pkn') { e.preventDefault(); addPack(e.target.value); $('pkn').focus(); } else if (e.target.dataset.k === 'name') { e.preventDefault(); e.target.blur(); } });
+$('dlg').addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.dataset.add !== undefined) { e.preventDefault(); addItem(e.target.dataset.add, e.target.value); } else if (e.target.dataset.k === 'name') { e.preventDefault(); e.target.blur(); } });
+$('dlg').addEventListener('input', e => { if (e.target.dataset.list === undefined) return; sheet.text = e.target.value; const n = readList(sheet.text), b = $('luse'); b.hidden = !n.items.length; b.textContent = n.items.length ? useText(n) : ''; });
 
 // ---------- actions
 const go = v => { if (v !== view) history.pushState({ v }, ''); show(v); }, show = v => { view = v; q = $('q').value = ''; draw(); scrollTo(0, 0); };
@@ -563,8 +716,8 @@ function addTyped() {
   const d = p.day ?? aDay, id = add({ ...p, day: d, who }); q = $('q').value = ''; say(`${p.name}: ${near(d)}`, () => db.doc('acts/' + id).delete());
 }
 const ACT = {
-  act: d => open({ t: 'act', id: d.id, day: d.day }), trip: d => open({ t: 'trip', id: d.id }), who: d => open({ t: 'who', id: d.id }),
-  tick: d => { const a = acts.get(d.id); if (a) tick({ id: d.id, day: d.day, done: !!a.did?.[d.day || 'x'] }); },
+  act: d => prepTrip(d.id) ? open({ t: 'trip', id: d.id.slice(3) }) : open({ t: 'act', id: d.id, day: d.day }), trip: d => open({ t: 'trip', id: d.id }), who: d => open({ t: 'who', id: d.id }),
+  tick: d => { const x = prepTrip(d.id); if (x) return tick({ id: d.id, done: packed(x) }); const a = acts.get(d.id); if (a) tick({ id: d.id, day: d.day, done: !!a.did?.[d.day || 'x'] }); },
   only: d => only = only === d.id ? null : d.id, more: () => span += 14,
   to: d => { aDay = d.day; $('opts').dataset.jump = 1; go('add'); }, aday: d => aDay = d.day, awho: d => aWho = aWho.includes(d.id) ? aWho.filter(x => x !== d.id) : [...aWho, d.id],
   pick: d => { const id = add({ pic: d.id, name: d.name, day: aDay, who: aWho }); say(`${d.name}: ${near(aDay)}`, () => db.doc('acts/' + id).delete()); if (d.id === 'star') open({ t: 'act', id, day: aDay, focus: true }); if (q) q = $('q').value = ''; },
@@ -572,7 +725,19 @@ const ACT = {
   carry: () => { const l = left(); db.doc('acts').update(Object.fromEntries(l.map(o => [o.id, { ...o.a, day: today }]))); say(t(`${l.length} flyttet til i dag`, `${l.length} moved to today`), () => db.doc('acts').update(Object.fromEntries(l.map(o => [o.id, o.a])))); },
   newtrip: () => { const id = newId(); put('trips/' + id, { name: t('Tur', 'Trip'), from: plus(today, 1), to: plus(today, 3), at: Date.now() }); open({ t: 'trip', id, focus: true }); },
   deltrip: () => { const { id, ...x } = trips.find(x => x.id === sheet.id); $('dlg').close(); db.doc('trips/' + id).delete(); say(t('Turen er slettet', 'Trip deleted'), () => put('trips/' + id, x)); },
-  pk: d => addPack(d.id), unpk: d => { db.doc(`trips/${sheet.id}/pack/${d.id}`).delete(); paint(); },
+  grp: d => { (sheet.open ||= {})[d.id] = !sheet.open[d.id]; relist(); return 'keep'; },
+  by: d => { ls.set('by', d.id); sheet.open = {}; paint(); },
+  twho: d => { const x = trips.find(x => x.id === sheet.id), g = going(x).map(p => p.id), n = g.includes(d.id) ? g.filter(i => i !== d.id) : [...g, d.id]; if (!n.length) return; setT({ who: n.length === people.length ? null : n, packed: null }); paint(); },
+  tclim: d => { setT({ clim: d.id, packed: null }); paint(); },
+  padd: d => { const i = $('plist').querySelector(`[data-add="${d.id}"]`); addItem(d.id, i.value); },
+  prm: d => { const x = trips.find(x => x.id === sheet.id); if (x.pack?.[d.id]) db.doc(`trips/${x.id}/pack/${d.id}`).delete(); else db.doc(`trips/${x.id}/not`).update({ [d.id]: true }); relist(); },
+  pback: () => { db.doc(`trips/${sheet.id}/not`).delete(); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); },
+  lib: () => open({ t: 'base' }),
+  luse: () => { const n = readList(sheet.text); if (!n.items.length) return; savePeople(n.mk); Object.entries(n.kids).forEach(([id, kid]) => db.doc('people/' + id).update({ kid })); sheet.old = stock(); saveLib(n.items); sheet.text = ''; sheet.open = {}; paint(); },
+  lundo: () => { saveLib(sheet.old); sheet.old = null; paint(); },
+  ldel: d => { if (lib.length > 1) db.doc('base/' + d.id).delete(); else saveLib(stock().filter(i => i.id !== d.id)); relist(); },
+  lday: d => { saveLib(stock().map(i => i.id === d.id ? { ...i, day: !i.day } : i)); relist(); },
+  pkid: d => { setP({ kid: +d.id || null }); paint(); },
   newwho: () => { const id = 'p' + newId(); put('people/' + id, { name: t('Navn', 'Name'), col: COLS[people.length % COLS.length], at: Date.now() }); open({ t: 'who', id, focus: true }); },
   delwho: () => { const { id, ...p } = person(sheet.id); $('dlg').close(); db.doc('people/' + id).delete(); say(t(`${p.name} er fjernet`, `${p.name} removed`), () => put('people/' + id, p)); },
   pcol: d => { setP({ col: COLS[d.id] }); paint(); },
@@ -628,7 +793,7 @@ addEventListener('conn', e => { bad = !e.detail; later(); }); addEventListener('
 const newDay = () => { const n = iso(new Date()); if (n !== today) { if (aDay === today) aDay = n; today = n; draw(); } }; setInterval(newDay, 30000); document.addEventListener('visibilitychange', newDay);
 db = makeDb(cfg);
 const live = (p, f) => db.collection(p).onSnapshot(s => { f(s.docs.map(d => [d.id, d.data()])); ready = true; later(); });
-live('acts', a => acts = new Map(a.filter(([, v]) => v.name))); live('people', a => people = a.filter(([, v]) => v.name).map(([id, v]) => ({ id, ...v })).sort((x, y) => (x.at || 0) - (y.at || 0))); live('trips', a => trips = a.filter(([, v]) => okDay(v.from) && okDay(v.to)).map(([id, v]) => ({ id, ...v })).sort((x, y) => x.from.localeCompare(y.from)));
+live('base', a => lib = a.filter(([, v]) => v.name).map(([id, v]) => ({ id, ...v })).sort((x, y) => (x.at || 0) - (y.at || 0))); live('acts', a => acts = new Map(a.filter(([, v]) => v.name))); live('people', a => people = a.filter(([, v]) => v.name).map(([id, v]) => ({ id, ...v })).sort((x, y) => (x.at || 0) - (y.at || 0))); live('trips', a => trips = a.filter(([, v]) => okDay(v.from) && okDay(v.to)).map(([id, v]) => ({ id, ...v })).sort((x, y) => x.from.localeCompare(y.from)));
 draw();
 }
 </script>
