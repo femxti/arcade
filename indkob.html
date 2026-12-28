@@ -342,6 +342,91 @@ const GOODS = {
 };
 </script>
 <script>
+// ---------- signing in with Google, for the family database that only answers invited people.
+// The key and client id are public by design: the database rules decide who gets in.
+{
+const KEY = 'AIzaSyAbXwh5oP3Ebrras1iFrBjbuuI2fJwQ81U', CLIENT = '550044653582-g2s9u240ibrdf6mjk2704lubkg5em1gf.apps.googleusercontent.com';
+const DB = 2634966937; // a fingerprint of the one database these belong to, so its address stays out of the file
+const AT = 'fam.auth', BACK = 'fam.back';
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const mine = host => { let h = 2166136261; for (const ch of String(host || '').split('.')[0]) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h === DB; };
+const claims = jwt => { try { return JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
+const rnd = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+let me = get(AT), busy = null, failed = false;
+
+const keep = r => {
+  const token = r.idToken || r.id_token;
+  if (!token) throw { status: 0 };
+  me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email };
+  set(AT, me);
+};
+async function ask(url, body, form) {
+  const x = await fetch(url + '?key=' + KEY, { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? String(new URLSearchParams(body)) : JSON.stringify(body) });
+  if (!x.ok) throw { status: x.status };
+  return x.json();
+}
+
+// back from Google: put the family link back in the address at once, then trade Google's answer for a pass to the database
+{
+  const q = new URLSearchParams(location.hash.slice(1)), id = q.get('id_token'), no = q.get('error');
+  if ((id || no) && q.has('state')) {
+    const was = get(BACK); set(BACK, null);
+    history.replaceState(history.state, '', location.pathname + location.search + (was?.hash || ''));
+    if (id && was && q.get('state') === was.state && claims(id).nonce === was.nonce)
+      busy = ask('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp', { postBody: 'id_token=' + id + '&providerId=google.com', requestUri: location.origin + location.pathname, returnSecureToken: true })
+        .then(keep).catch(() => { failed = true; }).finally(() => { busy = null; });
+    else if (no !== 'access_denied') failed = true;
+  }
+}
+
+async function token() {
+  if (busy) await busy;
+  if (!me) return '';
+  if (Date.now() > me.until - 300000) {
+    busy ||= ask('https://securetoken.googleapis.com/v1/token', { grant_type: 'refresh_token', refresh_token: me.refresh }, true)
+      .then(keep, e => { if (e.status === 400 || e.status === 403) { me = null; set(AT, null); } }).finally(() => { busy = null; });
+    await busy;
+  }
+  return me?.token || '';
+}
+
+function signIn() {
+  const was = { hash: location.hash, state: rnd(), nonce: rnd() }; set(BACK, was);
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
+}
+function signOut() { me = null; set(AT, null); location.reload(); }
+
+// the card that appears when the database says no
+const say = (da, en) => window.famT ? famT(da, en) : /^(da|nb|nn|no)/i.test(navigator.language) ? da : en;
+let card;
+function gate(show) {
+  if (!show) { if (card) card.hidden = true; return; }
+  if (!card) {
+    const css = document.createElement('style');
+    css.textContent = '#famgate{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:16px;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 8px 30px #0006;display:grid;gap:12px}#famgate[hidden]{display:none}#famgate p{margin:0;font-weight:600}';
+    card = document.createElement('div'); card.id = 'famgate'; card.setAttribute('role', 'alert'); document.head.append(css); document.body.append(card);
+  }
+  const who = me?.email, text = who ? say(`${who} har ikke adgang til familiens liste.`, `${who} has no access to the family list.`)
+    : failed ? say('Login lykkedes ikke. Prøv igen.', 'Signing in did not work. Try again.')
+    : say('Log ind for at se og dele familiens liste.', 'Sign in to see and share the family list.');
+  card.hidden = false; card.innerHTML = '<p></p><button type="button" class="btn"></button>';
+  card.firstChild.textContent = text; card.lastChild.textContent = who ? say('Brug en anden konto', 'Use another account') : say('Log ind med Google', 'Sign in with Google');
+  card.lastChild.onclick = signIn;
+}
+let host = '';
+const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy === 403);
+addEventListener('conn', e => { if (e.detail) gate(false); else if (refused()) gate(true); });
+
+window.FamAuth = {
+  mine, signIn, signOut, refused, email: () => me?.email || '',
+  expire() { if (me) me.until = 0; },
+  // the address to ask the database at, with the pass added when there is one
+  async url(u, h) { if (!mine(h)) return u; host = h; const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
+};
+}
+</script>
+<script>
 // Stand-alone sync: a free Firebase Realtime Database reached with plain fetch and EventSource.
 // The page's link carries the database address and the family's secret code after the #.
 {
@@ -358,7 +443,7 @@ let cfg = read(location.hash) || read(ls.get('family'));
 const linkOf = c => location.href.split('#')[0] + '#' + c.host + '~' + c.code;
 // a database answers only at the address of its own region: ask, then try the known regions
 async function findHost(c) {
-  const name = c.host.split('.')[0], test = async h => { const x = await fetch(`https://${h}/families/${c.code}/lists.json`, { cache: 'no-store' }); if (x.ok) return h; const b = await x.json().catch(() => null), to = String(b?.correctUrl || '').replace(/^https:\/\//, '').split('/')[0]; return HOST.test(to) && to !== h ? to : null; };
+  const name = c.host.split('.')[0], test = async h => { const x = await fetch(await FamAuth.url(`https://${h}/families/${c.code}/lists.json`, h), { cache: 'no-store' }); if (x.ok) return h; const b = await x.json().catch(() => null), to = String(b?.correctUrl || '').replace(/^https:\/\//, '').split('/')[0]; return HOST.test(to) && to !== h ? to : null; };
   for (const h of new Set([c.host, name + '.europe-west1.firebasedatabase.app', name + '.asia-southeast1.firebasedatabase.app', name + '.firebaseio.com'])) { try { const ok = await test(h); if (ok) return ok; } catch {} }
   return null;
 }
@@ -380,7 +465,9 @@ function makeDb(c) {
   async function flush() {
     if (busy) return; busy = true;
     try { while (out.length) {
-      const w = out[0], r = await fetch(`${base(c)}/${w.p}.json?print=silent`, { method: w.m, body: w.m === 'DELETE' ? undefined : JSON.stringify(w.v) });
+      const w = out[0], r = await fetch(await FamAuth.url(`${base(c)}/${w.p}.json?print=silent`, c.host), { method: w.m, body: w.m === 'DELETE' ? undefined : JSON.stringify(w.v) });
+      // turned away for not being signed in: the change waits here until you are
+      if ((r.status === 401 || r.status === 403) && FamAuth.mine(c.host)) { conn(false, r.status); setTimeout(flush, 5000); busy = false; return; }
       if (!r.ok && (r.status >= 500 || r.status === 429)) throw 0;
       out.shift(); store(); if (!r.ok) dispatchEvent(new CustomEvent('unsaved'));
     } } catch { conn(false); setTimeout(flush, 5000); }
@@ -394,7 +481,7 @@ function makeDb(c) {
   async function poll() {
     clearTimeout(pollT); if (live) return;
     try {
-      const x = await fetch(base(c) + '.json', { cache: 'no-store' });
+      const x = await fetch(await FamAuth.url(base(c) + '.json', c.host), { cache: 'no-store' });
       if (x.ok) { const d = await x.json(); if (!live) take('/', d, false); } else if (!(await move())) conn(false, x.status);
     } catch { if (!(await move())) conn(false); }
     if (!live && !document.hidden) pollT = setTimeout(poll, 4000);
@@ -403,11 +490,14 @@ function makeDb(c) {
     if (synced || checked || !navigator.onLine) return false; checked = true; const h = await findHost(c); if (!h || h === c.host) return false;
     c.host = h; ls.set('family', h + '~' + c.code); history.replaceState(history.state, '', linkOf(c)); listen(); return true;
   }
-  function listen() {
-    es?.close(); clearTimeout(retryT); live = false; const me = es = new EventSource(base(c) + '.json');
+  let turn = 0;
+  async function listen() {
+    es?.close(); clearTimeout(retryT); live = false; const now = ++turn, url = await FamAuth.url(base(c) + '.json', c.host); if (now !== turn) return;
+    const me = es = new EventSource(url);
     const got = merge => e => { if (me !== es) return; const { path, data } = JSON.parse(e.data); live = true; clearTimeout(pollT); take(path, data, merge); };
     es.addEventListener('put', got(false)); es.addEventListener('patch', got(true));
     es.addEventListener('cancel', () => { live = false; poll(); });
+    es.addEventListener('auth_revoked', () => { if (me !== es) return; FamAuth.expire(); listen(); });
     es.onerror = () => { if (me !== es) return; live = false; poll(); if (es.readyState === 2) retryT = setTimeout(listen, 15000); };
     clearTimeout(pollT); pollT = setTimeout(poll, 5000);
   }
@@ -435,7 +525,7 @@ window.shareFamily = async b => { const url = linkOf(cfg); if (navigator.share) 
 
 addEventListener('hashchange', () => { const n = read(location.hash); if (n && (n.host !== cfg?.host || n.code !== cfg?.code)) location.reload(); });
 if (cfg) {
-  ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(history.state, '', linkOf(cfg));
+  ls.set('family', cfg.host + '~' + cfg.code); history.replaceState(history.state, '', linkOf(cfg)); window.famHost = cfg.host;
   let db; window.claude = { use: async n => n === 'db' ? (db ||= makeDb(cfg)) : null };
 } else {
   window.SETUP = true;
@@ -477,6 +567,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const mem = { get(k) { try { return localStorage.getItem('indkob.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('indkob.' + k, v); } catch {} } };
 let lang = mem.get('lang') || (/^(da|nb|nn|no)/i.test(navigator.language) ? 'da' : 'en');
 const t = (da, en) => lang === 'da' ? da : en, L = a => a[lang === 'da' ? 0 : 1];
+window.famT = t;
 const DEFAULT = Object.keys(DEPS);
 const CAT = {}; for (const d in GOODS) for (const k in GOODS[d]) CAT[k] = { dep: d, w: GOODS[d][k] };
 document.head.appendChild(document.createElement('style')).textContent = Object.entries(DEPS).map(([k, d]) => `.d-${k}{--c:light-dark(${d[2]},${d[3]})}`).join('');
@@ -690,7 +781,7 @@ function drawStore() {
   if (sub === 'pics') return seg + drawPics();
   return seg + `<div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}</div><form class="tx" id="nsf"><input id="ns" data-f="ns" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${t('Navn på ny butik', 'Name of new store')}" placeholder="${t('Ny butik, fx Føtex', 'New store, e.g. Føtex')}"><button class="btn" type="submit">${t('Tilføj', 'Add')}</button></form><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
   <div class="end">${t('Indgang', 'Entrance')}</div><ol class="route" id="route">${o.map((d, n) => `<li class="d-${d}" data-d="${d}"><span class="grip" aria-hidden="true"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></span>${art(face[d])}<b>${L(DEPS[d])}</b><button data-a="mv" data-id="${d}" data-n="-1" data-f="u-${d}" aria-label="${L(DEPS[d])} ${t('op', 'up')}" ${n ? '' : 'disabled'}>${arrow('M3 12l6-6 6 6')}</button><button data-a="mv" data-id="${d}" data-n="1" data-f="d-${d}" aria-label="${L(DEPS[d])} ${t('ned', 'down')}" ${n < o.length - 1 ? '' : 'disabled'}>${arrow('M3 6l6 6 6-6')}</button></li>`).join('')}</ol><div class="end">${t('Kassen', 'Checkout')}</div>
-  <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button><button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
+  <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button>${window.FamAuth && FamAuth.mine(window.famHost) ? FamAuth.email() ? `<button class="btn alt" data-a="gout">${t('Log ud', 'Sign out')} (${FamAuth.email().replace(/[<&"]/g, '')})</button>` : `<button class="btn alt" data-a="gin">${t('Log ind med Google', 'Sign in with Google')}</button>` : ''}<button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
 }
 let drag = null, ACT_B;
 function draw() {
@@ -701,7 +792,7 @@ function draw() {
   $('ttl').setAttribute('aria-label', view === 'list' ? $('name').textContent + '. ' + t('Skift butik', 'Switch store') : $('name').textContent); $('chev').style.display = view === 'list' ? '' : 'none'; $('ttl').disabled = view !== 'list';
   $('sub').textContent = view === 'build' ? B.name : view === 'store' && sub === 'goods' ? t('Grupper og rækkefølge', 'Groups and order') : view === 'store' && sub === 'pics' ? t('Jeres egne billeder', 'Your own pictures') : view === 'store' ? (store()?.name || t('Jeres rute', 'Your route')) : !itemsIn ? '' : view === 'add' ? `${need} ${need === 1 ? t('vare', 'item') : t('varer', 'items')} ${t('på listen', 'on the list')}` : [need + ' ' + t('mangler', 'to get'), got ? got + ' ' + t('i kurven', 'in the basket') : ''].filter(Boolean).join(' · ');
   const msg = noDb ? t('Log ind på Claude for at åbne familiens liste.', 'Sign in to Claude to open the family list.') : late ? t('Ingen forbindelse. Dine ændringer gemmes på telefonen og sendes, når du er på nettet igen.', 'No connection. Your changes are kept on this phone and sent when you are back online.') .concat(window.syncWhy ? ` (${window.syncWhy})` : '') : readOnly ? t('Du kan se listen, men ikke ændre den. Bed ejeren invitere dig som redaktør.', 'You can see this list but not change it. Ask the owner to invite you as an Editor.') : '';
-  $('note').hidden = !msg; if ($('note').textContent !== msg) $('note').textContent = msg;
+  $('note').hidden = !msg || !!window.FamAuth?.refused(); if ($('note').textContent !== msg) $('note').textContent = msg;
   $('back').hidden = !trail.length; $('back').setAttribute('aria-label', t('Tilbage', 'Back'));
   $('theme').setAttribute('aria-label', dark() ? t('Skift til lys', 'Switch to light') : t('Skift til mørk', 'Switch to dark'));
   $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 8a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 2v1M13 23v1M2 13h1M23 13h1M5 5l1 1M20 20l1 1M5 21l1-1M20 6l1-1' : 'M22 15.500A9.500 9.500 0 1 1 10.500 4a7.500 7.500 0 0 0 11.500 11.500z');
@@ -964,6 +1055,8 @@ const ACT = {
   },
   mv(d) { const o = order(), i = o.indexOf(d.id), j = i + +d.n; if (j < 0 || j >= o.length) return; o.splice(j, 0, o.splice(i, 1)[0]); setOrder(o); },
   share: () => window.shareFamily(document.querySelector('[data-a=share]')),
+  gin: () => FamAuth.signIn(),
+  gout: () => FamAuth.signOut(),
   lang() { lang = lang === 'da' ? 'en' : 'da'; mem.set('lang', lang); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; (ACT[b.dataset.a] || ACT_B[b.dataset.a])(b.dataset); draw(); });
