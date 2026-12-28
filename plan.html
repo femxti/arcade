@@ -84,7 +84,7 @@ dialog .days,dialog .ppl{margin-inline:-16px;padding-block:0}
 .sum{color:var(--soft)}.sum b{color:var(--ink)}.count{font-weight:800;margin-bottom:6px}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:light-dark(#5f9486,#8cc7b9)}
 .grp{border-top:1px solid var(--line)}.gh{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:start;font-weight:800;font-size:17px;line-height:1.2}.gh>.a,.gh>.f{width:46px;height:46px;flex:none}.gh>.a{border-radius:12px;background:light-dark(#e4eeec,#27302e);padding:3px}.gh span{flex:1}.gh small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.gh strong{color:light-dark(#2f6f60,#8cc7b9)}.gh .chev{flex:none;transition:transform .15s}.gh[aria-expanded=true] .chev{transform:rotate(180deg)}
 .grp .pk li{min-height:48px;gap:8px}.grp .pk .tg>span{flex:1;line-height:1.25}.grp .pk .tg small,.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.grp .pk .f{width:28px;height:28px}.pk .nm{flex:1;padding:4px 0;line-height:1.25}.pk .nm small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-.grp .pk li.many{flex-wrap:wrap;column-gap:8px}.grp .pk li.many .ps{order:1;width:100%;padding:0 0 8px 36px;gap:6px}
+.grp .pk li{gap:4px}.grp .pk .ln{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;column-gap:4px}.grp .pk .ln .tg{flex:1 1 116px;min-width:0;gap:10px;overflow-wrap:anywhere}.ln .ps{gap:0}.ln .pt{width:40px;min-height:44px}.ln .pt i{width:32px;height:32px;font-size:15px}.grp .pk .more{width:32px}.sh{margin:0;padding:14px 0 2px;font-size:13px;font-weight:700;color:var(--soft)}
 .ps{display:flex;gap:2px;flex:none}.pt{width:46px;min-height:46px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;line-height:1}
 .pt i{position:relative;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--p);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}.pt[aria-pressed=true] i{background:var(--p);color:#1c1a17}.pt[aria-pressed=true] i::after{content:"✓";position:absolute;right:-4px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;line-height:18px;text-align:center}
 .grp .pk li.done .tg>span{text-decoration:line-through;color:var(--soft)}
@@ -219,7 +219,7 @@ ART.shop="<path d=\"M14 30C14 2 50 2 50 30\" fill=\"none\" stroke=\"#8f2a1a\" st
 {
 const KEY = 'AIzaSyAbXwh5oP3Ebrras1iFrBjbuuI2fJwQ81U', CLIENT = '550044653582-g2s9u240ibrdf6mjk2704lubkg5em1gf.apps.googleusercontent.com';
 const DB = 2634966937; // a fingerprint of the one database these belong to, so its address stays out of the file
-const AT = 'fam.auth', BACK = 'fam.back';
+const AT = 'fam.auth', BACK = 'fam.back', WHO = 'fam.who';
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const mine = host => { let h = 2166136261; for (const ch of String(host || '').split('.')[0]) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h === DB; };
@@ -230,8 +230,8 @@ let me = get(AT), busy = null, failed = false;
 const keep = r => {
   const token = r.idToken || r.id_token;
   if (!token) throw { status: 0 };
-  me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email };
-  set(AT, me);
+  me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email, uid: r.localId || r.user_id || me?.uid || claims(token).user_id };
+  set(AT, me); dispatchEvent(new CustomEvent('fam'));
 };
 async function ask(url, body, form) {
   const x = await fetch(url + '?key=' + KEY, { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? String(new URLSearchParams(body)) : JSON.stringify(body) });
@@ -245,9 +245,11 @@ async function ask(url, body, form) {
   if ((id || no) && q.has('state')) {
     const was = get(BACK); set(BACK, null);
     history.replaceState(history.state, '', location.pathname + location.search + (was?.hash || ''));
-    if (id && was && q.get('state') === was.state && claims(id).nonce === was.nonce)
+    if (id && was && q.get('state') === was.state && claims(id).nonce === was.nonce) {
+      const c = claims(id); set(WHO, { email: c.email, name: c.name, first: c.given_name });
       busy = ask('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp', { postBody: 'id_token=' + id + '&providerId=google.com', requestUri: location.origin + location.pathname, returnSecureToken: true })
         .then(keep).catch(() => { failed = true; }).finally(() => { busy = null; });
+    }
     else if (no !== 'access_denied') failed = true;
   }
 }
@@ -265,7 +267,7 @@ async function token() {
 
 function signIn() {
   const was = { hash: location.hash, state: rnd(), nonce: rnd() }; set(BACK, was);
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email profile', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
 }
 function signOut() { me = null; set(AT, null); location.reload(); }
 
@@ -286,15 +288,18 @@ function gate(show) {
   card.firstChild.textContent = text; card.lastChild.textContent = who ? say('Brug en anden konto', 'Use another account') : say('Log ind med Google', 'Sign in with Google');
   card.lastChild.onclick = signIn;
 }
-let host = '';
+let host = '', code = '';
+// what Google told us about the person who is signed in
+const who = () => { const w = get(WHO); return me && w?.email === me.email ? w : {}; };
 const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy === 403);
 addEventListener('conn', e => { if (e.detail) gate(false); else if (refused()) gate(true); });
 
 window.FamAuth = {
   mine, signIn, signOut, refused, email: () => me?.email || '',
+  uid: () => me?.uid || '', name: () => who().name || '', first: () => who().first || '', fam: () => host ? { host, code } : null,
   expire() { if (me) me.until = 0; },
   // the address to ask the database at, with the pass added when there is one
-  async url(u, h) { if (!mine(h)) return u; host = h; const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
+  async url(u, h) { if (!mine(h)) return u; host = h; code = (/\/families\/([^/.?]+)/.exec(u)?.[1] || '').replace(/plan$/, ''); const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
 };
 }
 
@@ -582,12 +587,20 @@ function group(k, pic, name, note, body) {
   return `<div class="grp"><button type="button" class="gh" data-a="grp" data-id="${id}" aria-expanded="${open}">${pic}<span>${esc(name)}<small>${note}</small></span>${CHEV}</button>${open ? body : ''}</div>`;
 }
 const SHARED = () => `<span class="shr">${t('Fælles', 'Shared')}</span>`;
+// inside a group, like things stand together under a small heading: by place they are sorted by category, by person by place.
+// The headings come in the same order in every group, with "other" last
+function sorted(l, all, mode, place, draw) {
+  const of = mode === 'room' ? i => i.cat || '' : mode === 'who' ? place : null; if (!of) return draw(l);
+  const order = uniq(all.map(of)), rank = k => !k || /^(other|andet)$/i.test(k) ? 1e9 : order.indexOf(k);
+  const keys = uniq(l.map(of)).sort((a, b) => rank(a) - rank(b));
+  return keys.map(k => (keys.length === 1 && !k ? '' : `<h3 class="sh">${esc(mode === 'room' ? catName(k) : roomName(k || 'other'))}</h3>`) + draw(l.filter(i => of(i) === k))).join('');
+}
 // one line on a trip: tick it all at the left, or one person at a time on their letter
 function tripLine(l, mode) {
   const i = l[0], all = l.every(r => r.done), some = l.some(r => r.done), ps = l.filter(r => r.p), same = l.every(r => r.n === i.n);
-  const meta = mode === 'who' ? (i.room === 'other' ? '' : roomName(i.room)) : i.p ? '' : t('Fælles', 'Shared');
+  const meta = mode === 'who' || i.p ? '' : t('Fælles', 'Shared');
   const who = mode === 'who' || !ps.length ? '' : ps.length === 1 ? `${face(i.p)}<em class="sr">${esc(i.p.name)}</em>` : `<span class="ps">${ps.map(r => `<button type="button" class="pt" data-a="one" data-id="${esc(r.key)}" aria-pressed="${r.done}" aria-label="${esc(r.name)}, ${esc(r.p.name)}" style="--p:${colOf(r.p)}"><i>${esc(r.p.name[0].toUpperCase())}</i>${same ? '' : `× ${r.n}`}</button>`).join('')}</span>`;
-  return `<li class="${all ? 'done' : ''}${mode !== 'who' && ps.length > 2 ? ' many' : ''}"><label class="tg"><input type="checkbox" data-keys="${esc(l.map(r => r.key).join(','))}"${all ? ' checked' : some ? ' data-some="1"' : ''}><span>${esc(i.name)}${same && i.n ? ` <b>× ${i.n}</b>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span></label>${who}<button type="button" class="more" data-a="iopen" data-id="${esc(i.id)}" aria-label="${t('Ret', 'Edit')} ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></li>`;
+  return `<li class="${all ? 'done' : ''}"><div class="ln"><label class="tg"><input type="checkbox" data-keys="${esc(l.map(r => r.key).join(','))}"${all ? ' checked' : some ? ' data-some="1"' : ''}><span>${esc(i.name)}${same && i.n ? ` <b>× ${i.n}</b>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span></label>${who}</div><button type="button" class="more" data-a="iopen" data-id="${esc(i.id)}" aria-label="${t('Ret', 'Edit')} ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></li>`;
 }
 const oneLine = l => [...l.reduce((m, r) => m.set(r.id, [...(m.get(r.id) || []), r]), new Map()).values()];
 function tripList(x) {
@@ -600,7 +613,7 @@ function tripList(x) {
     const l = r.filter(i => keyOf(i) === key); if (!l.length) return '';
     const d = l.filter(i => i.done).length, p = mode === 'who' && person(key), name = mode === 'who' ? p ? p.name : t('Fælles', 'Shared') : mode === 'cat' ? catName(key) : roomName(key);
     return group(mode + ':' + key, mode === 'who' ? p ? face(p) : art('pack') : mode === 'cat' ? catPic(key) : roomPic(key), name, d === l.length ? `<strong>${t('Alt er pakket', 'All packed')}</strong>` : `${d}/${l.length}`,
-      `<ul class="pk">${oneLine(l).map(o => tripLine(o, mode)).join('')}</ul><div class="addrow"><input data-add="${esc(key)}" enterkeyhint="done" autocomplete="off" placeholder="${t('Ny ting', 'New item')}" aria-label="${esc(t(`Ny ting til ${name}`, `New item for ${name}`))}"><button type="button" class="btn alt" data-a="padd" data-id="${esc(key)}">${t('Tilføj', 'Add')}</button></div>`);
+      `${sorted(l, r, mode, i => i.room, part => `<ul class="pk">${oneLine(part).map(o => tripLine(o, mode)).join('')}</ul>`)}<div class="addrow"><input data-add="${esc(key)}" enterkeyhint="done" autocomplete="off" placeholder="${t('Ny ting', 'New item')}" aria-label="${esc(t(`Ny ting til ${name}`, `New item for ${name}`))}"><button type="button" class="btn alt" data-a="padd" data-id="${esc(key)}">${t('Tilføj', 'Add')}</button></div>`);
   }).join('') + `<div class="row"><button type="button" class="chip" data-a="inew">${t('+ Tilføj til turen', '+ Add to this trip')}</button>${gone ? `<button type="button" class="chip" data-a="pback">${t(`Hent ${gone} fjernede tilbage`, `Bring back ${gone} removed`)}</button>` : ''}</div>`;
 }
 // a thing as it is saved today, whatever age the list is
@@ -609,7 +622,7 @@ const theWeather = w => w === 'w' ? t('kun i varmt vejr', 'warm only') : w === '
 function libList() {
   const all = stock().map(i => ({ ...plain(i), id: i.id })), find = (sheet.q || '').trim().toLowerCase(), mode = byWho();
   const line = i => { const l = forWho(i), where = i.room && placeOf(i) !== 'other' ? roomName(i.room) : '';
-    const meta = [mode === 'room' && !find ? i.cat : where, i.day && t('pr. dag', 'per day'), theWeather(i.w)].filter(Boolean).join(', ');
+    const meta = [find || mode === 'cat' ? where : '', i.day && t('pr. dag', 'per day'), theWeather(i.w)].filter(Boolean).join(', ');
     return `<li><button type="button" class="li" data-a="ledit" data-id="${esc(i.id)}"><span class="nm">${esc(i.name)}${meta ? `<small>${esc(meta)}</small>` : ''}</span>${l ? `<span class="fs">${l.map(p => `${face(p)}<em class="sr">${esc(p.name)}</em>`).join('')}</span>` : SHARED()}</button></li>`; };
   const ul = l => `<ul class="pk">${l.map(line).join('')}</ul>`;
   if (find) { const l = all.filter(i => [i.name, i.cat, i.room && roomName(i.room), ...(forWho(i) || []).map(p => p.name)].join(' ').toLowerCase().includes(find)); return l.length ? ul(l) : `<p class="sum">${t('Intet hedder sådan endnu.', 'Nothing is called that yet.')}</p>`; }
@@ -617,7 +630,7 @@ function libList() {
   return keys.map(key => {
     const l = all.filter(i => mode === 'who' ? (w => key ? w?.some(p => p.id === key) : !w)(forWho(i)) : (mode === 'cat' ? i.cat : placeOf(i)) === key); if (!l.length) return '';
     const p = mode === 'who' && person(key);
-    return group(mode + ':' + key, mode === 'who' ? p ? face(p) : art('pack') : mode === 'cat' ? catPic(key) : roomPic(key), mode === 'who' ? p ? p.name : t('Fælles', 'Shared') : mode === 'cat' ? catName(key) : roomName(key), t(`${l.length} ting`, l.length === 1 ? '1 thing' : `${l.length} things`), ul(l));
+    return group(mode + ':' + key, mode === 'who' ? p ? face(p) : art('pack') : mode === 'cat' ? catPic(key) : roomPic(key), mode === 'who' ? p ? p.name : t('Fælles', 'Shared') : mode === 'cat' ? catName(key) : roomName(key), t(`${l.length} ting`, l.length === 1 ? '1 thing' : `${l.length} things`), sorted(l, all, mode, i => placeOf(i), ul));
   }).join('');
 }
 const useText = n => t(`Brug disse ${n.items.length} ting i stedet`, `Use these ${n.items.length} things instead`) + (n.mk.length ? t(`, og tilføj ${n.mk.map(p => p.name).join(' og ')}`, `, and add ${n.mk.map(p => p.name).join(' and ')}`) : '');
@@ -783,7 +796,7 @@ function drawSome() {
 function drawFamily() {
   const n = pasted.trim() ? readNote(pasted) : null, days = n && new Set(n.out.map(o => o.day));
   return `<div class="pad"><h2>${t('Hvem er med?', 'Who is in it?')}</h2><div class="fam">${people.map(p => `<button data-a="who" data-id="${p.id}">${face(p)}${esc(p.name)}</button>`).join('')}<button data-a="newwho"><span class="none">+</span>${t('Tilføj', 'Add')}</button></div></div>
-  <div class="pad"><h2>${t('Del med familien', 'Share with the family')}</h2>${cfg ? `<p>${FamAuth.mine(cfg.host) && FamAuth.email() ? t(`Logget ind som ${esc(FamAuth.email())}.`, `Signed in as ${esc(FamAuth.email())}.`) : FamAuth.mine(cfg.host) ? t('Alle inviterede med linket ser den samme plan og kan ændre i den.', 'Everyone invited who has the link sees the same plan and can change it.') : t('Alle med linket ser den samme plan og kan ændre i den. Ingen konto, intet login.', 'Everyone with the link sees the same plan and can change it. No account, no sign-in.')}</p><div class="row"><button class="btn" id="share">${t('Send linket', 'Send the link')}</button>${FamAuth.mine(cfg.host) ? FamAuth.email() ? `<button class="btn alt" id="gout">${t('Log ud', 'Sign out')}</button>` : `<button class="btn alt" id="gin">${t('Log ind med Google', 'Sign in with Google')}</button>` : ''}</div>` : `<p>${t('Planen ligger kun på denne enhed lige nu. Indsæt linket til Familiens indkøb, så deles planen med de samme telefoner.', 'The plan is only on this device for now. Paste the link to your family shopping list, and the plan is shared with the same phones.')}</p><input id="join" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${t('Familiens link', 'Family link')}" placeholder="https://…#…"><p id="jerr" role="alert" hidden style="color:var(--red);font-weight:600"></p><button class="btn" data-a="join">${t('Forbind', 'Connect')}</button>`}</div>
+  <div class="pad"><h2>${t('Del med familien', 'Share with the family')}</h2>${cfg ? `<p>${FamAuth.mine(cfg.host) ? t('Alle inviterede med linket ser den samme plan og kan ændre i den.', 'Everyone invited who has the link sees the same plan and can change it.') : t('Alle med linket ser den samme plan og kan ændre i den. Ingen konto, intet login.', 'Everyone with the link sees the same plan and can change it. No account, no sign-in.')}</p><div class="row"><button class="btn" id="share">${t('Send linket', 'Send the link')}</button></div>` : `<p>${t('Planen ligger kun på denne enhed lige nu. Indsæt linket til Familiens indkøb, så deles planen med de samme telefoner.', 'The plan is only on this device for now. Paste the link to your family shopping list, and the plan is shared with the same phones.')}</p><input id="join" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="${t('Familiens link', 'Family link')}" placeholder="https://…#…"><p id="jerr" role="alert" hidden style="color:var(--red);font-weight:600"></p><button class="btn" data-a="join">${t('Forbind', 'Connect')}</button>`}</div>
   <div class="pad"><h2>${t('Vores pakkeliste', 'Our packing list')}</h2><p>${lib.length ? t(`${lib.length} ting. Hver tur får sin egen liste fra dem.`, `${lib.length} things. Every trip gets its own list from these.`) : t('Hver tur får en liste efter, hvem der skal med, hvor længe og årstiden. Sæt jeres egen liste ind, eller ret i forslaget.', 'Every trip gets a list that fits who is going, for how long and the time of year. Paste your own list, or change the suggested one.')}</p><button class="btn alt" data-a="lib">${t('Ret listen', 'Edit the list')}</button></div>
   <div class="pad" id="paste"><h2>${t('Indsæt en note', 'Paste a note')}</h2><p>${t('En dag på sin egen linje og tingene under den. "H spin" bliver til spin for H.', 'A day on its own line, with the things under it. "H spin" becomes spin for H.')}</p><textarea id="ptext" aria-label="${t('Note', 'Note')}" placeholder="${t('I dag\nH spin\n29.12\nSkøjter\n30.12-1.1 Sommerhus', 'Today\nH spin\n29.12\nIce skating\n30.12-1.1 Cottage')}">${esc(pasted)}</textarea><button class="btn" data-a="import" id="imp"${n?.out.length || n?.tr.length ? '' : ' disabled hidden'}>${n ? impText(n, days) : ''}</button></div>
   <div class="pad"><h2>${t('Sprog', 'Language')}</h2><div class="seg" style="width:220px"><button data-a="lang" data-id="da" aria-pressed="${lang === 'da'}">Dansk</button><button data-a="lang" data-id="en" aria-pressed="${lang === 'en'}">English</button></div></div>`;
@@ -987,7 +1000,7 @@ const ACT = {
 let noClick = false;
 document.addEventListener('click', e => { if (noClick) { noClick = false; e.preventDefault(); return; } const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; if (ACT[b.dataset.a](b.dataset) !== 'keep') draw(); });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { if (b.dataset.v === 'add') $('opts').dataset.jump = 1; go(b.dataset.v); } });
-$('main').addEventListener('click', e => { const b = e.target.closest('#share, #gin, #gout'); if (b) b.id === 'share' ? shareFamily(b) : b.id === 'gin' ? FamAuth.signIn() : FamAuth.signOut(); });
+$('main').addEventListener('click', e => { const b = e.target.closest('#share'); if (b) shareFamily(b); });
 $('main').addEventListener('input', e => { if (e.target.id !== 'ptext') return; pasted = e.target.value; const n = readNote(pasted), b = $('imp'), ok = n.out.length + n.tr.length > 0; b.hidden = b.disabled = !ok; b.textContent = impText(n, new Set(n.out.map(o => o.day))); });
 $('q').addEventListener('input', () => { q = $('q').value; draw(); }); $('q').addEventListener('keydown', e => { if (e.key === 'Enter' && q.trim()) { e.preventDefault(); addTyped(); draw(); } });
 const dark = () => document.documentElement.style.colorScheme === 'dark';
@@ -1021,6 +1034,101 @@ db = makeDb(cfg);
 const live = (p, f) => db.collection(p).onSnapshot(s => { f(s.docs.map(d => [d.id, d.data()])); ready = true; later(); });
 live('base', a => lib = a.filter(([, v]) => v.name).map(([id, v]) => ({ id, ...v })).sort((x, y) => (x.at || 0) - (y.at || 0))); live('acts', a => acts = new Map(a.filter(([, v]) => v.name))); live('people', a => people = a.filter(([, v]) => v.name).map(([id, v]) => ({ id, ...v })).sort((x, y) => (x.at || 0) - (y.at || 0))); live('trips', a => trips = a.filter(([, v]) => okDay(v.from) && okDay(v.to)).map(([id, v]) => ({ id, ...v })).sort((x, y) => x.from.localeCompare(y.from)));
 draw();
+}
+
+// ---------- the profile button, top right in both apps: who you are, signing in and out, light or dark
+{
+const A = window.FamAuth, old = document.getElementById('theme'), KEY = 'fam.screen';
+const say = (da, en) => window.famT ? famT(da, en) : da;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const set = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// the screen name: what you typed, otherwise your first name
+const screen = () => { const m = get(), id = A.uid(); return (id ? m[id] : m['']) || A.first() || cap(A.email().split('@')[0]); };
+const COLS = ['#ffb84d', '#6bb8ea', '#ff8fae', '#8ccf6e', '#b397e0', '#ff8a6b', '#5cc4b4', '#ffe05e'];
+const colour = () => COLS[[...(A.email() || screen())].reduce((n, c) => n + c.charCodeAt(0), 0) % COLS.length];
+const MAN = '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="13" cy="8.500" r="5"/><path d="M4 23c1-5 4.500-7 9-7s8 2 9 7"/></svg>';
+const avatar = () => { const n = screen(); return n ? `<i class="av" style="background:${colour()}">${esc([...n][0].toUpperCase())}</i>` : MAN; };
+
+const css = document.createElement('style');
+css.textContent = `#theme{display:none!important}
+#me{width:48px;height:48px;display:grid;place-items:center;flex:none;align-self:start}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;line-height:1;color:#1c1a17}
+#prof{padding:0}.pf{display:grid;gap:18px;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.pfh{display:flex;align-items:center;gap:14px}.pfh .av{width:64px;height:64px;font-size:30px;flex:none}.pfh>div{flex:1;min-width:0;overflow-wrap:anywhere}.pfh h2{margin:0}.pfh p{margin:0;color:var(--soft)}
+#pfx{width:44px;height:44px;font-size:28px;line-height:1;flex:none;align-self:start;order:3}
+.pf label{display:grid;gap:6px;font-weight:600}.pf input{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);width:100%;font:inherit;font-size:16px}
+.pfa{display:grid;gap:10px;justify-items:start;border-top:1px solid var(--line);padding-top:16px}.pfa p{margin:0;overflow-wrap:anywhere}.pfa span{display:block;color:var(--soft)}
+.pft{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:600}
+.pfs{display:flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}.pfs button{min-width:84px;min-height:44px;font-weight:600}.pfs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}`;
+document.head.append(css);
+const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'me'; btn.style.margin = getComputedStyle(old).margin; old.after(btn);
+const dlg = document.createElement('dialog'); dlg.id = 'prof'; dlg.setAttribute('aria-labelledby', 'pfn'); document.body.append(dlg);
+
+const paintButton = () => { btn.innerHTML = avatar(); btn.setAttribute('aria-label', say('Profil', 'Profile') + (screen() ? `: ${screen()}` : '')); };
+const dark = () => document.documentElement.style.colorScheme === 'dark';
+const head = () => `<button type="button" id="pfx" data-p="close" aria-label="${say('Luk', 'Close')}">×</button>${avatar()}<div><h2 id="pfn">${esc(screen() || say('Profil', 'Profile'))}</h2>${A.name() ? `<p>${esc(A.name())}</p>` : ''}</div>`;
+function draw() {
+  paintButton(); if (!dlg.open) return;
+  const f = document.activeElement, id = dlg.contains(f) ? f.id || (f.dataset.p ? `p:${f.dataset.p}` : '') : '', typed = id === 'pfsn' ? f.value : null;
+  const account = !A.fam() ? '' : A.email()
+    ? `<div class="pfa"><p><span>${say('Logget ind med Google', 'Signed in with Google')}</span><strong>${esc(A.email())}</strong></p><button type="button" class="btn alt" data-p="out">${say('Log ud', 'Sign out')}</button></div>`
+    : `<div class="pfa"><p>${say('Du er ikke logget ind.', 'You are not signed in.')}</p><button type="button" class="btn" data-p="in">${say('Log ind med Google', 'Sign in with Google')}</button></div>`;
+  dlg.innerHTML = `<div class="pf"><div class="pfh">${head()}</div>
+    <label>${say('Skærmnavn', 'Screen name')}<input id="pfsn" maxlength="24" autocomplete="nickname" enterkeyhint="done" value="${esc(screen())}"></label>
+    ${account}
+    <div class="pft"><span>${say('Udseende', 'Appearance')}</span><div class="pfs"><button type="button" data-p="light" aria-pressed="${!dark()}">${say('Lyst', 'Light')}</button><button type="button" data-p="dark" aria-pressed="${dark()}">${say('Mørkt', 'Dark')}</button></div></div></div>`;
+  const back = id && dlg.querySelector(id.startsWith('p:') ? `[data-p="${id.slice(2)}"]` : '#' + id);
+  if (back) { if (typed !== null) back.value = typed; back.focus({ preventScroll: true }); }
+}
+
+// the screen name follows you to your other phone, and to the other app
+const at = () => { const f = A.fam(), id = A.uid(); return f && id ? { f, id, url: `https://${f.host}/families/${f.code}plan/profiles/${id}/screen.json` } : null; };
+async function push() {
+  const w = at(); if (!w) return; const v = get()[w.id] || null;
+  try { const r = await fetch(await A.url(w.url, w.f.host), { method: 'PUT', body: JSON.stringify(v) }); if (r.ok) { const m = get(); if ((m[w.id] || null) === v) { delete m['unsent:' + w.id]; set(m); } } } catch {}
+}
+async function pull() {
+  const w = at(); if (!w) return; if (get()['unsent:' + w.id]) return push();
+  try {
+    const r = await fetch(await A.url(w.url, w.f.host), { cache: 'no-store' }); if (!r.ok) return;
+    const v = await r.json(), m = get(); if (m['unsent:' + w.id]) return;
+    if (typeof v === 'string' && v) { m[w.id] = v.slice(0, 24); set(m); draw(); }
+  } catch {}
+}
+function rename(value) {
+  const m = get(), id = A.uid(), v = value.trim();
+  if (v) m[id] = v; else delete m[id];
+  if (id) m['unsent:' + id] = true;
+  set(m); push();
+}
+
+// nothing typed or tapped in here is for the app underneath
+for (const e of ['click', 'input', 'change', 'keydown']) dlg.addEventListener(e, v => v.stopPropagation());
+btn.addEventListener('click', () => { dlg.showModal(); draw(); pull(); });
+dlg.addEventListener('click', e => {
+  if (e.target === dlg) return dlg.close();
+  const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return;
+  if (p === 'close') dlg.close();
+  else if (p === 'in') A.signIn();
+  else if (p === 'out') A.signOut();
+  else if ((p === 'dark') !== dark()) { old.click(); draw(); }
+});
+// while typing, the heading and the letter follow along
+dlg.addEventListener('input', e => {
+  if (e.target.id !== 'pfsn') return;
+  const m = get(), id = A.uid(), v = e.target.value.trim(); if (v) m[id] = v; else delete m[id]; if (id) m['unsent:' + id] = true; set(m);
+  paintButton(); dlg.querySelector('.pfh').innerHTML = head();
+});
+dlg.addEventListener('change', e => { if (e.target.id === 'pfsn') { rename(e.target.value); draw(); } });
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pfsn') { e.preventDefault(); e.target.blur(); } });
+dlg.addEventListener('close', () => { if (get()['unsent:' + A.uid()]) push(); });
+
+let fetched = '';
+const once = () => { const w = at(); if (w && fetched !== w.id) { fetched = w.id; pull(); } draw(); };
+addEventListener('fam', once); addEventListener('conn', once);
+once();
 }
 </script>
 </body></html>

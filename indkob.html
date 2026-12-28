@@ -347,7 +347,7 @@ const GOODS = {
 {
 const KEY = 'AIzaSyAbXwh5oP3Ebrras1iFrBjbuuI2fJwQ81U', CLIENT = '550044653582-g2s9u240ibrdf6mjk2704lubkg5em1gf.apps.googleusercontent.com';
 const DB = 2634966937; // a fingerprint of the one database these belong to, so its address stays out of the file
-const AT = 'fam.auth', BACK = 'fam.back';
+const AT = 'fam.auth', BACK = 'fam.back', WHO = 'fam.who';
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const mine = host => { let h = 2166136261; for (const ch of String(host || '').split('.')[0]) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h === DB; };
@@ -358,8 +358,8 @@ let me = get(AT), busy = null, failed = false;
 const keep = r => {
   const token = r.idToken || r.id_token;
   if (!token) throw { status: 0 };
-  me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email };
-  set(AT, me);
+  me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email, uid: r.localId || r.user_id || me?.uid || claims(token).user_id };
+  set(AT, me); dispatchEvent(new CustomEvent('fam'));
 };
 async function ask(url, body, form) {
   const x = await fetch(url + '?key=' + KEY, { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? String(new URLSearchParams(body)) : JSON.stringify(body) });
@@ -373,9 +373,11 @@ async function ask(url, body, form) {
   if ((id || no) && q.has('state')) {
     const was = get(BACK); set(BACK, null);
     history.replaceState(history.state, '', location.pathname + location.search + (was?.hash || ''));
-    if (id && was && q.get('state') === was.state && claims(id).nonce === was.nonce)
+    if (id && was && q.get('state') === was.state && claims(id).nonce === was.nonce) {
+      const c = claims(id); set(WHO, { email: c.email, name: c.name, first: c.given_name });
       busy = ask('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp', { postBody: 'id_token=' + id + '&providerId=google.com', requestUri: location.origin + location.pathname, returnSecureToken: true })
         .then(keep).catch(() => { failed = true; }).finally(() => { busy = null; });
+    }
     else if (no !== 'access_denied') failed = true;
   }
 }
@@ -393,7 +395,7 @@ async function token() {
 
 function signIn() {
   const was = { hash: location.hash, state: rnd(), nonce: rnd() }; set(BACK, was);
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email profile', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
 }
 function signOut() { me = null; set(AT, null); location.reload(); }
 
@@ -414,15 +416,18 @@ function gate(show) {
   card.firstChild.textContent = text; card.lastChild.textContent = who ? say('Brug en anden konto', 'Use another account') : say('Log ind med Google', 'Sign in with Google');
   card.lastChild.onclick = signIn;
 }
-let host = '';
+let host = '', code = '';
+// what Google told us about the person who is signed in
+const who = () => { const w = get(WHO); return me && w?.email === me.email ? w : {}; };
 const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy === 403);
 addEventListener('conn', e => { if (e.detail) gate(false); else if (refused()) gate(true); });
 
 window.FamAuth = {
   mine, signIn, signOut, refused, email: () => me?.email || '',
+  uid: () => me?.uid || '', name: () => who().name || '', first: () => who().first || '', fam: () => host ? { host, code } : null,
   expire() { if (me) me.until = 0; },
   // the address to ask the database at, with the pass added when there is one
-  async url(u, h) { if (!mine(h)) return u; host = h; const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
+  async url(u, h) { if (!mine(h)) return u; host = h; code = (/\/families\/([^/.?]+)/.exec(u)?.[1] || '').replace(/plan$/, ''); const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
 };
 }
 </script>
@@ -781,7 +786,7 @@ function drawStore() {
   if (sub === 'pics') return seg + drawPics();
   return seg + `<div class="row">${stores.map(s => `<button class="chip" data-a="usestore" data-id="${esc(s.id)}" data-f="st-${esc(s.id)}" aria-pressed="${s.id === store()?.id}">${esc(s.name)}</button>`).join('')}</div><form class="tx" id="nsf"><input id="ns" data-f="ns" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="${t('Navn på ny butik', 'Name of new store')}" placeholder="${t('Ny butik, fx Føtex', 'New store, e.g. Føtex')}"><button class="btn" type="submit">${t('Tilføj', 'Add')}</button></form><p>${t('Sæt hylderne i den rækkefølge, I møder dem. Listen følger ruten.', 'Put the shelves in the order you reach them. The list follows this route.')}</p></div>
   <div class="end">${t('Indgang', 'Entrance')}</div><ol class="route" id="route">${o.map((d, n) => `<li class="d-${d}" data-d="${d}"><span class="grip" aria-hidden="true"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></span>${art(face[d])}<b>${L(DEPS[d])}</b><button data-a="mv" data-id="${d}" data-n="-1" data-f="u-${d}" aria-label="${L(DEPS[d])} ${t('op', 'up')}" ${n ? '' : 'disabled'}>${arrow('M3 12l6-6 6 6')}</button><button data-a="mv" data-id="${d}" data-n="1" data-f="d-${d}" aria-label="${L(DEPS[d])} ${t('ned', 'down')}" ${n < o.length - 1 ? '' : 'disabled'}>${arrow('M3 6l6 6 6-6')}</button></li>`).join('')}</ol><div class="end">${t('Kassen', 'Checkout')}</div>
-  <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button>${window.FamAuth && FamAuth.mine(window.famHost) ? FamAuth.email() ? `<button class="btn alt" data-a="gout">${t('Log ud', 'Sign out')} (${FamAuth.email().replace(/[<&"]/g, '')})</button>` : `<button class="btn alt" data-a="gin">${t('Log ind med Google', 'Sign in with Google')}</button>` : ''}<button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
+  <div class="pad" style="padding-top:18px"><div class="row">${store() ? `<button class="btn alt" data-a="editstore">${t('Omdøb eller slet butikken', 'Rename or delete this store')}</button>` : ''}<button class="btn" data-a="share">${t('Del med familien', 'Share with the family')}</button><button class="btn alt" data-a="lang">${t('Switch to English', 'Skift til dansk')}</button></div></div>`;
 }
 let drag = null, ACT_B;
 function draw() {
@@ -1055,8 +1060,6 @@ const ACT = {
   },
   mv(d) { const o = order(), i = o.indexOf(d.id), j = i + +d.n; if (j < 0 || j >= o.length) return; o.splice(j, 0, o.splice(i, 1)[0]); setOrder(o); },
   share: () => window.shareFamily(document.querySelector('[data-a=share]')),
-  gin: () => FamAuth.signIn(),
-  gout: () => FamAuth.signOut(),
   lang() { lang = lang === 'da' ? 'en' : 'da'; mem.set('lang', lang); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; (ACT[b.dataset.a] || ACT_B[b.dataset.a])(b.dataset); draw(); });
@@ -1089,6 +1092,102 @@ const boot = d => { d = d || {}; if (['list', 'add', 'store'].includes(d.view)) 
 addEventListener('conn', e => { late = !e.detail; draw(); });
 addEventListener('unsaved', () => say(t('Det blev ikke gemt. Prøv igen om lidt.', 'That was not saved. Try again in a moment.')));
 if (!window.SETUP) boot();
+}
+</script>
+<script>
+// ---------- the profile button, top right in both apps: who you are, signing in and out, light or dark
+{
+const A = window.FamAuth, old = document.getElementById('theme'), KEY = 'fam.screen';
+const say = (da, en) => window.famT ? famT(da, en) : da;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const set = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// the screen name: what you typed, otherwise your first name
+const screen = () => { const m = get(), id = A.uid(); return (id ? m[id] : m['']) || A.first() || cap(A.email().split('@')[0]); };
+const COLS = ['#ffb84d', '#6bb8ea', '#ff8fae', '#8ccf6e', '#b397e0', '#ff8a6b', '#5cc4b4', '#ffe05e'];
+const colour = () => COLS[[...(A.email() || screen())].reduce((n, c) => n + c.charCodeAt(0), 0) % COLS.length];
+const MAN = '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="13" cy="8.500" r="5"/><path d="M4 23c1-5 4.500-7 9-7s8 2 9 7"/></svg>';
+const avatar = () => { const n = screen(); return n ? `<i class="av" style="background:${colour()}">${esc([...n][0].toUpperCase())}</i>` : MAN; };
+
+const css = document.createElement('style');
+css.textContent = `#theme{display:none!important}
+#me{width:48px;height:48px;display:grid;place-items:center;flex:none;align-self:start}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;line-height:1;color:#1c1a17}
+#prof{padding:0}.pf{display:grid;gap:18px;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.pfh{display:flex;align-items:center;gap:14px}.pfh .av{width:64px;height:64px;font-size:30px;flex:none}.pfh>div{flex:1;min-width:0;overflow-wrap:anywhere}.pfh h2{margin:0}.pfh p{margin:0;color:var(--soft)}
+#pfx{width:44px;height:44px;font-size:28px;line-height:1;flex:none;align-self:start;order:3}
+.pf label{display:grid;gap:6px;font-weight:600}.pf input{height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);width:100%;font:inherit;font-size:16px}
+.pfa{display:grid;gap:10px;justify-items:start;border-top:1px solid var(--line);padding-top:16px}.pfa p{margin:0;overflow-wrap:anywhere}.pfa span{display:block;color:var(--soft)}
+.pft{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:600}
+.pfs{display:flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden}.pfs button{min-width:84px;min-height:44px;font-weight:600}.pfs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}`;
+document.head.append(css);
+const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'me'; btn.style.margin = getComputedStyle(old).margin; old.after(btn);
+const dlg = document.createElement('dialog'); dlg.id = 'prof'; dlg.setAttribute('aria-labelledby', 'pfn'); document.body.append(dlg);
+
+const paintButton = () => { btn.innerHTML = avatar(); btn.setAttribute('aria-label', say('Profil', 'Profile') + (screen() ? `: ${screen()}` : '')); };
+const dark = () => document.documentElement.style.colorScheme === 'dark';
+const head = () => `<button type="button" id="pfx" data-p="close" aria-label="${say('Luk', 'Close')}">×</button>${avatar()}<div><h2 id="pfn">${esc(screen() || say('Profil', 'Profile'))}</h2>${A.name() ? `<p>${esc(A.name())}</p>` : ''}</div>`;
+function draw() {
+  paintButton(); if (!dlg.open) return;
+  const f = document.activeElement, id = dlg.contains(f) ? f.id || (f.dataset.p ? `p:${f.dataset.p}` : '') : '', typed = id === 'pfsn' ? f.value : null;
+  const account = !A.fam() ? '' : A.email()
+    ? `<div class="pfa"><p><span>${say('Logget ind med Google', 'Signed in with Google')}</span><strong>${esc(A.email())}</strong></p><button type="button" class="btn alt" data-p="out">${say('Log ud', 'Sign out')}</button></div>`
+    : `<div class="pfa"><p>${say('Du er ikke logget ind.', 'You are not signed in.')}</p><button type="button" class="btn" data-p="in">${say('Log ind med Google', 'Sign in with Google')}</button></div>`;
+  dlg.innerHTML = `<div class="pf"><div class="pfh">${head()}</div>
+    <label>${say('Skærmnavn', 'Screen name')}<input id="pfsn" maxlength="24" autocomplete="nickname" enterkeyhint="done" value="${esc(screen())}"></label>
+    ${account}
+    <div class="pft"><span>${say('Udseende', 'Appearance')}</span><div class="pfs"><button type="button" data-p="light" aria-pressed="${!dark()}">${say('Lyst', 'Light')}</button><button type="button" data-p="dark" aria-pressed="${dark()}">${say('Mørkt', 'Dark')}</button></div></div></div>`;
+  const back = id && dlg.querySelector(id.startsWith('p:') ? `[data-p="${id.slice(2)}"]` : '#' + id);
+  if (back) { if (typed !== null) back.value = typed; back.focus({ preventScroll: true }); }
+}
+
+// the screen name follows you to your other phone, and to the other app
+const at = () => { const f = A.fam(), id = A.uid(); return f && id ? { f, id, url: `https://${f.host}/families/${f.code}plan/profiles/${id}/screen.json` } : null; };
+async function push() {
+  const w = at(); if (!w) return; const v = get()[w.id] || null;
+  try { const r = await fetch(await A.url(w.url, w.f.host), { method: 'PUT', body: JSON.stringify(v) }); if (r.ok) { const m = get(); if ((m[w.id] || null) === v) { delete m['unsent:' + w.id]; set(m); } } } catch {}
+}
+async function pull() {
+  const w = at(); if (!w) return; if (get()['unsent:' + w.id]) return push();
+  try {
+    const r = await fetch(await A.url(w.url, w.f.host), { cache: 'no-store' }); if (!r.ok) return;
+    const v = await r.json(), m = get(); if (m['unsent:' + w.id]) return;
+    if (typeof v === 'string' && v) { m[w.id] = v.slice(0, 24); set(m); draw(); }
+  } catch {}
+}
+function rename(value) {
+  const m = get(), id = A.uid(), v = value.trim();
+  if (v) m[id] = v; else delete m[id];
+  if (id) m['unsent:' + id] = true;
+  set(m); push();
+}
+
+// nothing typed or tapped in here is for the app underneath
+for (const e of ['click', 'input', 'change', 'keydown']) dlg.addEventListener(e, v => v.stopPropagation());
+btn.addEventListener('click', () => { dlg.showModal(); draw(); pull(); });
+dlg.addEventListener('click', e => {
+  if (e.target === dlg) return dlg.close();
+  const p = e.target.closest('[data-p]')?.dataset.p; if (!p) return;
+  if (p === 'close') dlg.close();
+  else if (p === 'in') A.signIn();
+  else if (p === 'out') A.signOut();
+  else if ((p === 'dark') !== dark()) { old.click(); draw(); }
+});
+// while typing, the heading and the letter follow along
+dlg.addEventListener('input', e => {
+  if (e.target.id !== 'pfsn') return;
+  const m = get(), id = A.uid(), v = e.target.value.trim(); if (v) m[id] = v; else delete m[id]; if (id) m['unsent:' + id] = true; set(m);
+  paintButton(); dlg.querySelector('.pfh').innerHTML = head();
+});
+dlg.addEventListener('change', e => { if (e.target.id === 'pfsn') { rename(e.target.value); draw(); } });
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pfsn') { e.preventDefault(); e.target.blur(); } });
+dlg.addEventListener('close', () => { if (get()['unsent:' + A.uid()]) push(); });
+
+let fetched = '';
+const once = () => { const w = at(); if (w && fetched !== w.id) { fetched = w.id; pull(); } draw(); };
+addEventListener('fam', once); addEventListener('conn', once);
+once();
 }
 </script>
 </body></html>
