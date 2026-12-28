@@ -224,7 +224,7 @@ ART.shop="<path d=\"M14 30C14 2 50 2 50 30\" fill=\"none\" stroke=\"#8f2a1a\" st
 {
 const KEY = 'AIzaSyAbXwh5oP3Ebrras1iFrBjbuuI2fJwQ81U', CLIENT = '550044653582-g2s9u240ibrdf6mjk2704lubkg5em1gf.apps.googleusercontent.com';
 const DB = 2634966937; // a fingerprint of the one database these belong to, so its address stays out of the file
-const AT = 'fam.auth', BACK = 'fam.back', WHO = 'fam.who';
+const AT = 'fam.auth', BACK = 'fam.back', WHO = 'fam.who', GONE = 'fam.wipe';
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const mine = host => { let h = 2166136261; for (const ch of String(host || '').split('.')[0]) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h === DB; };
@@ -232,11 +232,18 @@ const claims = jwt => { try { return JSON.parse(atob(jwt.split('.')[1].replace(/
 const rnd = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
 let me = get(AT), busy = null, failed = false;
 
+// signing out also takes the family's things off this phone. The family link, language and theme stay
+function wipe() {
+  try { for (const k of Object.keys(localStorage)) if (/^(plan|indkob)\.(tree|out)\.(?!local$)/.test(k) || k === WHO || k === 'fam.screen') localStorage.removeItem(k); } catch {}
+}
+// once more on the next visit, in case something was still being written while you signed out
+if (!me && get(GONE)) wipe();
+
 const keep = r => {
   const token = r.idToken || r.id_token;
   if (!token) throw { status: 0 };
   me = { token, refresh: r.refreshToken || r.refresh_token, until: Date.now() + (+(r.expiresIn || r.expires_in) || 3600) * 1000, email: r.email || me?.email || claims(token).email, uid: r.localId || r.user_id || me?.uid || claims(token).user_id };
-  set(AT, me); dispatchEvent(new CustomEvent('fam'));
+  set(AT, me); set(GONE, null); dispatchEvent(new CustomEvent('fam'));
 };
 async function ask(url, body, form) {
   const x = await fetch(url + '?key=' + KEY, { method: 'POST', headers: { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? String(new URLSearchParams(body)) : JSON.stringify(body) });
@@ -274,7 +281,18 @@ function signIn() {
   const was = { hash: location.hash, state: rnd(), nonce: rnd() }; set(BACK, was);
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email profile', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
 }
-function signOut() { me = null; set(AT, null); set('fam.ok', null); paint(); location.reload(); }
+// changes made on this phone that the database has not had yet
+const unsent = app => { try { return Object.keys(localStorage).some(k => k.startsWith(app + '.out.') && get(k)?.length); } catch { return false; } };
+let leaving = false;
+async function signOut() {
+  if (leaving) return; leaving = true;
+  // give something changed a moment ago the time to be saved
+  const name = () => Object.keys(get('fam.screen') || {}).some(k => k.startsWith('unsent:'));
+  for (let i = 0; i < 20 && (unsent('plan') || unsent('indkob') || name()); i++) await new Promise(done => setTimeout(done, 100));
+  const lost = [unsent('plan') && say('planen', 'the plan'), unsent('indkob') && say('indkøbslisten', 'the shopping list')].filter(Boolean).join(say(' og ', ' and '));
+  if (lost && !confirm(say(`Nogle ændringer i ${lost} er ikke gemt endnu. Åbn appen med internet, så bliver de gemt.\n\nVil du logge ud nu og miste dem?`, `Some changes in ${lost} are not saved yet. Open the app with a connection and they will be.\n\nSign out now and lose them?`))) { leaving = false; return; }
+  set(GONE, 1); me = null; set(AT, null); set('fam.ok', null); wipe(); paint(); location.reload();
+}
 
 // ---------- the green page: nothing of the app is shown until you are signed in
 let host = '', code = '';
