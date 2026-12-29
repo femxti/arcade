@@ -433,10 +433,11 @@ let page, shown, ready = false, seen = false, denied = false, offline = false;
 const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy === 403);
 // '' is the app itself. A new sign-in waits here until the database has answered for it
 const state = () => !me ? (busy ? 'wait' : 'out') : denied ? 'denied' : seen || get(OK) === me.email || (ready && !host) ? '' : 'wait';
-const logo = () => {
-  if (!document.querySelector('[data-v=days]')) return `<svg viewBox="0 0 64 64">${ART.basket}</svg>`;
-  return `<svg viewBox="0 0 90 90"><clipPath id="fgc"><rect width="90" height="90" rx="20"/></clipPath><g clip-path="url(#fgc)"><path fill="#ffe684" d="M0 0h90v32H0z"/><path fill="#ffb9ae" d="M0 32h90v30H0z"/><path fill="#b3d8f2" d="M0 62h90v28H0z"/></g><g transform="translate(9 9) scale(1.12)">${ART.skate}</g></svg>`;
-};
+// a padlock in the same flat style as the other pictures, the same in both apps
+const LOCK = '<svg viewBox="0 0 90 90" aria-hidden="true"><clipPath id="fgc"><rect width="90" height="90" rx="20"/></clipPath><g clip-path="url(#fgc)"><path fill="#ffe684" d="M0 0h90v32H0z"/><path fill="#ffb9ae" d="M0 32h90v30H0z"/><path fill="#b3d8f2" d="M0 62h90v28H0z"/></g>'
+  + '<path d="M31 45V30a14 14 0 0 1 28 0v15" fill="none" stroke="#3a4a5c" stroke-width="8"/>'
+  + '<rect x="21" y="40" width="48" height="37" rx="8" fill="#f5a623"/><path d="M55 40h6a8 8 0 0 1 8 8v21a8 8 0 0 1-8 8h-6z" fill="#1c1a17" opacity=".14"/>'
+  + '<circle cx="45" cy="55" r="5.500" fill="#1c1a17"/><path d="M42.500 57h5l2 11h-9z" fill="#1c1a17"/></svg>';
 function paint() {
   const s = state(); root.classList.toggle('famlock', !!s);
   if (!s) { page?.remove(); page = shown = null; return; }
@@ -450,7 +451,7 @@ function paint() {
   const act = s === 'denied' ? say('Brug en anden konto', 'Use another account') : s === 'out' ? say('Log ind med Google', 'Sign in with Google') : offline ? say('Prøv igen', 'Try again') : '';
   if (shown === s + text + act) return; shown = s + text + act;
   if (!page) { page = document.createElement('div'); page.id = 'famgate'; document.body.append(page); }
-  page.innerHTML = `<div>${logo()}<h1>${planner ? say('Familiens plan', 'Family plan') : say('Familiens indkøb', 'Family shopping')}</h1><p role="status"></p>${act ? '<button type="button"></button>' : ''}</div>`;
+  page.innerHTML = `<div>${LOCK}<h1>${planner ? say('Familiens plan', 'Family plan') : say('Familiens indkøb', 'Family shopping')}</h1><p role="status"></p>${act ? '<button type="button"></button>' : ''}</div>`;
   page.querySelector('p').textContent = text;
   const b = page.querySelector('button'); if (b) { b.textContent = act; b.onclick = s === 'wait' ? () => location.reload() : signIn; }
 }
