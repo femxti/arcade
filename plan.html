@@ -98,6 +98,12 @@ dialog .days,dialog .ppl{margin-inline:-16px;padding-block:0}
 .addrow{display:flex;gap:8px;padding:6px 0 14px}.addrow input{flex:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 dialog textarea{width:100%;min-height:130px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-weight:400}.hd h2{flex:1}.fld small{font-weight:400;color:var(--soft)}
 .day.trip .dh{padding-left:11px!important}
+#wx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:-6px}#wx:empty{display:none}.wxp{margin:0;color:var(--soft)}
+.wx{list-style:none;margin:0 -16px;padding:2px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.wx li{flex:1 0 84px;max-width:118px;display:grid;justify-items:center;align-content:start;padding:16px 4px 18px;border:2px solid var(--line);border-radius:999px;text-align:center;line-height:1.3}
+.wx b{font-size:22px;font-weight:800}.wx .lo{font-size:19px;font-weight:600;color:var(--soft)}.wx .pc{font-size:17px}.wx .d{margin-top:10px;font-size:17px}.wx .dd{font-size:15px;color:var(--soft)}
+.sky{width:46px;height:46px;margin:8px 0 4px;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}.sky .cl{stroke:var(--soft);fill:var(--bg)}.sky .ln2{stroke:var(--soft)}.sky .sn{stroke:light-dark(#d98300,#ffc14d)}.sky .dr,.sky .fl{fill:light-dark(#2459c9,#6ea0f5)}.sky .bo{fill:light-dark(#d98300,#ffc14d)}
+.src{justify-self:start;font-size:13px;color:var(--soft)}
 </style>
 <script>try{document.documentElement.style.colorScheme=JSON.parse(localStorage.getItem('plan.theme'))==='dark'?'dark':'light'}catch{document.documentElement.style.colorScheme='light'}</script>
 <style>html.famlock,html.famlock body{background:#a9d977!important;overflow:hidden!important}html.famlock body>:not(#famgate){display:none!important}
@@ -535,7 +541,8 @@ const forWho = i => {
 // one a day; clothes also get the children's spares
 const amount = (i, p, n) => !i.day ? 0 : n + (p && (!i.cat || /cloth|tøj/i.test(i.cat)) ? kidOf(p) : 0);
 const placeOf = (i, p) => i.room === 'own' ? p && (kidOf(p) || i.for === p.id) ? 'p:' + p.id : 'bed' : !i.room || /^(other|andet)$/i.test(i.room) ? 'other' : i.room;
-// the list for one trip: a row for each thing and person. Changes made on the trip (edit, pack, not, got) never touch the master list
+// the list for one trip: a row for each thing and person. What is added, removed or ticked on the trip (pack, not, got) never touches
+// the master list. Older trips may still carry changes to a thing (edit), which keep counting
 function rows(x) {
   const g = going(x), w = clim(x), n = nights(x), out = [];
   const lay = (id, i, was) => {
@@ -614,6 +621,79 @@ function readTable(text) {
 const readAny = text => readTable(text) || readList(text);
 const saveLib = l => db.doc('base').set(Object.fromEntries(l.map(({ id, ...v }) => [id, clean(v)])));
 
+// ---------- the weather where a trip goes. It comes from open-meteo.com, which is sent the place and nothing else
+const GEO = 'https://geocoding-api.open-meteo.com/v1/search', FORE = 'https://api.open-meteo.com/v1/forecast';
+const REACH = 15; // the forecast looks this many days past today
+const casts = new Map(); // 'lat,lon' -> { at, days, failed, busy }. Kept in memory only
+let shownWx = '', looks = 0;
+const spotOf = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) ? `${p.lat},${p.lon}` : '';
+function fetchCast(p) {
+  const k = spotOf(p), c = casts.get(k) || {};
+  if (c.busy || Date.now() - c.at < (c.failed ? 30e3 : 36e5)) return;
+  casts.set(k, { ...c, busy: true });
+  fetch(`${FORE}?latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=${REACH + 1}`)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(({ daily: d }) => casts.set(k, { at: Date.now(), days: Object.fromEntries(d.time.map((day, i) => [day, { code: d.weather_code[i], hi: d.temperature_2m_max[i], lo: d.temperature_2m_min[i], rain: d.precipitation_probability_max[i] }]).filter(([, v]) => v.code != null && v.hi != null && v.lo != null)) }))
+    .catch(() => casts.set(k, { days: c.days, at: Date.now(), failed: true }))
+    .finally(paintWx);
+}
+// the weather codes, in eight kinds with a picture each
+const skyOf = c => c === 0 ? 'sun' : c <= 2 ? 'part' : c === 3 ? 'cloud' : c < 50 ? 'fog' : c < 60 ? 'drizzle' : c < 70 ? 'rain' : c < 80 ? 'snow' : c < 83 ? 'rain' : c < 90 ? 'snow' : 'storm';
+const SKY = { sun: ['Sol', 'Sunny'], part: ['Let skyet', 'Partly cloudy'], cloud: ['Skyet', 'Cloudy'], fog: ['Tåge', 'Fog'], drizzle: ['Støvregn', 'Drizzle'], rain: ['Regn', 'Rain'], snow: ['Sne', 'Snow'], storm: ['Torden', 'Thunder'] };
+function skyPic(kind) {
+  const cloud = y => `<path class="cl" transform="translate(0 ${y})" d="M14 29c-5 0-8-3-8-7s3.500-7 8-6.500C15.500 10 19.500 7 25 7c6 0 10.500 4 11 10 4 0 6 3 6 6s-2.500 6-7 6z"/>`;
+  const sun = (x, y, r) => `<g class="sn"><circle cx="${x}" cy="${y}" r="${r}"/><path d="${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `M${(x + c * (r + 3.500)).toFixed(1)} ${(y + s * (r + 3.500)).toFixed(1)}L${(x + c * (r + 6)).toFixed(1)} ${(y + s * (r + 6)).toFixed(1)}`; }).join('')}"/></g>`;
+  const drop = x => `<path class="dr" d="M${x} 32c2.500 3.200 4 5.300 4 7.300a4 4 0 0 1-8 0c0-2 1.500-4.100 4-7.300z"/>`;
+  const body = { sun: () => sun(24, 24, 9), part: () => sun(31, 15, 7) + cloud(9), cloud: () => cloud(6), fog: () => cloud(0) + '<path class="ln2" d="M10 35h28M14 42h24"/>',
+    drizzle: () => cloud(0) + drop(24), rain: () => cloud(0) + drop(18) + drop(31), snow: () => cloud(0) + '<g class="fl"><circle cx="16" cy="36" r="2.600"/><circle cx="25" cy="42" r="2.600"/><circle cx="33" cy="35" r="2.600"/></g>',
+    storm: () => cloud(0) + '<path class="bo" d="M24 30l-6 9h5l-2 7 9-11h-5l3-5z"/>' }[kind]();
+  return `<svg class="sky" viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+}
+const deg = n => `${Math.round(n) || 0}°`;
+const placeName = (p, more) => [p.name, more && p.area !== p.name ? p.area : '', p.country].filter(Boolean).join(', ');
+function wxHtml(x) {
+  const look = sheet.look || {}, p = x.place;
+  if (look.busy) return `<p class="sum">${t('Leder efter stedet …', 'Looking for the place …')}</p>`;
+  if (look.none) return `<p class="sum">${esc(t(`Fandt ikke "${look.none}". Prøv en by i nærheden.`, `Could not find "${look.none}". Try a town nearby.`))}</p>`;
+  if (look.failed) return `<p class="sum">${t('Stedet kan ikke slås op lige nu.', 'The place cannot be looked up right now.')}</p><div class="row"><button type="button" class="chip" data-a="wlook">${t('Prøv igen', 'Try again')}</button></div>`;
+  if (!spotOf(p)) return '';
+  // more than one place by that name: the others are a tap away
+  const others = look.alts?.length > 1 ? `<div class="row">${look.alts.map((v, i) => `<button type="button" class="chip" data-a="wpick" data-id="${i}" aria-pressed="${spotOf(v) === spotOf(p)}">${esc(placeName(v, true))}</button>`).join('')}</div>` : `<p class="wxp">${esc(placeName(p))}</p>`;
+  const from = x.from > today ? x.from : today; if (from > x.to) return others;
+  if (gap(today, from) > REACH) return others + `<p class="sum">${t(`Vejrudsigten kan ses fra ${dm(plus(from, -REACH))}.`, `The forecast shows from ${dm(plus(from, -REACH))}.`)}</p>`;
+  fetchCast(p);
+  const c = casts.get(spotOf(p)), days = [];
+  for (let d = from; d <= x.to && gap(today, d) <= REACH; d = plus(d, 1)) if (c?.days?.[d]) days.push(d);
+  if (!days.length) return others + (c?.failed ? `<p class="sum">${t('Vejret kan ikke hentes lige nu.', 'The weather cannot be fetched right now.')}</p><div class="row"><button type="button" class="chip" data-a="wretry">${t('Prøv igen', 'Try again')}</button></div>` : `<p class="sum">${c?.days && !c.busy ? t('Vejrudsigten for de dage er ikke klar endnu.', 'The forecast for those days is not ready yet.') : t('Henter vejret …', 'Getting the weather …')}</p>`);
+  const card = d => { const w = c.days[d], kind = skyOf(w.code); return `<li><span class="sr">${L(SKY[kind])}</span><b>${deg(w.hi)}</b><span class="lo">${deg(w.lo)}</span>${skyPic(kind)}<span class="pc">${w.rain == null ? '&nbsp;' : `<span class="sr">${t('Risiko for nedbør', 'Chance of rain or snow')} </span>${t(`${w.rain} %`, `${w.rain}%`)}`}</span><span class="d">${d === today ? t('I dag', 'Today') : wd(d, 'short')}</span><span class="dd">${dm(d)}</span></li>`; };
+  return others + `<ul class="wx">${days.map(card).join('')}</ul>${days.at(-1) < x.to ? `<p class="sum">${t('Resten af dagene kommer senere.', 'The other days come later.')}</p>` : ''}<a class="src" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">${t('Vejrdata fra Open-Meteo.com', 'Weather data by Open-Meteo.com')}</a>`;
+}
+function paintWx() {
+  const e = $('wx'); if (!e || sheet?.t !== 'trip') return; const x = trips.find(x => x.id === sheet.id); if (!x) return;
+  const h = wxHtml(x); if (h === shownWx) return;
+  const f = document.activeElement, sel = e.contains(f) && f.dataset.a ? `[data-a="${f.dataset.a}"]${f.dataset.id ? `[data-id="${f.dataset.id}"]` : ''}` : null, at = e.querySelector('.wx')?.scrollLeft || 0;
+  e.innerHTML = shownWx = h; const row = e.querySelector('.wx'); if (row) row.scrollLeft = at; if (sel) e.querySelector(sel)?.focus({ preventScroll: true });
+}
+// finds the place that was typed, keeps it on the trip, and offers others by the same name
+async function lookUp(text) {
+  const s = sheet, id = s.id, turn = ++looks, [name, ...rest] = text.split(',').map(v => v.trim()), hint = rest.join(' ').toLowerCase();
+  s.dest = text;
+  if (!name) { s.look = null; db.doc(`trips/${id}/place`).delete(); paintWx(); return; }
+  s.look = { busy: true }; setTimeout(paintWx, 350); // not at once: the tap that ended the typing must land first
+  try {
+    const r = await fetch(`${GEO}?count=10&language=${lang}&format=json&name=${encodeURIComponent(name)}`); if (!r.ok) throw 0;
+    let l = (await r.json()).results || [];
+    const towns = l.filter(v => /^(PPL|ISL|ADM|PCL|RGN)/.test(v.feature_code)); if (towns.length) l = towns; // not airports and dams
+    const near_ = l.filter(v => `${v.country} ${v.admin1} ${v.country_code}`.toLowerCase().includes(hint)); if (hint && near_.length) l = near_;
+    if (turn !== looks) return;
+    const found = l.slice(0, 4).map(v => ({ name: v.name, area: v.admin1 || '', country: v.country || '', lat: +v.latitude.toFixed(2), lon: +v.longitude.toFixed(2) }));
+    s.look = found.length ? { alts: found } : { none: name };
+    if (found.length) db.doc('trips/' + id).update({ place: found[0] });
+  } catch { if (turn !== looks) return; s.look = { failed: true }; }
+  paintWx();
+}
+addEventListener('online', () => { for (const [k, c] of casts) if (c.failed) casts.delete(k); paintWx(); });
+
 // ---------- drawing the lists
 const ROOMS = { base: ['Kælder', 'Basement', 'tools'], kit: ['Køkken', 'Kitchen', 'oven'], bath: ['Badeværelse', 'Bathroom', 'bath'], bed: ['Soveværelse', 'Bedroom', 'bed'], other: ['Andet', 'Other', 'pack'], own: ['Tøj, i hvert sit værelse', 'Clothes, in each room', 'bed'] };
 const theirs = n => t(/[sxz]$/i.test(n) ? `${n}' værelse` : `${n}s værelse`, `${n}'s room`);
@@ -645,7 +725,7 @@ function tripLine(l, mode) {
   const i = l[0], all = l.every(r => r.done), some = l.some(r => r.done), ps = l.filter(r => r.p), same = l.every(r => r.n === i.n);
   const meta = mode === 'who' || i.p ? '' : t('Fælles', 'Shared');
   const who = mode === 'who' || !ps.length ? '' : ps.length === 1 ? `${face(i.p)}<em class="sr">${esc(i.p.name)}</em>` : `<span class="ps">${ps.map(r => `<button type="button" class="pt" data-a="one" data-id="${esc(r.key)}" aria-pressed="${r.done}" aria-label="${esc(r.name)}, ${esc(r.p.name)}" style="--p:${colOf(r.p)}"><i>${esc(r.p.name[0].toUpperCase())}</i>${same ? '' : `× ${r.n}`}</button>`).join('')}</span>`;
-  return `<li class="${all ? 'done' : ''}"><div class="ln"><label class="tg"><input type="checkbox" data-keys="${esc(l.map(r => r.key).join(','))}"${all ? ' checked' : some ? ' data-some="1"' : ''}><span>${esc(i.name)}${same && i.n ? ` <b>× ${i.n}</b>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span></label>${who}</div><button type="button" class="more" data-a="iopen" data-id="${esc(i.id)}" aria-label="${t('Ret', 'Edit')} ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></li>`;
+  return `<li class="${all ? 'done' : ''}"><div class="ln"><label class="tg"><input type="checkbox" data-keys="${esc(l.map(r => r.key).join(','))}"${all ? ' checked' : some ? ' data-some="1"' : ''}><span>${esc(i.name)}${same && i.n ? ` <b>× ${i.n}</b>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span></label>${who}</div><button type="button" class="more" data-a="idrop" data-id="${esc(mode === 'who' ? i.key : i.id)}" aria-label="${t('Fjern', 'Remove')} ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></li>`;
 }
 const oneLine = l => [...l.reduce((m, r) => m.set(r.id, [...(m.get(r.id) || []), r]), new Map()).values()];
 function tripList(x) {
@@ -699,22 +779,19 @@ function addItem(key, name) {
   const i = $('plist').querySelector(`[data-add="${key}"]`); if (i) { i.value = ''; i.focus(); }
 }
 
-// ---------- one thing, all its details. From the family list it changes the list; from a trip only that trip
+// ---------- one thing, all its details: changed in the family list only. A trip can get a new thing, with a name and who needs it
 function openItem(id, tid, name) {
-  const back = sheet, x = tid && trips.find(x => x.id === tid); back.y = $('dlg').scrollTop;
-  const src = !id ? { name: name || '', who: 'shared' } : x?.pack?.[id] || { ...stock().find(i => i.id === id), ...x?.edit?.[id] };
-  if (!src.name && id) return;
+  const back = sheet; back.y = $('dlg').scrollTop;
+  const src = !id ? { name: name || '', who: 'shared' } : stock().find(i => i.id === id);
+  if (!src) return;
   open({ t: 'item', id, tid, draft: plain(src), isNew: !id, back, focus: !id });
 }
 function goBack() { const b = sheet.back; sheet = b; wipe(); paint(); $('dlg').scrollTop = b.y || 0; document.activeElement?.blur(); }
 // the master list is saved in the database from the first change to it
 const ownList = () => { if (!lib.length) saveLib(starter().map(i => ({ ...plain(i), id: i.id }))); };
 function keep() {
-  const { id, tid, draft: d, isNew } = sheet; if (isNew || !d.name) return;
-  if (!tid) { ownList(); put('base/' + id, clean(d)); return; }
-  const x = trips.find(x => x.id === tid); if (!x) return;
-  if (x.pack?.[id]) put(`trips/${tid}/pack/${id}`, clean({ ...d, day: d.day, done: x.pack[id].done }) ); else put(`trips/${tid}/edit/${id}`, d);
-  db.doc('trips/' + tid).update({ packed: null });
+  const { id, draft: d, isNew } = sheet; if (isNew || !d.name) return;
+  ownList(); put('base/' + id, clean(d));
 }
 const change = v => { Object.assign(sheet.draft, v); keep(); paint(); };
 
@@ -865,7 +942,7 @@ function draw() {
   const f = document.activeElement, key = f?.dataset?.a && $('main').contains(f) ? `[data-a="${f.dataset.a}"][data-id="${f.dataset.id || ''}"][data-day="${f.dataset.day || ''}"]` : null, typing = view === 'fam' && ['ptext', 'join'].includes(f?.id);
   if (!typing) { const x = $('main').querySelector('.ppl')?.scrollLeft || 0; $('main').innerHTML = !ready ? `<div class="pad"><p>${t('Henter planen …', 'Loading the plan …')}</p></div>` : { days: drawDays, add: drawAdd, some: drawSome, fam: drawFamily }[view](); const p = $('main').querySelector('.ppl'); if (p) p.scrollLeft = x; if (key) try { $('main').querySelector(key)?.focus({ preventScroll: true }); } catch {} }
   fresh.clear();
-  if ($('dlg').open) relist();
+  if ($('dlg').open) { relist(); paintWx(); }
   [...$('nav').children].forEach(b => { b.querySelector('span').textContent = { days: t('Dagene', 'Days'), add: t('Tilføj', 'Add'), some: t('En dag', 'Someday'), fam: t('Familien', 'Family') }[b.dataset.v]; b.dataset.v === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   $('theme').setAttribute('aria-label', dark() ? t('Lyst', 'Light mode') : t('Mørkt', 'Dark mode')); $('theme').querySelector('path').setAttribute('d', dark() ? 'M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2M18 13a5 5 0 1 1-10 0 5 5 0 0 1 10 0z' : 'M22 15A10 10 0 1 1 11 4a8 8 0 0 0 11 11z');
 }
@@ -901,11 +978,13 @@ const SHEET = {
     return `<div class="hd dx">${art('pack')}<input data-k="name" value="${esc(x.name)}" aria-label="${t('Navn', 'Name')}" autocomplete="off">${X}</div>
     <div class="two"><label>${t('Fra', 'From')}<input type="date" data-k="from" value="${x.from}"></label><label>${t('Til', 'To')}<input type="date" data-k="to" min="${x.from}" value="${x.to}"></label></div>
     <div class="fld">${t('Hvem skal med?', 'Who is going?')}${people.length ? `<div class="ppl wrap">${people.map(p => pill(p, g.includes(p), 'twho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
-    <div class="fld">${t('Vejret der', 'Weather there')}<div class="seg">${press(w === 'c', 'tclim', 'c', t('Koldt', 'Cold'))}${press(w === 'w', 'tclim', 'w', t('Varmt', 'Warm'))}</div></div>
+    <label>${t('Hvor skal I hen?', 'Where are you going?')}<input data-k="dest" value="${esc(sheet.dest ?? x.place?.name ?? '')}" placeholder="${t('By eller ø, fx Göteborg', 'Town or island, e.g. Gothenburg')}" autocomplete="off" enterkeyhint="search"></label>
+    <div id="wx">${shownWx = wxHtml(x)}</div>
+    <div class="fld">${t('Pak til', 'Pack for')}<div class="seg">${press(w === 'c', 'tclim', 'c', t('Koldt', 'Cold'))}${press(w === 'w', 'tclim', 'w', t('Varmt', 'Warm'))}</div></div>
     ${people.length ? `<p class="sum">${t(`${n} ${n === 1 ? 'dag' : 'dage'}. Sæt tøj:`, `${n} ${n === 1 ? 'day' : 'days'}. Sets of clothes:`)} ${g.map(p => `${esc(p.name)} <b>${n + kidOf(p)}</b>`).join(', ')}</p>` : `<p class="sum">${t('Tilføj familien, så får hver sit tøj og sin tandbørste.', 'Add the family, and everyone gets their own clothes and toothbrush.')}</p>`}
     ${bySeg()}
     <div id="plist">${shown = tripList(x)}</div>
-    <p class="sum">${t('Det, I ændrer her, gælder kun denne tur.', 'What you change here is for this trip only.')}</p>
+    <p class="sum">${t('Det, I tilføjer eller fjerner her, gælder kun denne tur. Selve tingene rettes i familiens pakkeliste.', 'What you add or remove here is for this trip only. Change the things themselves in the family packing list.')}</p>
     <div class="act"><button type="button" class="btn bad" data-a="deltrip">${t('Slet turen', 'Delete the trip')}</button><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
   base({ text, old, q }) {
@@ -929,11 +1008,11 @@ const SHEET = {
     return `<div class="hd dx">${catPic(d.cat)}<input data-k="name" value="${esc(d.name)}" placeholder="${t('Hvad er det?', 'What is it?')}" aria-label="${t('Navn', 'Name')}" autocomplete="off"><button type="button" class="x" data-a="iback" aria-label="${t('Tilbage', 'Back')}">×</button></div>
     ${x ? `<p class="only">${esc(t(`Kun for turen ${x.name}. Familiens liste ændres ikke.`, `Only for the trip ${x.name}. The family list stays as it is.`))}</p>` : ''}
     <div class="fld">${t('Hvem skal bruge den?', 'Who needs it?')}<div class="ppl wrap"><button type="button" class="all" data-a="ishared" aria-pressed="${shared}">${t('Fælles', 'Shared')}</button>${people.map(p => pill(p, !shared && !!d.who[p.id], 'iwho')).join('')}</div><small>${shared ? t('Der pakkes én. Lige meget hvem der krydser af.', 'One is packed. It does not matter who ticks it.') : t('Der pakkes en til hver.', 'One is packed for each of them.')}</small></div>
-    <div class="fld">${t('Hvor ligger den?', 'Where is it?')}<div class="row">${chips(rooms, d.room, 'iroom', roomName)}<button type="button" class="chip" data-a="inewroom">${t('+ Nyt sted', '+ New place')}</button></div>${newRoom ? own('newroom', t('Fx Garagen', 'E.g. Garage')) : ''}</div>
+    ${x ? '' : `<div class="fld">${t('Hvor ligger den?', 'Where is it?')}<div class="row">${chips(rooms, d.room, 'iroom', roomName)}<button type="button" class="chip" data-a="inewroom">${t('+ Nyt sted', '+ New place')}</button></div>${newRoom ? own('newroom', t('Fx Garagen', 'E.g. Garage')) : ''}</div>
     <div class="fld">${t('Kategori', 'Category')}<div class="row">${chips(cats, d.cat, 'icat', k => k)}<button type="button" class="chip" data-a="inewcat">${t('+ Ny kategori', '+ New category')}</button></div>${newCat ? own('newcat', t('Fx Sko', 'E.g. Shoes')) : ''}</div>
     ${tg('iday', d.day, t('En for hver dag', 'One for each day'), t('Tøj får også børnenes ekstra sæt.', 'Clothes also get the children’s spares.'))}
-    <div class="fld">${t('Vejr', 'Weather')}<div class="seg">${press(!d.w, 'iw', '', t('Altid', 'Always'))}${press(d.w === 'w', 'iw', 'w', t('Kun varmt', 'Warm only'))}${press(d.w === 'c', 'iw', 'c', t('Kun koldt', 'Cold only'))}</div></div>
-    <div class="act">${isNew ? `<button type="button" class="btn alt" data-a="iback">${t('Annullér', 'Cancel')}</button><button type="button" class="btn" data-a="iadd">${x ? t('Tilføj til turen', 'Add to this trip') : t('Tilføj til listen', 'Add to the list')}</button>` : `<button type="button" class="btn bad" data-a="idel">${x ? t('Fjern fra turen', 'Remove from this trip') : t('Slet fra listen', 'Delete from the list')}</button><button type="button" class="btn" data-a="iback">${t('Færdig', 'Done')}</button>`}</div>`;
+    <div class="fld">${t('Vejr', 'Weather')}<div class="seg">${press(!d.w, 'iw', '', t('Altid', 'Always'))}${press(d.w === 'w', 'iw', 'w', t('Kun varmt', 'Warm only'))}${press(d.w === 'c', 'iw', 'c', t('Kun koldt', 'Cold only'))}</div></div>`}
+    <div class="act">${isNew ? `<button type="button" class="btn alt" data-a="iback">${t('Annullér', 'Cancel')}</button><button type="button" class="btn" data-a="iadd">${x ? t('Tilføj til turen', 'Add to this trip') : t('Tilføj til listen', 'Add to the list')}</button>` : `<button type="button" class="btn bad" data-a="idel">${t('Slet fra listen', 'Delete from the list')}</button><button type="button" class="btn" data-a="iback">${t('Færdig', 'Done')}</button>`}</div>`;
   },
   who({ id }) {
     const p = person(id); if (!p) return ''; const [k, h, s] = (p.face || '-1-0').split('-');
@@ -961,7 +1040,7 @@ $('dlg').addEventListener('change', e => {
     return;
   }
   if (sheet.t === 'who') { if (k === 'name' && v) setP({ name: v }); }
-  else if (sheet.t === 'trip') { const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
+  else if (sheet.t === 'trip') { if (k === 'dest') return void lookUp(v); const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
   else if (k === 'name') { if (!v) return; const a = acts.get(sheet.id), p = a.pic === 'star' && pictureFor(v); patch(sheet.id, { name: v, ...(p ? { pic: p } : {}) }); }
   else if (k === 'day') { if (okDay(v)) setDay(v); } else if (k === 'time') patch(sheet.id, { time: v || null, part: null });
   else patch(sheet.id, { [k]: v || null });
@@ -992,11 +1071,13 @@ const ACT = {
   grp: d => { (sheet.open ||= {})[d.id] = !sheet.open[d.id]; relist(); return 'keep'; },
   by: d => { ls.set('by', d.id); sheet.open = {}; paint(); },
   twho: d => { const x = trips.find(x => x.id === sheet.id), g = going(x).map(p => p.id), n = g.includes(d.id) ? g.filter(i => i !== d.id) : [...g, d.id]; if (!n.length) return; setT({ who: n.length === people.length ? null : n, packed: null }); paint(); },
+  wpick: d => { const v = sheet.look?.alts?.[d.id]; if (!v) return; setT({ place: v }); sheet.dest = v.name; const i = $('dlg').querySelector('[data-k=dest]'); if (i) i.value = v.name; paintWx(); },
+  wlook: () => { lookUp(sheet.dest || ''); },
+  wretry: () => { casts.clear(); paintWx(); },
   tclim: d => { setT({ clim: d.id, packed: null }); paint(); },
   padd: d => { const i = $('plist').querySelector(`[data-add="${d.id}"]`); addItem(d.id, i.value); },
   pback: () => { db.doc(`trips/${sheet.id}/not`).delete(); db.doc('trips/' + sheet.id).update({ packed: null }); relist(); },
   one: d => { const x = trips.find(x => x.id === sheet.id), r = rows(x).find(r => r.key === d.id); if (r) mark([d.id], !r.done); },
-  iopen: d => openItem(d.id, sheet.id),
   ledit: d => openItem(d.id),
   inew: () => openItem(null, sheet.t === 'trip' ? sheet.id : null, sheet.t === 'base' ? cap(sheet.q?.trim() || ' ').trim() : ''),
   iback: () => { goBack(); },
@@ -1006,9 +1087,18 @@ const ACT = {
     if (tid) { put(`trips/${tid}/pack/${id}`, one); db.doc('trips/' + tid).update({ packed: null }); } else { ownList(); put('base/' + id, one); }
     goBack(); say(t(`${one.name} er tilføjet`, `${one.name} added`));
   },
+  // off this trip only. Seen by person, only that person's one goes
+  idrop: d => {
+    const tid = sheet.id, x = trips.find(x => x.id === tid), r = x && rows(x).find(r => r.id === d.id || r.key === d.id); if (!r) return;
+    const mine = x.pack?.[d.id], again = () => { db.doc('trips/' + tid).update({ packed: null }); relist(); };
+    if (mine) db.doc(`trips/${tid}/pack/${d.id}`).delete(); else db.doc(`trips/${tid}/not`).update({ [d.id]: true });
+    again();
+    const whose = d.id !== r.id && r.p ? r.p.name : '';
+    say(whose ? t(`${r.name} er fjernet for ${whose}`, `${r.name} removed for ${whose}`) : t(`${r.name} er fjernet fra turen`, `${r.name} removed from this trip`),
+      () => { if (mine) put(`trips/${tid}/pack/${d.id}`, mine); else db.doc(`trips/${tid}/not`).update({ [d.id]: null }); again(); });
+  },
   idel: () => {
-    const { id, tid, draft: d } = sheet;
-    if (tid) { const x = trips.find(x => x.id === tid), mine = x.pack?.[id]; if (mine) db.doc(`trips/${tid}/pack/${id}`).delete(); else db.doc(`trips/${tid}/not`).update({ [id]: true }); db.doc('trips/' + tid).update({ packed: null }); goBack(); say(t(`${d.name} er fjernet fra turen`, `${d.name} removed from this trip`), () => { if (mine) put(`trips/${tid}/pack/${id}`, mine); else db.doc(`trips/${tid}/not`).update({ [id]: null }); }); return; }
+    const { id, draft: d } = sheet;
     ownList(); const old = clean(d); if (stock().length > 1) db.doc('base/' + id).delete(); goBack(); say(t(`${d.name} er slettet`, `${d.name} deleted`), () => put('base/' + id, old));
   },
   ishared: () => change({ who: 'shared' }),
