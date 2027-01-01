@@ -106,8 +106,8 @@ dialog textarea{width:100%;min-height:130px;resize:vertical;border:2px solid var
 .src{justify-self:start;font-size:13px;color:var(--soft)}
 </style>
 <script>try{document.documentElement.style.colorScheme=JSON.parse(localStorage.getItem('plan.theme'))==='dark'?'dark':'light'}catch{document.documentElement.style.colorScheme='light'}</script>
-<style>html.famlock,html.famlock body{background:#a9d977!important;overflow:hidden!important}html.famlock body>:not(#famgate){display:none!important}
-#famgate{position:fixed;inset:0;z-index:99;overflow:auto;display:grid;place-items:center;padding:24px;background:#a9d977;color:#1c1a17;text-align:center}
+<style>html.famlock,html.famlock body{background:#c7d0bc!important;overflow:hidden!important}html.famlock body>:not(#famgate){display:none!important}
+#famgate{position:fixed;inset:0;z-index:99;overflow:auto;display:grid;place-items:center;padding:24px;background:#c7d0bc;color:#1c1a17;text-align:center}
 #famgate>div{display:grid;justify-items:center;gap:16px;max-width:420px}#famgate svg{width:min(78vw,320px);height:min(78vw,320px);max-height:46dvh}#famgate h1{margin:0;font-size:32px;line-height:1.1}#famgate p{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
 #famgate button{min-height:56px;width:min(100%,320px);padding:0 24px;border-radius:14px;background:#1c1a17;color:#fff;font:inherit;font-size:18px;font-weight:800}</style>
 <script>try{var a=JSON.parse(localStorage.getItem('fam.auth')),ok=JSON.parse(localStorage.getItem('fam.ok'));if(!a||a.email!==ok)document.documentElement.classList.add('famlock')}catch(e){document.documentElement.classList.add('famlock')}</script></head><body>
@@ -236,11 +236,11 @@ const set = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStor
 const mine = host => { let h = 2166136261; for (const ch of String(host || '').split('.')[0]) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h === DB; };
 const claims = jwt => { try { return JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
 const rnd = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-let me = get(AT), busy = null, failed = false;
+let me = get(AT), busy = null, failed = false, going = false;
 
 // signing out also takes the family's things off this phone. The family link, language and theme stay
 function wipe() {
-  try { for (const k of Object.keys(localStorage)) if (/^(plan|indkob)\.(tree|out)\.(?!local$)/.test(k) || k === WHO || k === 'fam.screen') localStorage.removeItem(k); } catch {}
+  try { for (const k of Object.keys(localStorage)) if (/^(plan|indkob|cook)\.(tree|out|made)\.(?!local$)/.test(k) || k === WHO || k === 'fam.screen') localStorage.removeItem(k); } catch {}
 }
 // once more on the next visit, in case something was still being written while you signed out
 if (!me && get(GONE)) wipe();
@@ -269,6 +269,8 @@ async function ask(url, body, form) {
         .then(keep).catch(() => { failed = true; }).finally(() => { busy = null; });
     }
     else if (no !== 'access_denied') failed = true;
+    // Google only knows two of the addresses, so a sign-in begun in Family cooking comes back through the shopping list
+    if (was?.page === 'cook.html' && q.get('state') === was.state && !location.pathname.endsWith('/cook.html')) { going = true; Promise.resolve(busy).then(() => location.replace(was.page + was.hash)); }
   }
 }
 
@@ -284,8 +286,8 @@ async function token() {
 }
 
 function signIn() {
-  const was = { hash: location.hash, state: rnd(), nonce: rnd() }; set(BACK, was);
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email profile', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
+  const cook = location.pathname.endsWith('/cook.html'), was = { hash: location.hash, state: rnd(), nonce: rnd(), ...(cook ? { page: 'cook.html' } : {}) }; set(BACK, was);
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: location.origin + location.pathname.replace(/cook\.html$/, 'indkob.html'), response_type: 'id_token', scope: 'openid email profile', state: was.state, nonce: was.nonce, prompt: 'select_account' }));
 }
 // changes made on this phone that the database has not had yet
 const unsent = app => { try { return Object.keys(localStorage).some(k => k.startsWith(app + '.out.') && get(k)?.length); } catch { return false; } };
@@ -294,8 +296,8 @@ async function signOut() {
   if (leaving) return; leaving = true;
   // give something changed a moment ago the time to be saved
   const name = () => Object.keys(get('fam.screen') || {}).some(k => k.startsWith('unsent:'));
-  for (let i = 0; i < 20 && (unsent('plan') || unsent('indkob') || name()); i++) await new Promise(done => setTimeout(done, 100));
-  const lost = [unsent('plan') && say('planen', 'the plan'), unsent('indkob') && say('indkøbslisten', 'the shopping list')].filter(Boolean).join(say(' og ', ' and '));
+  for (let i = 0; i < 20 && (unsent('plan') || unsent('indkob') || unsent('cook') || name()); i++) await new Promise(done => setTimeout(done, 100));
+  const lost = [unsent('plan') && say('planen', 'the plan'), unsent('indkob') && say('indkøbslisten', 'the shopping list'), unsent('cook') && say('opskrifterne', 'the recipes')].filter(Boolean).join(say(' og ', ' and '));
   if (lost && !confirm(say(`Nogle ændringer i ${lost} er ikke gemt endnu. Åbn appen med internet, så bliver de gemt.\n\nVil du logge ud nu og miste dem?`, `Some changes in ${lost} are not saved yet. Open the app with a connection and they will be.\n\nSign out now and lose them?`))) { leaving = false; return; }
   set(GONE, 1); me = null; set(AT, null); set('fam.ok', null); wipe(); paint(); location.reload();
 }
@@ -310,26 +312,24 @@ const root = document.documentElement;
 let page, shown, ready = false, seen = false, denied = false, offline = false;
 const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy === 403);
 // '' is the app itself. A new sign-in waits here until the database has answered for it
-const state = () => !me ? (busy ? 'wait' : 'out') : denied ? 'denied' : seen || get(OK) === me.email || (ready && !host) ? '' : 'wait';
-// a padlock in the same flat style as the other pictures, the same in both apps
-const LOCK = '<svg viewBox="0 0 90 90" aria-hidden="true"><clipPath id="fgc"><rect width="90" height="90" rx="20"/></clipPath><g clip-path="url(#fgc)"><path fill="#ffe684" d="M0 0h90v32H0z"/><path fill="#ffb9ae" d="M0 32h90v30H0z"/><path fill="#b3d8f2" d="M0 62h90v28H0z"/></g>'
-  + '<path d="M31 45V30a14 14 0 0 1 28 0v15" fill="none" stroke="#3a4a5c" stroke-width="8"/>'
-  + '<rect x="21" y="40" width="48" height="37" rx="8" fill="#f5a623"/><path d="M55 40h6a8 8 0 0 1 8 8v21a8 8 0 0 1-8 8h-6z" fill="#1c1a17" opacity=".14"/>'
-  + '<circle cx="45" cy="55" r="5.500" fill="#1c1a17"/><path d="M42.500 57h5l2 11h-9z" fill="#1c1a17"/></svg>';
+const state = () => going ? 'wait' : !me ? (busy ? 'wait' : 'out') : denied ? 'denied' : seen || get(OK) === me.email || (ready && !host) ? '' : 'wait';
+// each app shows its own thing on a card: the planner's sneaker, the cookbook's curry, the shopping list's basket
+const card = k => `<svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" rx="20" fill="#eee2dd"/><svg x="15" y="${15 - { run: 5, curry: 6.5, basket: 1.5 }[k]}" width="60" height="60" viewBox="0 0 64 64" overflow="visible">${k === 'curry' ? DISH.curry : ART[k]}</svg></svg>`;
 function paint() {
   const s = state(); root.classList.toggle('famlock', !!s);
   if (!s) { page?.remove(); page = shown = null; return; }
   if (!ready) return;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
-  const planner = !!document.querySelector('[data-v=days]');
+  const planner = !!document.querySelector('[data-v=days]'), cook = !!document.querySelector('[data-v=fav]');
   const text = s === 'denied' ? say(`${me.email} har ikke adgang.`, `${me.email} has no access.`)
     : s === 'wait' ? offline ? say('Ingen forbindelse. Prøv igen, når du er online.', 'No connection. Try again when you are online.') : say('Logger ind …', 'Signing in …')
     : failed ? say('Login lykkedes ikke. Prøv igen.', 'Signing in did not work. Try again.')
+    : cook ? say('Log ind for at se familiens opskrifter.', 'Sign in to see the family recipes.')
     : planner ? say('Log ind for at se familiens plan.', 'Sign in to see the family plan.') : say('Log ind for at se familiens indkøbsliste.', 'Sign in to see the family shopping list.');
   const act = s === 'denied' ? say('Brug en anden konto', 'Use another account') : s === 'out' ? say('Log ind med Google', 'Sign in with Google') : offline ? say('Prøv igen', 'Try again') : '';
   if (shown === s + text + act) return; shown = s + text + act;
   if (!page) { page = document.createElement('div'); page.id = 'famgate'; document.body.append(page); }
-  page.innerHTML = `<div>${LOCK}<h1>${planner ? say('Familiens plan', 'Family plan') : say('Familiens indkøb', 'Family shopping')}</h1><p role="status"></p>${act ? '<button type="button"></button>' : ''}</div>`;
+  page.innerHTML = `<div>${card(cook ? 'curry' : planner ? 'run' : 'basket')}<h1>${cook ? 'Family cooking' : planner ? say('Familiens plan', 'Family plan') : say('Familiens indkøb', 'Family shopping')}</h1><p role="status"></p>${act ? '<button type="button"></button>' : ''}</div>`;
   page.querySelector('p').textContent = text;
   const b = page.querySelector('button'); if (b) { b.textContent = act; b.onclick = s === 'wait' ? () => location.reload() : signIn; }
 }
@@ -348,10 +348,10 @@ addEventListener('pageshow', e => { if (e.persisted) again(); });
 
 window.FamAuth = {
   mine, signIn, signOut, refused, email: () => me?.email || '',
-  uid: () => me?.uid || '', name: () => who().name || '', first: () => who().first || '', fam: () => host ? { host, code } : null,
+  token, uid: () => me?.uid || '', name: () => who().name || '', first: () => who().first || '', fam: () => host ? { host, code } : null,
   expire() { if (me) me.until = 0; },
   // the address to ask the database at, with the pass added when there is one
-  async url(u, h) { if (!mine(h)) return u; host = h; code = (/\/families\/([^/.?]+)/.exec(u)?.[1] || '').replace(/plan$/, ''); const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
+  async url(u, h) { if (!mine(h)) return u; host = h; code = (/\/families\/([^/.?]+)/.exec(u)?.[1] || '').replace(/(plan|cook)$/, ''); const t = await token(); return t ? u + (u.includes('?') ? '&' : '?') + 'auth=' + t : u; },
 };
 }
 
