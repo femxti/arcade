@@ -482,6 +482,9 @@ const dc = s => s ? 'd' + dt(s).getDay() : 'dx';
 let db, view = 'days', q = '', sheet = null, only = null, span = 14, aDay = today, aWho = [], pasted = '', fresh = new Set(), ready = false, bad = false;
 let acts = new Map(), people = [], trips = [], lib = [];
 const PARTS = { m: ['Morgen', 'Morning'], a: ['Eftermiddag', 'Afternoon'], e: ['Aften', 'Evening'] };
+// an activity has a part of the day or nothing, never a clock time. What was saved with a time before counts as the part it falls in
+const partAt = h => h < 12 ? 'm' : h < 17 ? 'a' : 'e';
+const partOf = a => has(PARTS, a.part || '') ? a.part : /^\d\d:\d\d$/.test(a.time || '') ? partAt(+a.time.slice(0, 2)) : '';
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const person = id => people.find(p => p.id === id), whoOf = a => (Array.isArray(a.who) ? a.who : Object.values(a.who || {})).filter(person);
 const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${ART[has(ART, k || '') ? k : 'star']}</svg>`;
@@ -506,10 +509,11 @@ const on = s => {
     o.push({ id, a, day: s, done: !!a.did?.[s] });
   }
   for (const x of trips) if (prepDay(x) === s) o.push(prep(x, s));
-  return o.sort(byTime);
+  return o.sort(byPart);
 };
-const slot = a => a.time || { m: '08:59', a: '14:59', e: '18:59' }[a.part] || '12:00';
-const byTime = (x, y) => slot(x.a).localeCompare(slot(y.a)) || (x.a.at || 0) - (y.a.at || 0);
+// morning, afternoon, evening, and last everything without a label
+const partRank = a => ['m', 'a', 'e', ''].indexOf(partOf(a));
+const byPart = (x, y) => partRank(x.a) - partRank(y.a) || (x.a.at || 0) - (y.a.at || 0);
 const someday = () => [...acts].filter(([, a]) => !okDay(a.day)).map(([id, a]) => ({ id, a, day: '', done: !!a.did?.x })).sort((x, y) => x.done - y.done || (x.a.at || 0) - (y.a.at || 0));
 const left = () => [...acts].filter(([, a]) => okDay(a.day) && a.day < today && a.todo && !a.rep && !a.did?.[a.day]).map(([id, a]) => ({ id, a, day: a.day, done: false }));
 const tripOn = s => trips.find(x => x.from <= s && x.to >= s);
@@ -808,7 +812,7 @@ function move(id, from, to) {
 }
 function add(o) {
   const id = newId(), k = o.pic || 'star';
-  put('acts/' + id, clean({ name: o.name || L(CAT[k].n), pic: k, day: o.day || null, who: o.who?.length ? o.who : null, todo: o.todo ?? CAT[k].todo, rep: o.rep || null, part: o.part || null, time: o.time || null, at: Date.now() })); fresh.add(id); return id;
+  put('acts/' + id, clean({ name: o.name || L(CAT[k].n), pic: k, day: o.day || null, who: o.who?.length ? o.who : null, todo: o.todo ?? CAT[k].todo, rep: o.rep || null, part: o.part || null, at: Date.now() })); fresh.add(id); return id;
 }
 const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== false));
 function needPeople(names, into) {
@@ -816,7 +820,7 @@ function needPeople(names, into) {
 }
 const savePeople = a => a.forEach(({ id, ...p }) => put('people/' + id, p));
 
-// ---------- reading what people type: "H spin lørdag kl. 10", "28.12", "Finish winter birds with K"
+// ---------- reading what people type: "H spin lørdag morgen", "28.12", "Finish winter birds with K"
 const B = '(?<![\\p{L}\\d])', Z = '(?![\\p{L}\\d])', rx = (s, f = 'iu') => new RegExp(B + '(?:' + s + ')' + Z, f);
 const WD = [['søndag', 'sunday'], ['mandag', 'monday'], ['tirsdag', 'tuesday'], ['onsdag', 'wednesday'], ['torsdag', 'thursday'], ['fredag', 'friday'], ['lørdag', 'saturday']];
 const DATE = '(\\d{1,2})[./](\\d{1,2})(?:[./](\\d{4}|\\d{2}))?\\.?';
@@ -850,15 +854,16 @@ function pictureFor(name) {
   return best?.k || null;
 }
 function parse(text) {
-  let { s, day, rep } = takeDay(text), time = null, part = null, who = [], m;
-  if (m = /(?<![\d.])(?:kl\.?\s*|at\s+)(\d{1,2})(?:[:.](\d\d))?(?!\d)|(?<![\d.])(\d{1,2})[:.](\d\d)(?!\d)/iu.exec(s)) { const h = +(m[1] ?? m[3]), n = +(m[2] ?? m[4] ?? 0); if (h < 24 && n < 60) { time = `${String(h).padStart(2, '0')}:${String(n).padStart(2, '0')}`; s = s.replace(m[0], ' '); } }
-  for (const [k, w] of [['m', 'om morgenen|morgen|formiddag|morning'], ['a', 'om eftermiddagen|eftermiddag|afternoon'], ['e', 'om aftenen|aften|evening']]) { const r = rx(w); if (r.test(s)) { part = k; s = s.replace(r, ' '); } }
+  let { s, day, rep } = takeDay(text), part = null, who = [], m;
+  // a clock time that is typed anyway becomes the part of the day it falls in. "at 5" means the afternoon
+  if (m = /(?<![\p{L}\d.])(?:kl\.?\s*|at\s+)(\d{1,2})(?:[:.](\d\d))?(?!\d)|(?<![\d.])(\d{1,2})[:.](\d\d)(?!\d)/iu.exec(s)) { let h = +(m[1] ?? m[3]); const n = +(m[2] ?? m[4] ?? 0); if (h < 24 && n < 60) { if (/^at/i.test(m[0]) && h < 7) h += 12; part = partAt(h); s = s.replace(m[0], ' '); } }
+  for (const [k, w] of [['m', 'om morgenen|in the morning|morgen|formiddag|morning'], ['a', 'om eftermiddagen|in the afternoon|eftermiddag|afternoon'], ['e', 'om aftenen|in the evening|aften|evening']]) { const r = rx(w); if (r.test(s)) { part = k; s = s.replace(r, ' '); } }
   s = s.replace(/\s+/g, ' ').trim();
   const names = people.map(p => p.name).filter(n => n.length > 1).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), one = `(?:${[...names, '(?![AIØÅ])[A-ZÆ]'].join('|')})`, sep = '\\s*(?:\\+|&|,|/|og|and)\\s*';
   const grab = r => { const x = r.exec(s); if (!x) return; who.push(...x[1].split(new RegExp(sep, 'u')).filter(Boolean)); s = (s.slice(0, x.index) + ' ' + s.slice(x.index + x[0].length)).replace(/\s+/g, ' ').trim(); };
   grab(new RegExp(`^(${one}(?:${sep}${one})*)[:\\s]+(?=\\S)`, 'u'));
   grab(new RegExp(`\\s+(?:med|with|og|and|\\+|&)\\s+(${one}(?:${sep}${one})*)$`, 'u'));
-  return { name: cap(s.replace(/^[\s,:.-]+|[\s,:-]+$/g, '') || ' ').trim(), day, rep, time, part, who, pic: pictureFor(s) };
+  return { name: cap(s.replace(/^[\s,:.-]+|[\s,:-]+$/g, '') || ' ').trim(), day, rep, part, who, pic: pictureFor(s) };
 }
 // a whole pasted note: lines with only a day start a new day
 function readNote(text) {
@@ -877,7 +882,7 @@ function readNote(text) {
 // ---------- drawing
 const TICK = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.500l4 4 8-9"/></svg>';
 const faces = a => { const w = whoOf(a); return w.length ? `<span class="who">${w.map(i => face(person(i))).join('')}</span>` : a.todo ? `<span class="who"><span class="none">?</span></span>` : ''; };
-const when = a => a.sub || a.time || (a.part && PARTS[a.part] ? L(PARTS[a.part]) : '');
+const when = a => a.sub || (partOf(a) ? L(PARTS[partOf(a)]) : '');
 const label = o => [o.a.name, o.day !== undefined && near(o.day), when(o.a), whoOf(o.a).map(i => person(i).name).join(', ') || (o.a.todo ? t('ingen har den endnu', 'nobody has it yet') : ''), o.done && t('færdig', 'done'), o.a.rep && L(REPS[repOf(o.a)]).toLowerCase()].filter(Boolean).join(', ');
 const tile = (o, big) => `<div class="it${o.done ? ' gone' : ''}${fresh.has(o.id) ? ' pop' : ''}${only && !whoOf(o.a).includes(only) ? ' off' : ''}" data-id="${esc(o.id)}" data-day="${o.day}"><button class="go" data-a="act" data-id="${esc(o.id)}" data-day="${o.day}" aria-label="${esc(label(o))}">${art(o.a.pic)}<span class="tag${big && o.a.name.length > 24 ? ' lng' : ''}"><b>${esc(o.a.short || (big ? o.a.name : o.a.name.replace(/\s*\([^)]*\)\s*$/, '') || o.a.name))}</b>${when(o.a) ? `<small>${esc(when(o.a))}</small>` : ''}</span></button>${big ? `<button class="ck" data-a="tick" data-id="${esc(o.id)}" data-day="${o.day}" aria-pressed="${o.done}" aria-label="${esc(o.a.name)}, ${t('færdig', 'done')}"><i>${TICK}</i></button>` : ''}${o.a.short ? '' : faces(o.a)}</div>`;
 const plusTile = d => `<div class="it plus"><button class="go" data-a="to" data-day="${d}"><svg class="a" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22v24M20 34h24"/></svg><span class="tag">${t('Tilføj', 'Add')}</span></button></div>`;
@@ -904,7 +909,7 @@ function drawAdd() {
   const s = q.trim().toLowerCase(); let h = '';
   if (s) {
     const p = parse(q), d = p.day ?? aDay;
-    if (p.name) h += `<button class="new" data-a="typed">${art(p.pic)}<span>${esc(p.name)}<small>${esc([near(d), p.rep && L(REPS[p.rep]).toLowerCase(), p.time || p.part && L(PARTS[p.part]), p.who.join(', ') || aWho.map(i => person(i)?.name).join(', ')].filter(Boolean).join(', '))}</small></span>${t('Tilføj', 'Add')}</button>`;
+    if (p.name) h += `<button class="new" data-a="typed">${art(p.pic)}<span>${esc(p.name)}<small>${esc([near(d), p.rep && L(REPS[p.rep]).toLowerCase(), p.part && L(PARTS[p.part]), p.who.join(', ') || aWho.map(i => person(i)?.name).join(', ')].filter(Boolean).join(', '))}</small></span>${t('Tilføj', 'Add')}</button>`;
     const hit = Object.keys(CAT).filter(k => k === p.pic || [...CAT[k].n, ...CAT[k].w].some(w => w.toLowerCase().startsWith((p.name || s).toLowerCase()))); if (hit.length) h += `<section class="band ${dc(aDay)}"><h2>${t('Billeder', 'Pictures')}</h2><div class="shelf">${hit.map(k => pickTile({ pic: k, name: L(CAT[k].n) })).join('')}</div></section>`;
     return h;
   }
@@ -969,8 +974,8 @@ const SHEET = {
     ${pics ? `<div class="pics">${Object.keys(CAT).map(k => press(a.pic === k, 'spic', k, art(k), ` aria-label="${esc(L(CAT[k].n))}"`)).join('')}</div>` : ''}
     <div class="fld">${t('Hvem', 'Who')}${people.length ? `<div class="ppl wrap">${people.map(p => pill(p, w.includes(p.id), 'swho')).join('')}</div>` : `<button type="button" class="btn alt" data-a="newwho">${t('Tilføj en person', 'Add a person')}</button>`}</div>
     <div class="fld">${t('Hvornår', 'When')}${dayChips(day, 'sday')}</div>
-    <div class="seg">${press(!a.part && !a.time, 'spart', '', t('Når som helst', 'Any time'))}${Object.keys(PARTS).map(k => press(a.part === k && !a.time, 'spart', k, L(PARTS[k]))).join('')}</div>
-    <div class="two"><label>${t('Klokkeslæt', 'Exact time')}<input type="time" data-k="time" value="${esc(a.time || '')}"></label><label>${t('Anden dato', 'Other date')}<input type="date" data-k="day" value="${day}"></label></div>
+    <div class="seg">${press(!partOf(a), 'spart', '', t('Når som helst', 'Any time'))}${Object.keys(PARTS).map(k => press(partOf(a) === k, 'spart', k, L(PARTS[k]))).join('')}</div>
+    <label>${t('Anden dato', 'Other date')}<input type="date" data-k="day" value="${day}"></label>
     ${day ? `<div class="fld">${t('Gentages', 'Repeats')}<div class="row">${['', ...Object.keys(REPS)].map(k => press(repOf(a) === k, 'srep', k, k ? L(REPS[k]) : t('Aldrig', 'Never'), ' class="chip"')).join('')}</div></div>` : ''}${day && a.rep ? `<label>${t('Sidste gang (valgfrit)', 'Last time (optional)')}<input type="date" data-k="until" min="${day}" value="${esc(a.until || '')}"></label>` : ''}${tg('todo', a.todo, t('Skal gøres', 'Has to get done'), t('Så dukker den op igen, hvis I ikke når det.', 'It comes back if you do not get to it.'))}
     <div class="act"><button type="button" class="btn bad" data-a="del">${a.rep ? t('Slet alle', 'Delete all') : t('Slet', 'Delete')}</button>${a.rep ? `<button type="button" class="btn bad" data-a="skip">${t('Slet kun denne', 'Delete this one')}</button>` : ''}<button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
@@ -1043,7 +1048,7 @@ $('dlg').addEventListener('change', e => {
   if (sheet.t === 'who') { if (k === 'name' && v) setP({ name: v }); }
   else if (sheet.t === 'trip') { if (k === 'dest') return void lookUp(v); const x = trips.find(x => x.id === sheet.id); if (k === 'name') v && setT({ name: v }); else if (okDay(v)) { const n = { from: x.from, to: x.to, [k]: v }; if (n.to < n.from) n[k === 'from' ? 'to' : 'from'] = v; setT(n); } }
   else if (k === 'name') { if (!v) return; const a = acts.get(sheet.id), p = a.pic === 'star' && pictureFor(v); patch(sheet.id, { name: v, ...(p ? { pic: p } : {}) }); }
-  else if (k === 'day') { if (okDay(v)) setDay(v); } else if (k === 'time') patch(sheet.id, { time: v || null, part: null });
+  else if (k === 'day') { if (okDay(v)) setDay(v); }
   else patch(sheet.id, { [k]: v || null });
   if (k !== 'name') paint(); // repainting on a name change would swallow the tap that ended the typing
 });
@@ -1128,7 +1133,7 @@ const ACT = {
   join: () => { const f = readLink($('join').value), e = $('jerr'); if (!f) { e.textContent = t('Linket mangler koden. Det skal have et # og en lang kode til sidst.', 'The link is missing its code. It needs a # and a long code at the end.'); e.hidden = false; e.scrollIntoView({ block: 'center' }); return 'keep'; } ls.set('family', f.host + '~' + f.code); location.hash = f.host + '~' + f.code; location.reload(); },
   import: () => {
     const { out, tr, ppl } = readNote(pasted), ids = {}, tids = tr.map(x => [newId(), x]); savePeople(ppl);
-    out.forEach((o, i) => { const k = o.pic || 'star'; ids[newId() + i] = clean({ name: o.name, pic: k, day: o.day || null, who: o.who.length ? o.who : null, todo: CAT[k].todo || !o.pic, rep: o.rep || null, part: o.part, time: o.time, at: Date.now() + i }); });
+    out.forEach((o, i) => { const k = o.pic || 'star'; ids[newId() + i] = clean({ name: o.name, pic: k, day: o.day || null, who: o.who.length ? o.who : null, todo: CAT[k].todo || !o.pic, rep: o.rep || null, part: o.part, at: Date.now() + i }); });
     if (out.length) db.doc('acts').update(ids); tids.forEach(([id, x]) => put('trips/' + id, { ...x, at: Date.now() }));
     pasted = ''; go('days'); say(t('Planen er lagt ind', 'The plan is in'), () => { Object.keys(ids).forEach(i => db.doc('acts/' + i).delete()); tids.forEach(([i]) => db.doc('trips/' + i).delete()); });
   },
