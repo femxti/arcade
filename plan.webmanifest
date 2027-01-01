@@ -1,0 +1,37 @@
+{
+  "id": "/arcade/plan.html",
+  "name": "Familiens plan",
+  "short_name": "Plan",
+  "lang": "da",
+  "start_url": "plan.html",
+  "scope": "plan.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#efece6",
+  "icons": [
+    {
+      "src": "plan-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "plan-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "plan-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "plan-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
