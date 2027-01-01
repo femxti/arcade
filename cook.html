@@ -141,12 +141,12 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 .btn:not(.alt,.bad){background:var(--ink);color:var(--bg)}
 .new{background:light-dark(#efece6,#2a2723);color:var(--ink)}.new svg.a{width:48px;height:48px}
 .tm{color:var(--ink)}#timers .up{color:light-dark(#fff,#1b0905)}
-html.famlock,html.famlock body,#famgate{background:#c7d0bc!important}
+html.famlock,html.famlock body,#famgate{background:#fff!important}#famgate>div{padding:12px 0}#famgate>div>svg{overflow:visible;filter:drop-shadow(0 2px 4px #1c1a1714) drop-shadow(0 16px 28px #1c1a1724)}
 </style>
 <script>try{document.documentElement.style.colorScheme=JSON.parse(localStorage.getItem('cook.theme'))==='dark'?'dark':'light'}catch{document.documentElement.style.colorScheme='light'}</script>
 <style>html.famlock,html.famlock body{background:#a9d977!important;overflow:hidden!important}html.famlock body>:not(#famgate){display:none!important}
 #famgate{position:fixed;inset:0;z-index:99;overflow:auto;display:grid;place-items:center;padding:24px;background:#a9d977;color:#1c1a17;text-align:center}
-#famgate>div{display:grid;justify-items:center;gap:16px;max-width:420px}#famgate svg{width:min(78vw,320px);height:min(78vw,320px);max-height:46dvh}#famgate h1{margin:0;font-size:32px;line-height:1.1}#famgate p{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#famgate>div{display:grid;justify-items:center;gap:16px;max-width:420px}#famgate svg{width:min(78vw,320px);height:min(78vw,320px);max-height:46dvh}#famgate h1{margin:0;font-size:32px;line-height:1.1}#famgate p{margin:0;font-size:18px;font-weight:400;overflow-wrap:anywhere}
 #famgate button{min-height:56px;width:min(100%,320px);padding:0 24px;border-radius:14px;background:#1c1a17;color:#fff;font:inherit;font-size:18px;font-weight:800}</style><script>try{var a=JSON.parse(localStorage.getItem('fam.auth')),ok=JSON.parse(localStorage.getItem('fam.ok'));if(!a||a.email!==ok)document.documentElement.classList.add('famlock')}catch(e){document.documentElement.classList.add('famlock')}
 // something shared to the app from the phone's share menu waits here, also through a sign-in
 try{var s=new URLSearchParams(location.search),v=[s.get('url'),s.get('text'),s.get('title')].filter(Boolean).join('\n');if(location.search){if(v)localStorage.setItem('cook.inbox',JSON.stringify(v));history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}</script></head><body>
@@ -537,7 +537,7 @@ const refused = () => mine(host) && (window.syncWhy === 401 || window.syncWhy ==
 // '' is the app itself. A new sign-in waits here until the database has answered for it
 const state = () => going ? 'wait' : !me ? (busy ? 'wait' : 'out') : denied ? 'denied' : seen || get(OK) === me.email || (ready && !host) ? '' : 'wait';
 // each app shows its own thing on a card: the planner's sneaker, the cookbook's curry, the shopping list's basket
-const card = k => `<svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" rx="20" fill="#eee2dd"/><svg x="15" y="${15 - { run: 5, curry: 6.5, basket: 1.5 }[k]}" width="60" height="60" viewBox="0 0 64 64" overflow="visible">${k === 'curry' ? DISH.curry : ART[k]}</svg></svg>`;
+const card = k => `<svg viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" rx="20" fill="${{ run: '#eee2dd', curry: '#e5ecde', basket: '#dee6ec' }[k]}"/><svg x="15" y="${15 - { run: 5, curry: 6.5, basket: 1.5 }[k]}" width="60" height="60" viewBox="0 0 64 64" overflow="visible">${k === 'curry' ? DISH.curry : ART[k]}</svg></svg>`;
 function paint() {
   const s = state(); root.classList.toggle('famlock', !!s);
   if (!s) { page?.remove(); page = shown = null; return; }
@@ -547,8 +547,8 @@ function paint() {
   const text = s === 'denied' ? say(`${me.email} har ikke adgang.`, `${me.email} has no access.`)
     : s === 'wait' ? offline ? say('Ingen forbindelse. Prøv igen, når du er online.', 'No connection. Try again when you are online.') : say('Logger ind …', 'Signing in …')
     : failed ? say('Login lykkedes ikke. Prøv igen.', 'Signing in did not work. Try again.')
-    : cook ? say('Log ind for at se familiens opskrifter.', 'Sign in to see the family recipes.')
-    : planner ? say('Log ind for at se familiens plan.', 'Sign in to see the family plan.') : say('Log ind for at se familiens indkøbsliste.', 'Sign in to see the family shopping list.');
+    : cook ? say('Log ind for at lave mad.', 'Sign in to cook.')
+    : planner ? say('Log ind for at planlægge.', 'Sign in to plan.') : say('Log ind og shop.', 'Sign in and shop.');
   const act = s === 'denied' ? say('Brug en anden konto', 'Use another account') : s === 'out' ? say('Log ind med Google', 'Sign in with Google') : offline ? say('Prøv igen', 'Try again') : '';
   if (shown === s + text + act) return; shown = s + text + act;
   if (!page) { page = document.createElement('div'); page.id = 'famgate'; document.body.append(page); }
