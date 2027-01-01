@@ -612,7 +612,7 @@ function readTable(text) {
   const c = { name: col(/^(what|item|thing|hvad|ting|navn)/), who: col(/^(who|hvem)/), room: col(/^(where|hvor)/), cat: col(/categor|kategori/), day: col(/per day|pr\.? dag|hver dag|daily/), w: col(/warm|cold|weather|varm|kold|vejr/) };
   if (c.name < 0 || c.who < 0) return null;
   const items = [], mk = [];
-  // "Benji" finds Benjamin: the same name, or the only one that starts the same way
+  // "Alex" finds Alexander: the same name, or the only one that starts the same way
   const find = n => { const all = [...people, ...mk], low = n.toLowerCase(), like = all.filter(p => p.name.length > 2 && low.length > 2 && p.name.slice(0, 3).toLowerCase() === low.slice(0, 3)); return all.find(p => p.name.toLowerCase() === low) || (like.length === 1 ? like[0] : null) || all.find(p => p.name.length === 1 && p.name.toLowerCase() === low[0]); };
   for (const l of lines.slice(1)) {
     const v = cells(l), name = v[c.name]; if (!name) continue;
@@ -1002,7 +1002,7 @@ const SHEET = {
     <div id="plist">${shown = libList()}</div>
     ${old ? `<button type="button" class="btn alt" data-a="lundo">${t('Fortryd: hent den gamle liste', 'Undo: bring back the old list')}</button>` : ''}
     <details class="imp"${text ? ' open' : ''}><summary>${t('Skift hele listen ud fra et regneark', 'Replace the whole list from a spreadsheet')}</summary>
-    <label>${t('Kopiér cellerne med øverste række, og sæt dem ind her', 'Copy the cells, top row included, and paste them here')}<textarea data-list placeholder="what\twho\twhere\nStroller\tBenji\tEntrance">${esc(text || '')}</textarea></label>
+    <label>${t('Kopiér cellerne med øverste række, og sæt dem ind her', 'Copy the cells, top row included, and paste them here')}<textarea data-list placeholder="what\twho\twhere\nStroller\tAlex\tEntrance">${esc(text || '')}</textarea></label>
     <button type="button" class="btn" data-a="luse" id="luse"${n.items.length ? '' : ' hidden'}>${n.items.length ? esc(useText(n)) : ''}</button></details>
     <div class="act"><span></span><button class="btn" value="x">${t('Luk', 'Done')}</button></div>`;
   },
