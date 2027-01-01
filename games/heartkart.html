@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
-<title>KayaKart</title>
+<title>HeartKart</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,13 +184,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
 @media (max-height:430px){#select .rivals{display:none}#select h2{font-size:28px!important}.card .art{height:44px}}
 </style>
 
-<canvas id="game" aria-label="KayaKart racerbane"></canvas>
+<canvas id="game" aria-label="HeartKart racerbane"></canvas>
 
 <div id="ui">
   <!-- TITLE -->
   <section class="screen shade" id="title">
     <div class="topbar"><span class="coinchip"><i class="coin"></i><span class="bank">0</span></span></div>
-    <h1 class="logo"><span class="a">Kaya</span><span class="b">Kart</span></h1>
+    <h1 class="logo"><span class="a">Heart</span><span class="b">Kart</span></h1>
     <p class="tag">Telefonen er dit rat</p>
     <div style="flex:1 1 auto;min-height:20px"></div>
     <div class="row">
@@ -207,11 +207,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
     <div class="topbar"><span class="coinchip"><i class="coin"></i><span class="bank">0</span></span></div>
     <h2 style="font-size:40px">Vælg bane</h2>
     <div class="cards">
-      <button class="card" data-track="sundmolen"><div class="art harbor"></div><div class="meta"><h3>Sundmolen Sprint</h3><p>Harbour quays, small bridges and bike lanes.</p><span class="best" data-best="sundmolen">Best time: –</span></div></button>
-      <button class="card" data-track="langelinie"><div class="art candy"></div><div class="meta"><h3>LangeLinie-Loop</h3><p>Giant donuts and frosting slides.</p><span class="best" data-best="langelinie">Best time: –</span></div></button>
-      <button class="card" data-track="faelled"><div class="art park"></div><div class="meta"><h3>Fælledparken</h3><p>Park paths, a lake bridge, footballs and ducks.</p><span class="best" data-best="faelled">Best time: –</span></div></button>
-      <button class="card" data-track="skolen"><div class="art school"></div><div class="meta"><h3>Langelinie Skolen</h3><p>Schoolyard laps between giant pencils.</p><span class="best" data-best="skolen">Best time: –</span></div></button>
-      <button class="card" data-track="strand"><div class="art street"></div><div class="meta"><h3>Strandboulevarden</h3><p>Fast boulevard lined with town houses and trees.</p><span class="best" data-best="strand">Best time: –</span></div></button>
+      <button class="card" data-track="havnen"><div class="art harbor"></div><div class="meta"><h3>Havnen</h3><p>Harbour quays, small bridges and bike lanes.</p><span class="best" data-best="havnen">Best time: –</span></div></button>
+      <button class="card" data-track="slik"><div class="art candy"></div><div class="meta"><h3>Slik-Loop</h3><p>Giant donuts and frosting slides.</p><span class="best" data-best="slik">Best time: –</span></div></button>
+      <button class="card" data-track="parken"><div class="art park"></div><div class="meta"><h3>Parken</h3><p>Park paths, a lake bridge, footballs and ducks.</p><span class="best" data-best="parken">Best time: –</span></div></button>
+      <button class="card" data-track="skolen"><div class="art school"></div><div class="meta"><h3>Skolen</h3><p>Schoolyard laps between giant pencils.</p><span class="best" data-best="skolen">Best time: –</span></div></button>
+      <button class="card" data-track="strand"><div class="art street"></div><div class="meta"><h3>Boulevarden</h3><p>Fast boulevard lined with town houses and trees.</p><span class="best" data-best="strand">Best time: –</span></div></button>
     </div>
     <div class="rivals" aria-label="Rivaler">
       <div class="rival"><i style="background:#3a2a4f;box-shadow:inset 0 -6px 0 #a35cff"></i><div><b>HekseBeth</b><span>Letvægter · acceleration</span></div></div>
@@ -227,7 +227,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;l
     <div class="topbar"><span class="coinchip"><i class="coin"></i><span class="bank">0</span></span></div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 style="font-size:28px">Kayas garage</h2>
+        <h2 style="font-size:28px">Hjertepigens garage</h2>
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" id="tabPaint" aria-selected="true">Paint</button>
           <button class="tab" role="tab" id="tabOutfit" aria-selected="false">Outfits</button>
@@ -340,9 +340,15 @@ const wrapA=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};
 
 /* ================= SAVE ================= */
 const save={coins:0,paints:['rod'],outfits:['hjelm'],paint:'rod',outfit:'hjelm',invert:false,sound:true,best:{}};
-try{const s=JSON.parse(localStorage.getItem('kayakart-v1')||'null');if(s)Object.assign(save,s);}catch(e){}
-if(!(save.v>=2)){save.invert=false;save.v=2;try{localStorage.setItem('kayakart-v1',JSON.stringify(save));}catch(e){}}
-function store(){try{localStorage.setItem('kayakart-v1',JSON.stringify(save));}catch(e){}}
+try{let s=JSON.parse(localStorage.getItem('heartkart-v1')||'null');
+  if(!s){ // saved before the game and its tracks were renamed
+    const k=Object.keys(localStorage).find(k=>/kart-v1$/.test(k));s=k&&JSON.parse(localStorage.getItem(k));
+    if(s&&s.best)s.best=Object.fromEntries(Object.entries(s.best).map(([t,v])=>[/^su/.test(t)?'havnen':/^la/.test(t)?'slik':/^fa/.test(t)?'parken':t,v]));
+    if(s){localStorage.setItem('heartkart-v1',JSON.stringify(s));localStorage.removeItem(k);}
+  }
+  if(s)Object.assign(save,s);}catch(e){}
+if(!(save.v>=2)){save.invert=false;save.v=2;try{localStorage.setItem('heartkart-v1',JSON.stringify(save));}catch(e){}}
+function store(){try{localStorage.setItem('heartkart-v1',JSON.stringify(save));}catch(e){}}
 
 const PAINTS=[
  {id:'rod',name:'Bright red',color:0xe3262e,stripe:0xffffff,css:'#e3262e',price:0},
@@ -526,7 +532,7 @@ const SKIN=0xf3c6a0, SKIN2=0xd9a27a;
 function head(p,y,z,skin,r){return mesh(new THREE.SphereGeometry(r||.38,20,14),M(skin||SKIN,{roughness:.55}),0,y,z,p);}
 function eyes(p,y,z,r){const g=new THREE.SphereGeometry(.06,8,6);const m=M(0x1b1830,{roughness:.2});mesh(g,m,-.13,y,z+r*.9,p);mesh(g,m,.13,y,z+r*.9,p);}
 
-function buildKaya(paintId,outfitId){
+function buildHero(paintId,outfitId){
   const P=PAINTS.find(p=>p.id===paintId)||PAINTS[0];
   const g=new THREE.Group(),b=new THREE.Group();g.add(b);
   const stripeCss='#'+new THREE.Color(P.stripe).getHexString();
@@ -540,7 +546,7 @@ function buildKaya(paintId,outfitId){
   geo.rotateY(-Math.PI/2);geo.translate(.75,0,0);geo.computeVertexNormals();{const P2=geo.attributes.position,U=geo.attributes.uv;for(let i=0;i<P2.count;i++)U.setXY(i,(P2.getX(i)+1)/2,P2.getY(i));U.needsUpdate=true;}
   mesh(geo,paint,0,0,0,b);
   // K badge on the sloped hood
-  const kt=ctex(128,128,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.arc(64,64,58,0,TAU);c.fill();c.fillStyle=P.id==='nat'?'#e3262e':P.css;c.font='92px '+DISP;c.textAlign='center';c.textBaseline='middle';c.fillText('K',64,70);});kt.__own=1;
+  const kt=ctex(128,128,(c,w,h)=>{c.fillStyle='#fff';c.beginPath();c.arc(64,64,58,0,TAU);c.fill();c.fillStyle=P.id==='nat'?'#e3262e':P.css;c.font='92px '+DISP;c.textAlign='center';c.textBaseline='middle';c.fillText('H',64,70);});kt.__own=1;
   const km=new THREE.MeshStandardMaterial({map:kt,transparent:true,roughness:.25,polygonOffset:true,polygonOffsetFactor:-2});km.__own=1;
   const kd=mesh(new THREE.PlaneGeometry(.46,.46),km,0,.955,1.15,b);kd.rotation.x=-Math.PI/2+.227;
   // bubble windscreen
@@ -672,7 +678,7 @@ function buildBaby(){
 }
 
 const ROSTER=[
- {id:'kaya',name:'Kaya',veh:"Kaya's Røde Racer",top:37,accel:24,handling:1.1,grip:1.0,weight:1.0,color:'#e3262e'},
+ {id:'hero',name:'Hjertepigen',veh:'Hjertepigens Røde Racer',top:37,accel:24,handling:1.1,grip:1.0,weight:1.0,color:'#e3262e'},
  {id:'hekse',name:'HekseBeth',veh:'Støbejernsgryde',top:35,accel:34,handling:1.0,grip:1.0,weight:.55,color:'#a35cff',build:buildHekse,shout:'HÆ HÆ HÆ!'},
  {id:'roller',name:'Roller Girl',veh:'Neon-rulleskøjte',top:39.5,accel:20,handling:.92,grip:.55,weight:.9,color:'#ff4fa8',build:buildRoller,shout:'POP!'},
  {id:'pap',name:'Papkasse Mand',veh:'Papkasse-racer',top:35.5,accel:14,handling:.85,grip:1.1,weight:1.9,color:'#c8995a',build:buildPapkasse,shout:'TAPE!'},
@@ -680,19 +686,19 @@ const ROSTER=[
 
 /* ================= TRACKS ================= */
 const TRACKS={
- sundmolen:{name:'Sundmolen Sprint',splash:'PLASK!',
+ havnen:{name:'Havnen',splash:'PLASK!',
   points:[[0,0],[70,0],[120,-10],[140,-50],[115,-85],[60,-85],[35,-115],[50,-160],[100,-180],[110,-230],[40,-250],[-40,-240],[-80,-190],[-60,-140],[-100,-100],[-95,-40],[-55,-10]],
   halfW:8.5,curb:2.2,base:-1.6,bridges:[[.19,.26],[.56,.63]],bridgeH:2.4,theme:'harbor',obs:['cykel','palle']},
- langelinie:{name:'LangeLinie-Loop',splash:'SPLAT!',
+ slik:{name:'Slik-Loop',splash:'SPLAT!',
   points:[[0,0,0],[60,0,3],[110,-20,9],[130,-70,12],[100,-110,7],[50,-100,3],[20,-140,1],[50,-190,6],[0,-230,11],[-60,-215,8],[-90,-160,3],[-70,-110,1],[-110,-60,5],[-80,-10,2],[-40,10,0]],
   halfW:9,curb:2,base:-3,bridges:[],theme:'candy',obs:['gummidrop','skumfidus']},
- faelled:{name:'Fælledparken',splash:'PLASK!',
+ parken:{name:'Parken',splash:'PLASK!',
   points:[[0,0],[60,0],[112,-22],[122,-78],[84,-112],[90,-165],[128,-205],[104,-262],[40,-276],[-14,-244],[-30,-188],[-80,-160],[-132,-182],[-168,-134],[-150,-76],[-100,-58],[-92,-14],[-46,-2]],
   halfW:9,curb:2,base:-.6,bridges:[[.41,.48]],bridgeH:2.2,theme:'park',ground:true,off:8,obs:['fodbold','and']},
- skolen:{name:'Langelinie Skolen',splash:'BUMP!',
+ skolen:{name:'Skolen',splash:'BUMP!',
   points:[[0,0],[72,0],[114,-20],[122,-66],[84,-98],[30,-84],[-6,-112],[4,-164],[56,-176],[104,-160],[146,-190],[136,-246],[78,-262],[18,-244],[-40,-262],[-96,-236],[-106,-178],[-70,-140],[-108,-92],[-100,-34],[-50,-4]],
   halfW:8.5,curb:2,base:-.6,bridges:[],humps:[[.02,.054,1.7]],theme:'school',ground:true,off:6,obs:['skoletaske','bold']},
- strand:{name:'Strandboulevarden',splash:'BUMP!',
+ strand:{name:'Boulevarden',splash:'BUMP!',
   points:[[0,0],[90,0],[150,-6],[186,-48],[172,-104],[120,-122],[60,-116],[16,-136],[8,-186],[44,-222],[110,-226],[158,-254],[146,-308],[86,-324],[0,-322],[-80,-318],[-134,-284],[-140,-226],[-104,-184],[-110,-126],[-140,-76],[-116,-20],[-56,-2]],
   halfW:10,curb:2,base:-.6,scale:.84,bridges:[],theme:'street',ground:true,off:3,obs:['kegle','cykel']}};
 
@@ -904,7 +910,7 @@ function decorateCandy(t){
   S.clouds(t,0xffd0ea);balloons(t,3);S.done();
 }
 
-/* ---------- Fælledparken ---------- */
+/* ---------- Parken ---------- */
 function decoratePark(t){
   const g=t.group,S=scenery(g),W=t.W,off=t.def.off,N=t.N;
   setSky(0x2f86e6,0xcdeaff,0x9fd68a,0xfff3c8,1);
@@ -956,7 +962,7 @@ function decoratePark(t){
   S.hills(t,[0x6fbf58,0x5fae4e,0x82cc66]);S.clouds(t,0xffffff);balloons(t,4);S.done();
 }
 
-/* ---------- Langelinie Skolen ---------- */
+/* ---------- Skolen ---------- */
 function decorateSchool(t){
   const g=t.group,S=scenery(g),W=t.W,off=t.def.off,N=t.N;
   setSky(0x3f9bf0,0xe2f3ff,0xaab3c2,0xfff6d8,1);
@@ -980,7 +986,7 @@ function decorateSchool(t){
     const ck=ctex(128,128,(c)=>{c.fillStyle='#fff8ec';c.beginPath();c.arc(64,64,60,0,TAU);c.fill();c.lineWidth=7;c.strokeStyle='#2a2547';c.stroke();for(let i=0;i<12;i++){const a=i/12*TAU;c.beginPath();c.moveTo(64+Math.cos(a)*46,64+Math.sin(a)*46);c.lineTo(64+Math.cos(a)*54,64+Math.sin(a)*54);c.stroke();}c.lineCap='round';c.beginPath();c.moveTo(64,64);c.lineTo(40,44);c.stroke();c.lineWidth=5;c.beginPath();c.moveTo(64,64);c.lineTo(94,34);c.stroke();});ck.__own=1;
     const ckM=new THREE.MeshBasicMaterial({map:ck,transparent:true});ckM.__own=1;mesh(new THREE.CircleGeometry(3,28),ckM,0,19.5,10.06,b);
     const door=mesh(RB(5.4,6.4,.8,.6),M(0xffc83a,{roughness:.4}),0,3.2,9.9,b);mesh(RB(7.4,7.6,.5,.8),cream,0,3.8,9.6,b);
-    const sg=ctex(512,64,(c,w,h)=>{c.fillStyle='#2a2547';rr(c,0,0,w,h,20);c.fill();c.fillStyle='#fff5e4';c.font='40px '+DISP;c.textAlign='center';c.textBaseline='middle';c.fillText('LANGELINIE SKOLEN',w/2,35);});sg.__own=1;
+    const sg=ctex(512,64,(c,w,h)=>{c.fillStyle='#2a2547';rr(c,0,0,w,h,20);c.fill();c.fillStyle='#fff5e4';c.font='40px '+DISP;c.textAlign='center';c.textBaseline='middle';c.fillText('SKOLEN',w/2,35);});sg.__own=1;
     const sgM=new THREE.MeshBasicMaterial({map:sg,transparent:true});sgM.__own=1;[-17,17].forEach(x=>mesh(new THREE.PlaneGeometry(20,2.5),sgM,x,11.2,9.06,b));
     mesh(new THREE.CylinderGeometry(.14,.18,17,8),M(0xf4f1ea,{metalness:.5,roughness:.4}),24,8.5,14,b);
     const fl=ctex(74,56,(c,w,h)=>{c.fillStyle='#d21034';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(24,0,8,h);c.fillRect(0,24,w,8);});fl.__own=1;const flM=new THREE.MeshBasicMaterial({map:fl,side:THREE.DoubleSide});flM.__own=1;mesh(new THREE.PlaneGeometry(6.6,5),flM,27.4,14.2,14,b);}
@@ -1010,7 +1016,7 @@ function decorateSchool(t){
   S.hills(t,[0x7cc462,0x6bb556,0x8fd070]);S.clouds(t,0xffffff);balloons(t,4);S.done();
 }
 
-/* ---------- Strandboulevarden ---------- */
+/* ---------- Boulevarden ---------- */
 function decorateStreet(t){
   const g=t.group,S=scenery(g),W=t.W,off=t.def.off,N=t.N;
   setSky(0x4f8fe0,0xffdcb8,0xb0a79c,0xffc890,1);
@@ -1019,7 +1025,7 @@ function decorateStreet(t){
   const pT=ctex(128,128,(c,w,h)=>{c.fillStyle='#d3cdc2';c.fillRect(0,0,w,h);speckle(c,w,h,900,'rgba(255,255,255,.12)','rgba(0,0,0,.06)');c.fillStyle='#b9b2a6';for(let y=0;y<h;y+=32)c.fillRect(0,y,w,2);for(let y=0;y<h;y+=32)for(let x=(y/32%2)*32;x<w;x+=64)c.fillRect(x,y,2,32);},true);pT.__own=1;pT.repeat.set(260,260);
   const pM=new THREE.MeshStandardMaterial({map:pT,roughness:.9});pM.__own=1;pM.userData.envI=.25;
   const gr=mesh(new THREE.PlaneGeometry(2400,2400),pM,t.cx,-.09,t.cz,g);gr.rotation.x=-Math.PI/2;gr.userData.noCast=true;
-  // rows of Østerbro town houses facing the boulevard
+  // rows of town houses facing the boulevard
   const fm=[facade('#e9c79a','#3b5f86',4,4,true,1.3),facade('#d98a68','#30455e',4,4,true,1.3),facade('#f3e6cc','#3b5f86',4,4,true,1.3),facade('#bcd3e2','#30455e',4,4,true,1.3),facade('#e9b4ae','#3b5f86',4,4,true,1.3),facade('#c8d9a8','#30455e',4,4,true,1.3)];
   const tile=M(0xb5533c,{roughness:.75}),slate=M(0x4a5063,{roughness:.7}),houses=[];
   for(let i=4;i<N;i+=20){[-1,1].forEach(s=>{const p=posAt(t,i,s*(W+off+12));if(minTrackDist(t,p.x,p.z)<W+off+9.5||houses.some(h=>Math.hypot(h[0]-p.x,h[1]-p.z)<19.5))return;
@@ -1180,19 +1186,19 @@ $('#allowTilt').onclick=async()=>{
   if(tilt.active&&performance.now()-tilt.last<1500){calibrate();m.textContent='Sensoren virker. Hold telefonen lige, så starter løbet.';b.textContent='Allow motion';return;}
   b.textContent='Try again';
   if(res==='denied')m.textContent='Bevægelse er slået fra for denne side. Luk Safari helt (swipe appen væk), åbn spillet igen og vælg Tillad, når telefonen spørger.';
-  else m.textContent='Her får spillet ikke adgang til bevægelsessensoren. Sådan er det inde i Claude-appen. Åbn KayaKart fra din arcade i Safari eller Chrome, så kan du styre ved at vippe.';
+  else m.textContent='Her får spillet ikke adgang til bevægelsessensoren. Sådan er det inde i Claude-appen. Åbn HeartKart fra din arcade i Safari eller Chrome, så kan du styre ved at vippe.';
 };
 
 /* ================= GAME STATE ================= */
-let state='menu',karts=[],player=null,raceT=0,countT=0,trackKey='sundmolen',raceCoins=0,finishWait=0,projectiles=[],traps=[],itemRoll=0,bannerT=0,shake=0,showroom=null,showKart=null,wakeLock=null;
+let state='menu',karts=[],player=null,raceT=0,countT=0,trackKey='havnen',raceCoins=0,finishWait=0,projectiles=[],traps=[],itemRoll=0,bannerT=0,shake=0,showroom=null,showKart=null,wakeLock=null;
 const LAPS=3;
 let goT=0,rocketDone=true,slipCd=-9;
 function gasPress(){input.gasAt=performance.now();if(state==='race'&&!rocketDone&&player&&input.gasAt-goT<320)rocket(player);}
 function rocket(k){rocketDone=true;k.boost=Math.max(k.boost,1.7);k.speed=Math.max(k.speed,15);if(k.isP){banner('RAKETSTART!');sfx.boost();shake=.2;}}
 
 function makeKart(r,i){
-  const isP=r.id==='kaya';
-  const model=isP?buildKaya(save.paint,save.outfit):r.build();
+  const isP=r.id==='hero';
+  const model=isP?buildHero(save.paint,save.outfit):r.build();
   const k={r,id:r.id,isP,model,pos:new THREE.Vector3(),vel:new THREE.Vector3(),heading:0,speed:0,y:0,vy:0,air:false,falling:0,idx:0,prevIdx:0,lat:0,lap:0,prog:0,item:null,
     boost:0,apple:0,heart:0,shield:0,spin:0,spinRot:0,gum:0,syrup:0,driftT:0,drifting:false,finished:false,finishT:0,place:i+1,invuln:0,aiLat:rnd(-4,4),aiLaneT:rnd(1,3),aiItemT:0,bubbleT:rnd(0,3),plateT:0,shoutT:0,trailT:0};
   scene.add(model.group);
@@ -1225,7 +1231,7 @@ function startRace(key){
   clearWorld();
   T=buildTrack(key);scene.add(T.group);world=T.group;
   karts=[];projectiles=[];traps=[];raceCoins=0;
-  const order=['hekse','roller','kaya','pap','baby'];
+  const order=['hekse','roller','hero','pap','baby'];
   order.forEach((id,i)=>{const r=ROSTER.find(x=>x.id===id);const k=makeKart(r,i);placeKart(k,T.N-8-i*6,i%2?3.4:-3.4);k.lap=0;k.prog=k.idx;karts.push(k);if(k.isP)player=k;});
   tuneEnv(scene);buildMinimap();perf.t=0;perf.n=0;perf.done=!!save.gfxManual||GFX.level!=='high';
   rocketDone=true;raceT=0;countT=3.6;finishWait=0;itemRoll=0;state='countdown';
@@ -1415,7 +1421,7 @@ function signature(k,dt,dr){
   if(k.syrup>0&&Math.random()<.6){_v.set(rnd(-1.5,1.5),rnd(1,3),rnd(-1.5,1.5));emit('dot',0xf2a516,false,kpos(k,.4),_v,.5,.5,9);}
   if(k.model.flames){const on=k.boost>0||k.apple>0||k.heart>0;k.model.flames.forEach(f=>{f.visible=on;if(on){const q=.75+Math.random()*.5;f.scale.set(1,q*(k.apple>0?1.5:1),1);f.material.color.setHex(k.apple>0?0x9dff6a:k.heart>0?0xff6fa8:0x6fd8ff);}});}
   const back=new THREE.Vector3(k.pos.x-Math.sin(k.heading)*1.8,k.y+.6,k.pos.z-Math.cos(k.heading)*1.8);
-  if(k.id==='kaya'&&(k.boost>0||k.air||k.apple>0)){for(let s=-1;s<=1;s+=2){const p=back.clone();p.x+=Math.cos(k.heading)*s*1.05;p.z-=Math.sin(k.heading)*s*1.05;p.y=k.y+.35;_v.set(rnd(-1,1),rnd(.5,2),rnd(-1,1));emit('star',0xff2238,false,p,_v,.75,.85,0);}}
+  if(k.id==='hero'&&(k.boost>0||k.air||k.apple>0)){for(let s=-1;s<=1;s+=2){const p=back.clone();p.x+=Math.cos(k.heading)*s*1.05;p.z-=Math.sin(k.heading)*s*1.05;p.y=k.y+.35;_v.set(rnd(-1,1),rnd(.5,2),rnd(-1,1));emit('star',0xff2238,false,p,_v,.75,.85,0);}}
   else if((k.boost>0||k.apple>0)&&Math.random()<.8){_v.set(rnd(-2,2),rnd(0,2),rnd(-2,2));emit('dot',k.apple>0?0x7cff5a:0xfff06b,true,back,_v,.35,.9);}
   if(k.heart>0){k.heartS.visible=k.heartG.visible=true;k.heartS.position.y=4.2+Math.sin(raceT*5)*.25;k.heartG.position.y=k.heartS.position.y;k.trailT-=dt;if(k.trailT<=0){k.trailT=.06;_v.set(rnd(-.5,.5),rnd(.5,1.5),rnd(-.5,.5));emit('heart',0xff4f8a,false,back,_v,1.0,.7,-1);}}
   else{k.heartS.visible=k.heartG.visible=false;}
@@ -1604,7 +1610,7 @@ function buildShowroom(){
     shadowize(showroom,true);
   }
   if(showKart){showroom.remove(showKart.group);disposeTree(showKart.group);}
-  showKart=buildKaya(save.paint,save.outfit);showKart.group.position.y=.0;shadowize(showKart.group,true);showroom.add(showKart.group);
+  showKart=buildHero(save.paint,save.outfit);showKart.group.position.y=.0;shadowize(showKart.group,true);showroom.add(showKart.group);
   scene.add(showroom);if(envMode!=='studio')studioEnv();tuneEnv(showroom);
 }
 /* ================= SCREENS ================= */
@@ -1669,7 +1675,7 @@ function endRace(){
   const order=karts.slice().sort((a,b)=>(b.finished-a.finished)||(a.finished?a.finishT-b.finishT:b.prog-a.prog));
   const bonus=[10,6,4,2,1];const pl=order.indexOf(player)+1;const earn=raceCoins+bonus[pl-1];
   save.coins+=earn;if(player.finished&&(!save.best[trackKey]||player.finishT<save.best[trackKey]))save.best[trackKey]=player.finishT;store();
-  $('#rtitle').textContent=pl===1?'Kaya vinder!':pl===2?'Flot, 2. plads!':pl===3?'3. plads!':pl+'. plads';
+  $('#rtitle').textContent=pl===1?'Hjertepigen vinder!':pl===2?'Flot, 2. plads!':pl===3?'3. plads!':pl+'. plads';
   $('#rlist').innerHTML=order.map((k,i)=>`<li class="${k.isP?'me':''}"><span class="n">${i+1}</span><span class="who"><b>${k.r.name}</b><span>${k.r.veh}</span></span><span class="t">${k.finished?fmt(k.finishT):'kører stadig'}</span></li>`).join('');
   $('#rearn').textContent='+'+earn+' mønter';
   if(eng)eng.g.gain.setTargetAtTime(0,AC.currentTime,.2);
