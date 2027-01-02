@@ -142,6 +142,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 .new{background:light-dark(#efece6,#2a2723);color:var(--ink)}.new svg.a{width:48px;height:48px}
 .tm{color:var(--ink)}#timers .up{color:light-dark(#fff,#1b0905)}
 html.famlock,html.famlock body,#famgate{background:#fff!important}#famgate>div{padding:12px 0}#famgate>div>svg{overflow:visible;filter:drop-shadow(0 2px 4px #1c1a1714) drop-shadow(0 16px 28px #1c1a1724)}
+.stage+.own{padding-block:14px 4px;display:flex;flex-wrap:wrap;gap:10px}.own .btn{flex:1 1 200px}.own+.pics+.pad{padding-top:16px}
 </style>
 <script>try{document.documentElement.style.colorScheme=JSON.parse(localStorage.getItem('cook.theme'))==='dark'?'dark':'light'}catch{document.documentElement.style.colorScheme='light'}</script>
 <style>html.famlock,html.famlock body{background:#a9d977!important;overflow:hidden!important}html.famlock body>:not(#famgate){display:none!important}
@@ -816,7 +817,7 @@ const STAPLE = new Set(['salt', 'spices', 'oil', 'sugar', 'flour', 'soy', 'musta
 
 // ---------- which picture and section suit a dish: [words, picture, section]
 const DISHES = [
-  [/pastasalat|pasta salad/, 'salad', 'salad'], [/alfredo/, 'spaghetti', 'pasta'], [/placki|latkes?|potato pancake|rösti|kartoffelpandekage/, 'pancakes', 'veg'], [/pico de gallo/, 'dip', 'drinks'], [/(cauliflower|mushroom|blomkål|champignon)s? .*(skillet|pande)|skillet .*(cauliflower|mushroom)/, 'vegroast', 'veg'],
+  [/(müsli|musli|muesli|havre)[a-zæøå]* ?(boller|buns|rolls)/, 'rolls', 'bread'],  [/pastasalat|pasta salad/, 'salad', 'salad'], [/alfredo/, 'spaghetti', 'pasta'], [/placki|latkes?|potato pancake|rösti|kartoffelpandekage/, 'pancakes', 'veg'], [/pico de gallo/, 'dip', 'drinks'], [/(cauliflower|mushroom|blomkål|champignon)s? .*(skillet|pande)|skillet .*(cauliflower|mushroom)/, 'vegroast', 'veg'],
   [/babymos|babygrød|baby ?(food|puree|mash)|mos til (din )?baby/, 'mash', 'baby'],
   [/pandekage|pancake|crepe|crêpe|blini/, 'pancakes', 'breakfast'], [/vaffel|vafler|waffle/, 'waffle', 'cake'], [/fiskefrikadelle|fish ?cake|crab cake/, 'meatballs', 'fish'],
   [/kanel(snegl|snurre)|cinnamon (roll|bun)|snegle|romsnegl|fastelavnsbolle/, 'buns', 'cake'], [/muffin|cupcake/, 'muffin', 'cake'], [/småkage|cookie|biscuit|vaniljekrans|jødekage|brunkage|pebernød|cantuccini/, 'cookies', 'cake'], [/bananbrød|banana bread|banankage|sandkage|brownie|loaf cake|gulerodskage|krydderkage|chokoladekage/, 'loafcake', 'cake'],
@@ -875,7 +876,7 @@ const PICN = { spaghetti: ['Pasta', 'Pasta'], pastabake: ['Lasagne og fad', 'Las
 const TAGS = { kids: ['Børnene elsker den', 'Kids love it'], freeze: ['Kan fryses', 'Freezes well'], guests: ['Til gæster', 'For guests'], attempt: ['Skal prøves', 'Want to try'] };
 
 // ---------- state
-let db, recs = new Map(), cats = new Map(), sets = new Map(), late = false, loaded = false, view = 'home', rid = null, q = '', filt = null, sheet = null, draft = null, busy = '', fail = '', link = '', paste = '', plan = null, scale = {}, got = {}, at = 0, fresh = new Set();
+let db, recs = new Map(), cats = new Map(), sets = new Map(), pics = new Map(), late = false, loaded = false, view = 'home', rid = null, q = '', filt = null, sheet = null, draft = null, busy = '', fail = '', link = '', paste = '', plan = null, scale = {}, got = {}, at = 0, fresh = new Set();
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8), fold = s => String(s || '').toLowerCase().trim();
 const list = v => Array.isArray(v) ? v.filter(x => x != null) : Object.values(v || {});
 const tidy = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== false && v !== '' && !(Array.isArray(v) && !v.length)));
@@ -884,7 +885,9 @@ const every = () => [...recs.keys()].map(rec);
 const cat = k => { const own = cats.get(k), c = CATS[k]; return c ? { id: k, name: own?.name || L(c), pic: own?.pic || c[4], ink: INK[own?.ink ?? -1] || [c[2], c[3]] } : null; };
 const order = () => { const all = Object.keys(CATS), o = list(sets.get('cats')?.order).filter(k => all.includes(k)); return [...o, ...all.filter(k => !o.includes(k))]; };
 const catOf = r => cat(r.cat) ? r.cat : 'main', tint = k => { const c = cat(k)?.ink || CALM; return `--c:light-dark(${c[0]},${c[1]})`; };
-const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${has(DISH, k || '') ? DISH[k] : has(ART, k || '') ? ART[k] : DISH.dish}</svg>`;
+// the family's own pictures stand on the shelf like the drawn ones
+const ownPic = k => { const d = String(k || '').startsWith('own-') && pics.get(k.slice(4))?.d; return d && /^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(d) ? `<image href="${d}" x="2" y="4" width="60" height="56" preserveAspectRatio="xMidYMax meet"/>` : ''; };
+const art = k => `<svg class="a" viewBox="0 0 64 64" aria-hidden="true">${ownPic(k) ? ownPic(k) : has(DISH, k || '') ? DISH[k] : has(ART, k || '') ? ART[k] : DISH.dish}</svg>`;
 const byName = a => a.sort((x, y) => x.name.localeCompare(y.name, lang));
 const span = m => !m ? '' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} ${t('t', 'h')}${m % 60 ? ` ${m % 60} min` : ''}`;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -986,6 +989,18 @@ function saveMany() {
   const take = sheet.rows.filter(r => r.take); if (!take.length) return; const ids = take.map((r, i) => { const id = newId() + i; db.doc('recs/' + id).set(toRec(r, Date.now() + i)); return id; });
   shut(); paste = link = ''; go('home'); say(t(`${ids.length} opskrifter er i kogebogen`, `${ids.length} recipes are in the cookbook`), () => ids.forEach(id => db.doc('recs/' + id).delete()));
 }
+// one picture from the phone: empty edges are trimmed and it is made small, so it loads fast and fits the shelf
+async function addPic(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode(); const w0 = im.naturalWidth || 512, h0 = im.naturalHeight || 512, k = Math.min(1, 1024 / Math.max(w0, h0)), a = document.createElement('canvas'); a.width = Math.max(1, Math.round(w0 * k)); a.height = Math.max(1, Math.round(h0 * k));
+    const x = a.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, a.width, a.height); const px = x.getImageData(0, 0, a.width, a.height).data; let l = a.width, t0 = a.height, rt = -1, bt = -1, clear = false;
+    for (let y = 0, i = 3; y < a.height; y++) for (let c = 0; c < a.width; c++, i += 4) { if (px[i] < 250) clear = true; if (px[i] > 12) { if (c < l) l = c; if (c > rt) rt = c; if (y < t0) t0 = y; if (y > bt) bt = y; } }
+    if (rt < 0) throw 0; const w = rt - l + 1, h = bt - t0 + 1; let d = '';
+    for (const side of [256, 192, 128]) { const f = Math.min(1, side / Math.max(w, h)), b = document.createElement('canvas'); b.width = Math.max(1, Math.round(w * f)); b.height = Math.max(1, Math.round(h * f)); const g = b.getContext('2d'); g.imageSmoothingQuality = 'high'; if (!clear) { g.beginPath(); g.roundRect(0, 0, b.width, b.height, Math.min(b.width, b.height) * .12); g.clip(); } g.drawImage(a, l, t0, w, h, 0, 0, b.width, b.height); d = b.toDataURL('image/webp', .86); if (d.length < 60000) break; }
+    const id = newId(); db.doc('pics/' + id).set({ d, at: Date.now() }); if (draft) { draft.pic = 'own-' + id; draft.pics = false; scrollTo(0, 0); } draw();
+  } catch { say(t('Billedet kunne ikke læses. Prøv en PNG-, JPG- eller SVG-fil.', 'That picture could not be read. Try a PNG, JPG or SVG file.')); } finally { URL.revokeObjectURL(url); }
+}
 // opens a recipe for a last look before it is saved
 function edit(id, r) {
   const o = id ? rec(id) : { ...r, ...suit(r) };
@@ -1059,7 +1074,7 @@ function drawRec() {
 function drawEdit() {
   const d = draft; if (!d) return '';
   return `<form id="ef"><section class="band stage small" style="${tint(d.cat)}"><button type="button" class="big" data-a="pics" aria-expanded="${d.pics}" aria-label="${t('Skift billede', 'Change picture')}">${art(d.pic)}</button><div class="ledge"><span class="tag">${t('Skift billede', 'Change picture')}</span></div></section>
-  ${d.pics ? `<div class="pics" role="group" aria-label="${t('Billede', 'Picture')}" style="${tint(d.cat)}">${Object.keys(PICN).map(k => `<button type="button" data-a="pic" data-id="${k}" data-f="p-${k}" aria-pressed="${d.pic === k}" aria-label="${L(PICN[k])}">${art(k)}</button>`).join('')}</div>` : ''}
+  ${d.pics ? `<div class="pad own"><button type="button" class="btn alt" data-a="ownpic">${t('Vælg eget billede', 'Choose your own picture')}</button>${ownPic(d.pic) ? `<button type="button" class="btn bad" data-a="picdel">${t('Slet dette billede', 'Delete this picture')}</button>` : ''}</div><div class="pics" role="group" aria-label="${t('Billede', 'Picture')}" style="${tint(d.cat)}">${[...pics.entries()].sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).map(([k], i) => `<button type="button" data-a="pic" data-id="own-${esc(k)}" data-f="p-own-${esc(k)}" aria-pressed="${d.pic === 'own-' + k}" aria-label="${t('Eget billede', 'Own picture')} ${i + 1}">${art('own-' + k)}</button>`).join('')}${Object.keys(PICN).map(k => `<button type="button" data-a="pic" data-id="${k}" data-f="p-${k}" aria-pressed="${d.pic === k}" aria-label="${L(PICN[k])}">${art(k)}</button>`).join('')}</div>` : ''}
   <div class="pad form"><label>${t('Navn', 'Name')}<input id="e-name" data-k="name" maxlength="120" autocomplete="off" value="${esc(d.name)}"></label>
   <div class="fld"><span>${t('Kategori', 'Category')}</span><div class="dep">${order().map(k => `<button type="button" style="${tint(k)}" data-a="ecat" data-id="${esc(k)}" data-f="c-${esc(k)}" aria-pressed="${d.cat === k}">${esc(cat(k).name)}</button>`).join('')}</div></div>
   <div class="two"><label>${t('Minutter i alt', 'Minutes in total')}<input id="e-time" data-k="time" inputmode="numeric" maxlength="4" value="${esc(d.time)}"></label><label>${d.per ? esc(cap(d.per)) : t('Personer', 'Serves')}<input id="e-serves" data-k="serves" inputmode="numeric" maxlength="3" value="${esc(d.serves)}"></label></div>
@@ -1176,6 +1191,8 @@ const ACT = {
   spin: () => { const all = every(), pool = all.filter(r => DINNER.includes(catOf(r))), a = (pool.length ? pool : all).filter(r => r.id !== sheet?.id || (pool.length || all.length) < 2); if (!a.length) return; // what you have not had for longest comes up most
     const w = a.map(r => Math.min(60, r.cooked.last ? (Date.now() - r.cooked.last) / 864e5 : 30) + 1); let x = Math.random() * w.reduce((p, c) => p + c, 0), i = 0; while (i < a.length - 1 && (x -= w[i]) > 0) i++; open({ t: 'spin', id: a[i].id }); },
   usetext: () => { const v = $('paste').value.trim(); if (!v) return $('paste').focus(); if (/^https?:\/\/\S+$/.test(v)) { paste = ''; return void fetchLink(v); } const all = Recipe.many(v); if (all.length > 1) return openMany(all); const r = Recipe.fromText(v); if (!r.src && /^https?:/.test(link)) r.src = link; try { r.site = r.src ? new URL(r.src).hostname.replace(/^www\./, '') : null; } catch {} link = ''; edit(null, r); }, blank: () => edit(null, { name: '', ings: [], steps: [] }),
+  ownpic: () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*,.svg' }); i.onchange = () => { if (i.files[0]) addPic(i.files[0]); }; i.click(); return 'keep'; },
+  picdel: () => { const k = draft.pic, id = k.slice(4), old = pics.get(id), n = every().filter(x => x.pic === k && x.id !== draft.id).length; db.doc('pics/' + id).delete(); draft.pic = suit({ name: draft.name, ings: draft.ings.split('\n') }).pic; say(n ? t(`Billedet er slettet. ${n} andre opskrifter brugte det også`, `Picture deleted. ${n} other recipes used it too`) : t('Billedet er slettet', 'Picture deleted'), () => { db.doc('pics/' + id).set(old); if (draft) draft.pic = k; }); },
   edit: () => edit(rid), pics: () => { draft.pics = !draft.pics; }, pic: d => { draft.pic = d.id; draft.auto2 = false; draft.pics = false; scrollTo(0, 0); }, ecat: d => { draft.cat = d.id; },
   del: () => { const id = rid, old = recs.get(id); db.doc('recs/' + id).delete(); history.back(); say(t(`${old.name} er slettet`, `${old.name} deleted`), () => db.doc('recs/' + id).set(old)); return 'keep'; },
   send: async () => { const r = rec(rid), k = factor(r), text = [r.name, '', ...r.ings.map(x => { const i = Recipe.ing(x); return i.head ? '\n' + i.head + ':' : '- ' + [Recipe.amount(i, k), i.name].filter(Boolean).join(' '); }), '', ...stepNo(r).map(s => s.head ? '\n' + s.head + ':' : `${s.n}. ${s.s}`), ...(r.src ? ['', r.src] : [])].join('\n'); try { if (navigator.share) return void await navigator.share({ title: r.name, text }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); say(t('Opskriften er kopieret', 'The recipe is copied')); } catch { say(t('Det kunne ikke kopieres her', 'It could not be copied here')); } },
@@ -1190,7 +1207,7 @@ $('main').addEventListener('click', e => { const b = e.target.closest('#share');
 $('main').addEventListener('input', e => { const x = e.target; if (x.id === 'link') { link = x.value; } else if (x.id === 'paste') paste = x.value; else if (x.dataset.k && draft) draft[x.dataset.k] = x.value; else if (x.id === 'rnote') { clearTimeout(noteT); noteFor = [rid, x.value]; noteT = setTimeout(saveNote, 700); } });
 // a link that is pasted is fetched at once; there is nothing else to press
 $('main').addEventListener('paste', e => { if (e.target.id !== 'link') return; const v = linkIn(e.clipboardData?.getData('text')); if (v) { e.preventDefault(); fetchLink(v); } });
-$('main').addEventListener('change', e => { if (e.target.id === 'e-name' && draft?.auto && draft.pic === 'dish') { const s = suit({ name: draft.name, ings: draft.ings.split('\n') }); draft.pic = s.pic; draft.cat = s.cat; draw(); } });
+$('main').addEventListener('change', e => { if (e.target.id === 'e-name' && draft?.auto && draft.pic === 'dish') { const s = suit({ name: draft.name, ings: draft.ings.split('\n') }); draft.pic = s.pic; draft.cat = s.cat; setTimeout(draw); } });
 function saveNote() { if (!noteFor) return; const [id, v] = noteFor; noteFor = null; clearTimeout(noteT); if (recs.has(id)) save(id, { note: v.trim() ? v.slice(0, 2000) : null }); }
 $('main').addEventListener('focusout', e => { if (e.target.id === 'rnote') saveNote(); }); addEventListener('pagehide', saveNote);
 $('main').addEventListener('submit', e => { e.preventDefault(); const id = e.target.id;
@@ -1211,7 +1228,7 @@ addEventListener('unsaved', () => say(t('Det blev ikke gemt. Prøv igen om lidt.
 db = makeDb(cfg);
 const took = (m, k) => db.collection(k).onSnapshot(s => { m.clear(); s.docs.forEach(d => m.set(d.id, d.data())); if (k === 'recs' && (!s.metadata.fromCache || s.docs.length)) loaded = true; if (k === 'recs' && window.DEMO && !demoed && !m.size) { demoed = true; if (window.DEMO.doc) Recipe.many(window.DEMO.doc, true).forEach((x, i) => db.doc('recs/' + newId() + i).set(toRec({ ...x, ...suit(x) }, Date.now() + i))); else window.DEMO.fill?.(putStarters(), db); return; } draw(); });
 let demoed = false; if (window.DEMO) loaded = true;
-took(cats, 'cats'); took(sets, 'set'); took(recs, 'recs');
+took(pics, 'pics'); took(cats, 'cats'); took(sets, 'set'); took(recs, 'recs');
 try { history.replaceState({ v: 'home', d: 0 }, ''); } catch {} draw(); getPlan();
 // a page shared to the app from the phone's share menu. It waits until you are signed in
 const inbox = () => { const s = ls.get('inbox'); if (!s || !cfg || document.documentElement.classList.contains('famlock')) return; ls.set('inbox', null); go('add'); if (linkIn(s)) fetchLink(s); else { paste = s; draw.last = null; draw(); } };
